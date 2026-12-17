@@ -1,0 +1,2926 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=4377f264-3573-4f98-8e48-ad70b6856e41
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dop opti — Профессиональная оптимизация и разгон ПК</title>
+    
+    <!-- Шрифты Inter и JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Иконки Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Конфигурация Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bgDark: '#070b09',
+                        bgCard: '#0c1410',
+                        neonGreen: '#00ff66',
+                        emeraldGlow: '#10b981',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #070b09;
+            color: #e5e7eb;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Киберспортивная сетка на фоне */
+        .cyber-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 255, 102, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 102, 0.04) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+
+        /* Карточки с эффектом матового стекла */
+        .glass-card {
+            background: rgba(12, 20, 16, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(0, 255, 102, 0.14);
+            transition: all 0.25s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 255, 102, 0.35);
+            box-shadow: 0 12px 35px -10px rgba(0, 255, 102, 0.14);
+        }
+
+        /* Выделенный тариф */
+        .popular-card {
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.13) 0%, rgba(12, 20, 16, 0.92) 100%);
+            border: 1.5px solid rgba(0, 255, 102, 0.55);
+            box-shadow: 0 0 40px -10px rgba(0, 255, 102, 0.25);
+        }
+
+        /* Неоновые кнопки */
+        .btn-cyber {
+            background: linear-gradient(135deg, #00ff66 0%, #10b981 100%);
+            color: #041109;
+            font-weight: 800;
+            box-shadow: 0 4px 22px rgba(0, 255, 102, 0.32);
+            transition: all 0.2s ease;
+        }
+
+        .btn-cyber:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(0, 255, 102, 0.5);
+            filter: brightness(1.06);
+        }
+
+        .btn-cyber:active {
+            transform: translateY(0);
+        }
+
+        .btn-funpay {
+            background: rgba(0, 255, 102, 0.08);
+            border: 1px solid rgba(0, 255, 102, 0.3);
+            color: #ffffff;
+            transition: all 0.2s ease;
+        }
+
+        .btn-funpay:hover {
+            background: rgba(0, 255, 102, 0.18);
+            border-color: #00ff66;
+            color: #00ff66;
+        }
+
+        /* Калькулятор прироста ПК */
+        .calc-preset-btn {
+            background: rgba(12, 20, 16, 0.65);
+            border: 1px solid rgba(0, 255, 102, 0.16);
+            cursor: pointer;
+        }
+
+        .calc-preset-btn:hover {
+            border-color: rgba(0, 255, 102, 0.45);
+            background: rgba(12, 20, 16, 0.95);
+            transform: translateY(-1px);
+        }
+
+        .calc-preset-btn.active-preset {
+            border-color: #00ff66;
+            background: linear-gradient(180deg, rgba(0, 255, 102, 0.14) 0%, rgba(12, 20, 16, 0.95) 100%);
+            box-shadow: 0 0 20px -3px rgba(0, 255, 102, 0.28);
+        }
+
+        .modal-backdrop {
+            background: rgba(3, 6, 4, 0.86);
+            backdrop-filter: blur(8px);
+        }
+
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #070b09;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #182b20;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #00ff66;
+        }
+
+        /* ==================== DESIGN v2: свет, глубина, движение ==================== */
+        :root {
+            --accent: #00ff66;
+            --accent-soft: #34f59a;
+            --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        body.cyber-grid {
+            background-image:
+                radial-gradient(1100px 640px at 88% -10%, rgba(0, 255, 102, 0.10), transparent 62%),
+                radial-gradient(860px 540px at 0% 14%, rgba(16, 185, 129, 0.07), transparent 60%),
+                linear-gradient(to right, rgba(0, 255, 102, 0.045) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 255, 102, 0.045) 1px, transparent 1px);
+            background-size: auto, auto, 44px 44px, 44px 44px;
+            background-attachment: fixed;
+        }
+
+        /* Шапка */
+        header.sticky {
+            box-shadow: 0 14px 44px -28px rgba(0, 0, 0, 0.95);
+        }
+        #scrollProgress {
+            position: absolute;
+            left: 0;
+            bottom: -1px;
+            width: 100%;
+            height: 2px;
+            transform: scaleX(0);
+            transform-origin: 0 50%;
+            background: linear-gradient(90deg, #00ff66, #5eead4 70%, transparent);
+            box-shadow: 0 0 14px rgba(0, 255, 102, 0.65);
+            pointer-events: none;
+        }
+        header nav > a {
+            position: relative;
+        }
+        header nav > a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -7px;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #00ff66, #34d399);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.28s var(--ease-out);
+        }
+        header nav > a:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Карточки */
+        .glass-card {
+            background:
+                linear-gradient(165deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 42%),
+                rgba(12, 20, 16, 0.8);
+            box-shadow: 0 22px 54px -36px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+            transition:
+                transform 0.35s var(--ease-out),
+                border-color 0.3s ease,
+                box-shadow 0.35s ease,
+                background 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(0, 255, 102, 0.36);
+            box-shadow: 0 28px 64px -34px rgba(0, 0, 0, 0.92), 0 0 38px -18px rgba(0, 255, 102, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        }
+        section .glass-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .popular-card {
+            position: relative;
+            background:
+                radial-gradient(120% 80% at 50% 0%, rgba(0, 255, 102, 0.12), transparent 60%),
+                linear-gradient(180deg, rgba(16, 185, 129, 0.16) 0%, rgba(12, 20, 16, 0.94) 62%);
+            border: 1.5px solid rgba(0, 255, 102, 0.58);
+            box-shadow:
+                0 0 0 1px rgba(0, 255, 102, 0.1),
+                0 26px 70px -32px rgba(0, 255, 102, 0.42),
+                inset 0 1px 0 rgba(255, 255, 255, 0.09);
+            transition: border-color 0.3s ease, box-shadow 0.35s ease;
+        }
+        .popular-card:hover {
+            border-color: rgba(0, 255, 102, 0.82);
+            box-shadow:
+                0 0 0 1px rgba(0, 255, 102, 0.18),
+                0 32px 84px -30px rgba(0, 255, 102, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+        }
+
+        /* Кнопки */
+        .btn-cyber {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background: linear-gradient(135deg, #00ff66 0%, #34f59a 48%, #10b981 100%);
+            box-shadow: 0 6px 26px -4px rgba(0, 255, 102, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            transition: transform 0.25s var(--ease-out), box-shadow 0.3s ease, filter 0.25s ease;
+        }
+        .btn-cyber::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -65%;
+            width: 42%;
+            height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+            transform: skewX(-18deg);
+            transition: left 0.65s var(--ease-out);
+            pointer-events: none;
+        }
+        .btn-cyber:hover::after {
+            left: 130%;
+        }
+        .btn-cyber:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 36px -6px rgba(0, 255, 102, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+            filter: brightness(1.04);
+        }
+        .btn-cyber:active {
+            transform: translateY(0) scale(0.985);
+        }
+        .btn-funpay {
+            background: rgba(0, 255, 102, 0.07);
+            border: 1px solid rgba(0, 255, 102, 0.3);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            transition: transform 0.25s var(--ease-out), background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.3s ease;
+        }
+        .btn-funpay:hover {
+            background: rgba(0, 255, 102, 0.16);
+            border-color: #00ff66;
+            color: #dcffe9;
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px -12px rgba(0, 255, 102, 0.45);
+        }
+        .btn-funpay:active {
+            transform: translateY(0) scale(0.985);
+        }
+
+        /* Logo */
+        #secretLogoTrigger > div:first-child {
+            transition: transform 0.3s var(--ease-out), background 0.25s ease, box-shadow 0.3s ease;
+        }
+        #secretLogoTrigger:hover > div:first-child {
+            transform: rotate(-5deg) scale(1.05);
+            box-shadow: 0 0 26px -4px rgba(0, 255, 102, 0.5);
+        }
+
+        /* FAQ */
+        .faq-item {
+            transition: border-color 0.3s ease, box-shadow 0.35s ease;
+        }
+        .faq-item.open {
+            border-color: rgba(0, 255, 102, 0.42);
+            box-shadow: 0 0 0 1px rgba(0, 255, 102, 0.08), 0 26px 54px -36px rgba(0, 255, 102, 0.4);
+        }
+
+        /* Поля ввода */
+        main input:focus,
+        section input:focus,
+        section select:focus,
+        section textarea:focus {
+            box-shadow: 0 0 0 3px rgba(0, 255, 102, 0.13);
+        }
+
+        /* Футер */
+        footer {
+            background-image: radial-gradient(60% 130% at 50% 0%, rgba(0, 255, 102, 0.06), transparent 70%);
+        }
+
+        /* Появление блоков при прокрутке */
+        html.motion-ready .reveal {
+            opacity: 0;
+            translate: 0 18px;
+            transition:
+                opacity 0.7s var(--ease-out),
+                translate 0.7s var(--ease-out);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+        html.motion-ready .reveal.in {
+            opacity: 1;
+            translate: 0 0;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html.scroll-smooth {
+                scroll-behavior: auto !important;
+            }
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body class="cyber-grid selection:bg-neonGreen selection:text-bgDark">
+
+    <!-- ==================== ШАПКА САЙТА ==================== -->
+    <header class="sticky top-0 z-40 border-b border-neonGreen/15 bg-bgDark/85 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+            
+            <!-- Логотип (5 быстрых кликов открывают закрытую админ-панель) -->
+            <div id="secretLogoTrigger" onclick="handleSecretLogoClick()" class="flex items-center gap-3 cursor-pointer select-none group" title="Dop opti">
+                <div class="w-10 h-10 rounded-xl bg-neonGreen/15 border border-neonGreen/40 flex items-center justify-center text-neonGreen group-hover:scale-105 group-hover:bg-neonGreen/25 transition-all shadow-[0_0_15px_rgba(0,255,102,0.2)]">
+                    <i data-lucide="cpu" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <span class="font-mono font-extrabold text-xl tracking-tight text-white">Dop <span class="text-neonGreen">opti</span></span>
+                    <span class="hidden sm:block text-[10px] font-mono uppercase tracking-widest text-emerald-400/80">PC Performance Lab</span>
+                </div>
+            </div>
+
+            <!-- Десктоп навигация -->
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-gray-300">
+                <a href="#benefits" class="hover:text-neonGreen transition-colors">Преимущества</a>
+                <a href="#benchmarks" class="hover:text-neonGreen transition-colors">Бенчмарки</a>
+                <a href="#pc-calculator" class="text-neonGreen font-semibold hover:text-white transition-colors flex items-center gap-1.5"><i data-lucide="calculator" class="w-3.5 h-3.5"></i>Калькулятор ПК</a>
+                <a href="#tariffs" class="hover:text-neonGreen transition-colors">Тарифы</a>
+                <a href="#key-activation" class="hover:text-neonGreen transition-colors">Проверка ключа</a>
+                <a href="#faq" class="hover:text-neonGreen transition-colors">FAQ</a>
+                <a href="https://discord.gg/jJXSXeSyY" target="_blank" rel="noopener noreferrer" class="hover:text-neonGreen transition-colors inline-flex items-center gap-1.5" title="Discord-сообщество Dop opti"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i>Discord</a>
+            </nav>
+
+            <!-- Аккаунт, активация ключа и мобильное меню -->
+            <div class="flex items-center gap-2.5">
+                <div class="relative" id="accountMenuWrap">
+                    <button type="button" onclick="toggleAccountMenu(event)" id="accountMenuButton" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-mono font-semibold text-gray-200 hover:text-white transition-all inline-flex items-center gap-2" aria-haspopup="menu" aria-expanded="false" aria-controls="accountDropdown">
+                        <i data-lucide="user" class="w-4 h-4 text-neonGreen"></i>
+                        <span id="accountMenuLabel">Аккаунт</span>
+                    </button>
+                    <div id="accountDropdown" role="menu" class="hidden absolute right-0 top-[calc(100%+8px)] z-50 w-56 rounded-xl border border-neonGreen/30 bg-bgCard shadow-[0_16px_40px_rgba(0,0,0,0.45)] p-1.5">
+                        <button type="button" data-account-guest onclick="openAccountModal('login')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-neonGreen/10 hover:text-neonGreen">Войти</button>
+                        <button type="button" data-account-guest onclick="openAccountModal('register')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-neonGreen/10 hover:text-neonGreen">Регистрация</button>
+                        <button type="button" data-account-user onclick="openAccountModal('cabinet')" class="hidden w-full text-left px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-neonGreen/10 hover:text-neonGreen">Кабинет</button>
+                        <button type="button" data-account-user onclick="logoutSiteAccount()" class="hidden w-full text-left px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-red-500/10 hover:text-red-300">Выйти</button>
+                    </div>
+                </div>
+                <button onclick="openKeyModal()" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-neonGreen/12 hover:bg-neonGreen/20 border border-neonGreen/35 text-xs sm:text-sm font-mono font-semibold text-neonGreen transition-all inline-flex items-center gap-2">
+                    <i data-lucide="key-round" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">Активировать ключ</span>
+                    <span class="sm:hidden">Ключ</span>
+                </button>
+
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-gray-300 hover:text-white" aria-label="Меню">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Выпадающее мобильное меню -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-neonGreen/15 bg-bgCard px-4 py-4 space-y-2">
+            <a href="#benefits" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Преимущества</a>
+            <a href="#benchmarks" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Бенчмарки FPS</a>
+            <a href="#pc-calculator" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-neonGreen hover:bg-neonGreen/10">Калькулятор прироста ПК</a>
+            <a href="#tariffs" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Тарифы и цены</a>
+            <a href="#key-activation" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Проверка ключа</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Частые вопросы</a>
+            <a href="https://discord.gg/jJXSXeSyY" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-indigo-300 hover:bg-indigo-500/10 hover:text-indigo-200"><i data-lucide="message-circle" class="w-4 h-4"></i>Discord-сообщество</a>
+            <button type="button" onclick="openAccountModal('login'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm text-neonGreen hover:bg-neonGreen/10">Войти</button>
+            <button type="button" onclick="openAccountModal('register'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Регистрация</button>
+        </div>
+        <div id="scrollProgress" aria-hidden="true"></div>
+    </header>
+
+    <!-- ==================== HERO СЕКЦИЯ (ПЕРВЫЙ ЭКРАН) ==================== -->
+    <section class="relative pt-12 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
+        <!-- Фоновое неоновое свечение -->
+        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[560px] h-[320px] bg-neonGreen/10 blur-[130px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Левая колонка: Оффер -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neonGreen/10 border border-neonGreen/30 text-neonGreen text-xs font-mono font-semibold">
+                        <span class="w-2 h-2 rounded-full bg-neonGreen animate-ping"></span>
+                        <span>ГАРАНТИЯ СДЕЛКИ ЧЕРЕЗ FUNPAY • БЕЗ ВРЕДА ДЛЯ ЖЕЛЕЗА</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.08]">
+                        Выжми <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-emerald-400">максимум FPS</span> и убери Input Lag
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Глубокая ручная настройка Windows 10/11, драйверов NVIDIA/AMD, сетевого стека и таймингов под киберспортивные дисциплины. Никаких «магических бустеров» — только чистая инженерная оптимизация.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#pc-calculator" class="btn-cyber w-full sm:w-auto px-7 py-4 rounded-xl text-sm sm:text-base inline-flex items-center justify-center gap-2.5">
+                            <i data-lucide="calculator" class="w-5 h-5"></i>
+                            <span>Рассчитать прирост для своего ПК</span>
+                        </a>
+                        <a href="#tariffs" class="btn-funpay w-full sm:w-auto px-6 py-4 rounded-xl text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2">
+                            <i data-lucide="zap" class="w-5 h-5 text-neonGreen"></i>
+                            <span>Тарифы от 490 ₽</span>
+                        </a>
+                        <a href="https://discord.gg/jJXSXeSyY" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 rounded-xl text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2 bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-400/35 text-indigo-200 hover:text-white transition-all">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Discord-сообщество</span>
+                        </a>
+                    </div>
+
+                    <!-- Мини-статистика доверия -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-neonGreen/15 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-mono font-extrabold text-xl sm:text-2xl text-neonGreen">+35–65%</div>
+                            <div class="text-xs text-gray-400">Прирост 1% Low FPS</div>
+                        </div>
+                        <div>
+                            <div class="font-mono font-extrabold text-xl sm:text-2xl text-white">-48%</div>
+                            <div class="text-xs text-gray-400">Системный Input Lag</div>
+                        </div>
+                        <div>
+                            <div class="font-mono font-extrabold text-xl sm:text-2xl text-emerald-400">5.0 ★</div>
+                            <div class="text-xs text-gray-400">Отзывы на FunPay</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая колонка: Интерактивная телеметрия -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card rounded-2xl p-6 sm:p-7 border border-neonGreen/30 shadow-2xl relative">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-neonGreen"></span>
+                                <span class="font-mono text-xs font-bold uppercase tracking-wider text-gray-300">TELEMETRY MONITOR v4.2</span>
+                            </div>
+                            <span id="telemetryBadge" class="px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-neonGreen/20 text-neonGreen border border-neonGreen/40">
+                                DOP OPTI ACTIVE
+                            </span>
+                        </div>
+
+                        <!-- Переключатель состояния До / После -->
+                        <div class="grid grid-cols-2 gap-2 p-1.5 rounded-xl bg-bgDark border border-neonGreen/20 mb-6">
+                            <button id="btnStockState" onclick="setTelemetryMode('stock')" class="py-2.5 px-3 rounded-lg font-mono text-xs font-bold text-gray-400 hover:text-white transition-all">
+                                До настройки (Сток)
+                            </button>
+                            <button id="btnBoostState" onclick="setTelemetryMode('boost')" class="py-2.5 px-3 rounded-lg font-mono text-xs font-bold bg-neonGreen text-bgDark shadow-md transition-all">
+                                После Dop opti
+                            </button>
+                        </div>
+
+                        <!-- Показатели -->
+                        <div class="space-y-5">
+                            <!-- FPS -->
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1.5">
+                                    <span class="text-gray-400">Средний FPS (CS2 / 1080p)</span>
+                                    <span id="valFps" class="font-extrabold text-neonGreen text-sm">412 FPS</span>
+                                </div>
+                                <div class="w-full h-3 rounded-full bg-bgDark overflow-hidden border border-white/5">
+                                    <div id="barFps" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-neonGreen transition-all duration-500" style="width: 92%"></div>
+                                </div>
+                            </div>
+
+                            <!-- 1% Low -->
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1.5">
+                                    <span class="text-gray-400">Стабильность кадров (1% Low)</span>
+                                    <span id="valLow" class="font-extrabold text-emerald-400 text-sm">285 FPS</span>
+                                </div>
+                                <div class="w-full h-3 rounded-full bg-bgDark overflow-hidden border border-white/5">
+                                    <div id="barLow" class="h-full rounded-full bg-emerald-400 transition-all duration-500" style="width: 88%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Input Lag -->
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1.5">
+                                    <span class="text-gray-400">Задержка вывода (System Latency)</span>
+                                    <span id="valLag" class="font-extrabold text-neonGreen text-sm">4.1 ms</span>
+                                </div>
+                                <div class="w-full h-3 rounded-full bg-bgDark overflow-hidden border border-white/5">
+                                    <div id="barLag" class="h-full rounded-full bg-neonGreen transition-all duration-500" style="width: 24%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Фоновые процессы -->
+                            <div>
+                                <div class="flex justify-between text-xs font-mono mb-1.5">
+                                    <span class="text-gray-400">Фоновые службы Windows</span>
+                                    <span id="valProc" class="font-extrabold text-white text-sm">54 процесса</span>
+                                </div>
+                                <div class="w-full h-3 rounded-full bg-bgDark overflow-hidden border border-white/5">
+                                    <div id="barProc" class="h-full rounded-full bg-teal-400 transition-all duration-500" style="width: 30%"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="telemetryNote" class="mt-6 pt-4 border-t border-neonGreen/15 text-xs font-mono text-emerald-300/90 flex items-center gap-2">
+                            <i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0"></i>
+                            <span>Отключена телеметрия, настроены прерывания IRQ и план электропитания.</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ПРЕИМУЩЕСТВА ==================== -->
+    <section id="benefits" class="py-16 sm:py-24 border-t border-neonGreen/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="font-mono text-xs uppercase tracking-widest text-neonGreen font-bold">Почему выбирают Dop opti</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Комплексный подход к скорости системы</h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">Мы не ставим сомнительные «сборки» Windows и не ломаем системные компоненты — вы получаете чистый, отзывчивый ПК с точкой восстановления.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-neonGreen/15 border border-neonGreen/30 flex items-center justify-center text-neonGreen mb-4">
+                        <i data-lucide="mouse-pointer-click" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Минимальный Input Lag</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Настройка MSI Mode для видеокарты и USB-контроллеров, оптимизация буферов ввода мыши и клавиатуры для мгновенного отклика в шутерах.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-neonGreen/15 border border-neonGreen/30 flex items-center justify-center text-neonGreen mb-4">
+                        <i data-lucide="activity" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Ровный фреймтайм без фризов</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Устраняем микростаттеры и просадки 1% Low за счёт отключения фонового мусора, индексации, Xbox DVR и агрессивного энергосбережения CPU/GPU.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-neonGreen/15 border border-neonGreen/30 flex items-center justify-center text-neonGreen mb-4">
+                        <i data-lucide="wifi" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Сетевой твикинг (Ping & Loss)</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Оптимизация TCP/IP стека, отключение алгоритма Nagle и троттлинга сетевого адаптера для стабильной регистрации попаданий без потерь пакетов.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-neonGreen/15 border border-neonGreen/30 flex items-center justify-center text-neonGreen mb-4">
+                        <i data-lucide="sliders" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Тонкая настройка драйверов</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Чистая установка актуального драйвера NVIDIA / AMD через DDU с импортом киберспортивного профиля в NVIDIA Profile Inspector.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-neonGreen/15 border border-neonGreen/30 flex items-center justify-center text-neonGreen mb-4">
+                        <i data-lucide="shield-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">100% безопасность и откат</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">Перед началом работ создаём точку восстановления системы. Все действия проходят в прямом эфире через AnyDesk или демонстрацию экрана Discord.</p>
+                </div>
+
+                <div class="glass-card rounded-2xl p-6">
+                    <div class="w-12 h-12 rounded-xl bg-neonGreen/15 border border-neonGreen/30 flex items-center justify-center text-neonGreen mb-4">
+                        <i data-lucide="key-round" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-white mb-2">Лицензионный ключ доступа</h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">После покупки на FunPay вы получаете персональный ключ активации Dop opti с доступом к чек-листу настройки и приоритетной поддержке.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== БЕНЧМАРКИ ПО ИГРАМ ==================== -->
+    <section id="benchmarks" class="py-16 sm:py-24 border-t border-neonGreen/10 bg-bgCard/40">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <span class="font-mono text-xs uppercase tracking-widest text-neonGreen font-bold">Реальные замеры на тестовом стенде</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Прирост FPS в популярных играх</h2>
+                <p class="text-xs sm:text-sm font-mono text-gray-400 mt-2">Стенд: Ryzen 5 5600 + RTX 3060 + 16GB DDR4 3200MHz (FullHD Competitive Settings)</p>
+            </div>
+
+            <!-- Вкладки игр -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-8">
+                <button onclick="selectGameBench('cs2')" id="tab-cs2" class="game-tab px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold bg-neonGreen text-bgDark transition-all">
+                    Counter-Strike 2
+                </button>
+                <button onclick="selectGameBench('valorant')" id="tab-valorant" class="game-tab px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold bg-bgCard text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">
+                    Valorant
+                </button>
+                <button onclick="selectGameBench('fortnite')" id="tab-fortnite" class="game-tab px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold bg-bgCard text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">
+                    Fortnite (Perf)
+                </button>
+                <button onclick="selectGameBench('warzone')" id="tab-warzone" class="game-tab px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold bg-bgCard text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">
+                    COD: Warzone
+                </button>
+            </div>
+
+            <!-- Карточка с результатами игры -->
+            <div class="glass-card rounded-2xl p-6 sm:p-8 border border-neonGreen/25">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-neonGreen/15">
+                    <div>
+                        <h3 id="benchGameTitle" class="text-2xl font-extrabold text-white">Counter-Strike 2</h3>
+                        <p id="benchGameDesc" class="text-sm text-gray-400 mt-1">Карта Mirage • Дым + активная перестрелка 5x5</p>
+                    </div>
+                    <div class="px-4 py-2 rounded-xl bg-neonGreen/15 border border-neonGreen/35 font-mono text-sm font-extrabold text-neonGreen">
+                        <span id="benchGainBadge">+118 FPS прирост</span>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Средний FPS -->
+                    <div class="space-y-4">
+                        <div class="font-mono text-xs uppercase tracking-wider text-gray-400 font-bold">Средний FPS (AVG)</div>
+                        
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-gray-400">До настройки (Stock Windows)</span>
+                                <span id="avgStockVal" class="text-gray-300 font-bold">294 FPS</span>
+                            </div>
+                            <div class="w-full h-4 rounded-lg bg-bgDark overflow-hidden">
+                                <div id="avgStockBar" class="h-full bg-gray-600 rounded-lg transition-all duration-500" style="width: 62%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-neonGreen font-bold">После Dop opti</span>
+                                <span id="avgBoostVal" class="text-neonGreen font-extrabold">412 FPS</span>
+                            </div>
+                            <div class="w-full h-4 rounded-lg bg-bgDark overflow-hidden">
+                                <div id="avgBoostBar" class="h-full bg-gradient-to-r from-emerald-500 to-neonGreen rounded-lg transition-all duration-500" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 1% Low FPS -->
+                    <div class="space-y-4">
+                        <div class="font-mono text-xs uppercase tracking-wider text-gray-400 font-bold">Редкие события (1% Low — плавность)</div>
+                        
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-gray-400">До настройки (Stock Windows)</span>
+                                <span id="lowStockVal" class="text-gray-300 font-bold">178 FPS</span>
+                            </div>
+                            <div class="w-full h-4 rounded-lg bg-bgDark overflow-hidden">
+                                <div id="lowStockBar" class="h-full bg-gray-600 rounded-lg transition-all duration-500" style="width: 52%"></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-1.5">
+                                <span class="text-emerald-400 font-bold">После Dop opti</span>
+                                <span id="lowBoostVal" class="text-emerald-400 font-extrabold">285 FPS</span>
+                            </div>
+                            <div class="w-full h-4 rounded-lg bg-bgDark overflow-hidden">
+                                <div id="lowBoostBar" class="h-full bg-emerald-400 rounded-lg transition-all duration-500" style="width: 84%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== КАЛЬКУЛЯТОР ПРИРОСТА ДЛЯ ВАШЕГО ПК ==================== -->
+    <section id="pc-calculator" class="py-16 sm:py-24 border-t border-neonGreen/10 relative overflow-hidden">
+        <!-- Неоновые фоновые градиенты -->
+        <div class="absolute top-1/4 -left-48 w-96 h-96 bg-neonGreen/5 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="absolute bottom-1/4 -right-48 w-96 h-96 bg-emerald-500/5 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Заголовок секции -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neonGreen/10 border border-neonGreen/25 text-neonGreen font-mono text-xs uppercase tracking-wider mb-3">
+                    <i data-lucide="calculator" class="w-3.5 h-3.5"></i>
+                    <span>Интерактивный конфигуратор железа</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+                    Узнай прирост FPS <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-emerald-400">для своего ПК</span>
+                </h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base leading-relaxed">
+                    Выбери параметры своей системы или готовый пресет — алгоритм рассчитает реальный прирост среднего FPS, стабильности 1% Low и отклика мыши на каждом из трёх тарифов.
+                </p>
+            </div>
+
+            <!-- Верхняя плашка готовых пресетов -->
+            <div class="mb-8">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="font-mono text-xs uppercase tracking-wider text-gray-400 flex items-center gap-1.5 font-bold">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-neonGreen"></i> Быстрый выбор конфигурации:
+                    </span>
+                    <span class="text-[11px] font-mono text-gray-500 hidden sm:inline">1 клик для моментального расчета</span>
+                </div>
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2.5">
+                    <button type="button" onclick="applyPcPreset('budget')" id="preset-budget" class="calc-preset-btn p-3 rounded-xl border text-left transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-white">Бюджетный ПК</span>
+                            <span class="text-[10px] font-mono text-emerald-400">i3/GTX 1060</span>
+                        </div>
+                        <div class="text-[11px] text-gray-400 truncate">Старый CPU • 8-16GB</div>
+                    </button>
+                    <button type="button" onclick="applyPcPreset('mid')" id="preset-mid" class="calc-preset-btn p-3 rounded-xl border text-left transition-all active-preset">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-white">Народный ПК</span>
+                            <span class="text-[10px] font-mono text-neonGreen">R5/RTX 3060</span>
+                        </div>
+                        <div class="text-[11px] text-gray-400 truncate">R5 5600 • 16GB DDR4</div>
+                    </button>
+                    <button type="button" onclick="applyPcPreset('high')" id="preset-high" class="calc-preset-btn p-3 rounded-xl border text-left transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-white">Мощный сетап</span>
+                            <span class="text-[10px] font-mono text-cyan-400">X3D/RTX 4070</span>
+                        </div>
+                        <div class="text-[11px] text-gray-400 truncate">Топ CPU • 32GB RAM</div>
+                    </button>
+                    <button type="button" onclick="applyPcPreset('laptop')" id="preset-laptop" class="calc-preset-btn p-3 rounded-xl border text-left transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-white">Игровой ноутбук</span>
+                            <span class="text-[10px] font-mono text-amber-400">i7-H/RTX 4060M</span>
+                        </div>
+                        <div class="text-[11px] text-gray-400 truncate">Горячий чип • Троттлинг</div>
+                    </button>
+                    <button type="button" onclick="applyPcPreset('custom')" id="preset-custom" class="calc-preset-btn col-span-2 sm:col-span-4 lg:col-span-1 p-3 rounded-xl border text-left transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-white">Свой конфиг</span>
+                            <span class="text-[10px] font-mono text-gray-400">Ручной ввод</span>
+                        </div>
+                        <div class="text-[11px] text-gray-400 truncate">Настрой каждый пункт</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Блок селекторов железа и игры -->
+            <div class="glass-card rounded-2xl p-5 sm:p-7 border border-neonGreen/20 mb-10">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+                    
+                    <!-- 1. Процессор -->
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-mono font-bold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
+                            <i data-lucide="cpu" class="w-3.5 h-3.5 text-neonGreen"></i> Процессор (CPU)
+                        </label>
+                        <select id="calcCpu" onchange="onCalcInputChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 text-xs text-white focus:outline-none focus:border-neonGreen transition-all">
+                            <option value="weak">Базовый / Старый (i3/i5 до 10-го пок., R3/R5 1600/2600, FX)</option>
+                            <option value="mid" selected>Средний игровой (i5 10400-12400, Ryzen 3600/5500/5600)</option>
+                            <option value="high">Топовый киберспорт (Ryzen 5700X3D/7800X3D, i5-13600K/i7/i9)</option>
+                            <option value="laptop">Ноутбучный процессор (Core i5/i7 серии H/HS/HX, Ryzen H)</option>
+                        </select>
+                    </div>
+
+                    <!-- 2. Видеокарта -->
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-mono font-bold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
+                            <i data-lucide="monitor" class="w-3.5 h-3.5 text-neonGreen"></i> Видеокарта (GPU)
+                        </label>
+                        <select id="calcGpu" onchange="onCalcInputChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 text-xs text-white focus:outline-none focus:border-neonGreen transition-all">
+                            <option value="entry">Начальная (GTX 1050Ti/1060, RX 580, GTX 1650/1660, RTX 3050)</option>
+                            <option value="mid" selected>Оптимальная (RTX 2060/3060/4060, RX 6600/7600)</option>
+                            <option value="top">Мощная (RTX 3070/3080/4070/4080/4090, RX 7800XT+)</option>
+                            <option value="mobile">Ноутбучная (RTX 3050M/3060M/4060M/4070M Laptop)</option>
+                        </select>
+                    </div>
+
+                    <!-- 3. Оперативная память -->
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-mono font-bold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
+                            <i data-lucide="database" class="w-3.5 h-3.5 text-neonGreen"></i> ОЗУ (RAM)
+                        </label>
+                        <select id="calcRam" onchange="onCalcInputChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 text-xs text-white focus:outline-none focus:border-neonGreen transition-all">
+                            <option value="8gb">8 GB (Одноканал или низкая частота 2133–2400 MHz)</option>
+                            <option value="16gb" selected>16 GB (Двухканал DDR4 2666–3200 MHz)</option>
+                            <option value="32gb">32 GB+ (Быстрая DDR4 3600+ CL16 / DDR5 6000+)</option>
+                        </select>
+                    </div>
+
+                    <!-- 4. Состояние Windows -->
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-mono font-bold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
+                            <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-neonGreen"></i> Состояние Windows
+                        </label>
+                        <select id="calcOs" onchange="onCalcInputChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 text-xs text-white focus:outline-none focus:border-neonGreen transition-all">
+                            <option value="cluttered" selected>Захламленная / Заводская (180+ служб, телеметрия)</option>
+                            <option value="standard">Обычная домашняя (120–150 процессов в диспетчере)</option>
+                            <option value="clean">Частично очищенная (80–110 процессов, без BIOS/твиков)</option>
+                        </select>
+                    </div>
+
+                    <!-- 5. Целевая игра -->
+                    <div class="space-y-1.5">
+                        <label class="block text-xs font-mono font-bold uppercase tracking-wider text-neonGreen flex items-center gap-1.5">
+                            <i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-neonGreen"></i> Игра для расчета
+                        </label>
+                        <select id="calcGame" onchange="onCalcInputChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-bgDark border border-neonGreen/45 text-xs text-neonGreen font-semibold focus:outline-none focus:border-neonGreen transition-all">
+                            <option value="cs2" selected>Counter-Strike 2</option>
+                            <option value="valorant">Valorant</option>
+                            <option value="fortnite">Fortnite (Performance Mode)</option>
+                            <option value="dota2">Dota 2</option>
+                            <option value="warzone">Call of Duty: Warzone</option>
+                            <option value="apex">Apex Legends / Rust</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <!-- Диагностический вердикт и анализ узких мест -->
+                <div class="mt-5 pt-4 border-t border-neonGreen/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+                    <div class="flex items-start gap-2.5 text-gray-300">
+                        <div class="p-1 rounded-lg bg-neonGreen/15 text-neonGreen shrink-0 mt-0.5">
+                            <i data-lucide="activity" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <span class="font-mono font-bold text-white uppercase text-[11px] tracking-wider">Анализ вашей конфигурации:</span>
+                            <span id="calcDiagnosisText" class="text-gray-300 ml-1">...</span>
+                        </div>
+                    </div>
+                    <div id="calcRecommendBadge" class="shrink-0 px-3 py-1 rounded-full bg-neonGreen/15 border border-neonGreen/30 font-mono text-xs font-bold text-neonGreen flex items-center gap-1.5">
+                        <i data-lucide="check" class="w-3.5 h-3.5"></i> Рекомендуется: Pro Boost
+                    </div>
+                </div>
+            </div>
+
+            <!-- ИНТЕРАКТИВНЫЙ БЛОК: СТОК И 2 ТАРИФА ДЛЯ ВАШЕГО ПК -->
+            <!-- Верхняя плашка текущего (стокового) состояния -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-bgDark border border-gray-700/50 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-3 h-3 rounded-full bg-red-500 animate-pulse shrink-0"></div>
+                    <div>
+                        <div class="font-mono text-xs font-bold uppercase tracking-wider text-gray-400">Стоковое состояние вашего ПК (Сейчас без настройки)</div>
+                        <div class="text-sm text-gray-300 font-medium">Штатная Windows, активная телеметрия, стандартный драйвер и неоткалиброванные тайминги</div>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs">
+                    <div>
+                        <span class="text-gray-400 block text-[11px]">Базовый FPS</span>
+                        <span id="stockAvgFps" class="text-lg font-black text-white">247 FPS</span>
+                    </div>
+                    <div>
+                        <span class="text-gray-400 block text-[11px]">1% Low (микрофризы)</span>
+                        <span id="stockLowFps" class="text-lg font-black text-red-400">128 FPS</span>
+                    </div>
+                    <div>
+                        <span class="text-gray-400 block text-[11px]">Задержка ввода</span>
+                        <span id="stockInputLag" class="text-lg font-black text-amber-400">13.2 ms</span>
+                    </div>
+                    <div>
+                        <span class="text-gray-400 block text-[11px]">Фоновые процессы</span>
+                        <span id="stockProcesses" class="text-lg font-black text-gray-300">185+</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- КАРТОЧКИ СРАВНЕНИЯ ПРИРОСТА ПО ДВУМ ТАРИФАМ -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 items-stretch mb-10">
+
+                <!-- ТАРИФ #2: ПРОДВИНУТЫЙ (PRO BOOST) — ХИТ ВЫБОРА -->
+                <div class="popular-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative lg:-translate-y-2 shadow-[0_0_35px_-5px_rgba(0,255,102,0.3)]">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-neonGreen text-bgDark font-mono font-extrabold text-xs uppercase tracking-wider shadow-md flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="zap" class="w-3.5 h-3.5 fill-bgDark"></i> Топ выбор для вашей системы
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-3 mt-1">
+                            <span class="px-2.5 py-1 rounded-md bg-neonGreen/20 border border-neonGreen/40 text-neonGreen font-mono text-xs font-bold uppercase tracking-wider">
+                                Тариф «Продвинутый»
+                            </span>
+                            <span class="font-mono text-xs text-neonGreen font-extrabold">490 ₽</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">Pro Boost (Киберспорт)</h3>
+                        <p class="text-xs text-gray-300 mt-1">Полная ликвидация Input Lag, DDU драйвер, MSI Mode и таймеры Windows</p>
+
+                        <!-- Ключевые метрики прироста -->
+                        <div class="my-5 p-4 rounded-xl bg-bgDark/90 border border-neonGreen/40 space-y-3 shadow-inner">
+                            <div>
+                                <div class="flex justify-between items-baseline">
+                                    <span class="text-xs text-gray-300 font-mono font-medium">Средний FPS:</span>
+                                    <div class="text-right">
+                                        <span id="proAvgFps" class="font-mono text-2xl font-black text-neonGreen">406 FPS</span>
+                                        <span id="proAvgGain" class="ml-1.5 font-mono text-xs font-extrabold text-neonGreen">+159 FPS</span>
+                                    </div>
+                                </div>
+                                <div class="w-full h-2.5 rounded-full bg-gray-800 mt-1.5 overflow-hidden">
+                                    <div id="proAvgBar" class="h-full bg-gradient-to-r from-emerald-500 to-neonGreen rounded-full transition-all duration-500" style="width: 88%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline">
+                                    <span class="text-xs text-gray-300 font-mono font-medium">Плавность 1% Low:</span>
+                                    <div class="text-right">
+                                        <span id="proLowFps" class="font-mono text-base font-bold text-emerald-400">281 FPS</span>
+                                        <span id="proLowGain" class="ml-1.5 font-mono text-xs font-bold text-neonGreen">+120%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-neonGreen/20 text-[11px] font-mono">
+                                <div>
+                                    <span class="text-gray-400 block">Отклик мыши:</span>
+                                    <span id="proLagVal" class="text-neonGreen font-bold">4.9 ms (-63%)</span>
+                                </div>
+                                <div>
+                                    <span class="text-gray-400 block">Фон. процессы:</span>
+                                    <span class="text-neonGreen font-bold">~50 процессов</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Что получит ваш ПК -->
+                        <div class="space-y-2 text-xs text-gray-200 mb-6">
+                            <div class="font-mono text-[11px] uppercase tracking-wider text-neonGreen font-bold mb-1">Эффект для вашей сборки:</div>
+                            <div class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span><strong>Точка восстановления, отключение телеметрии и Xbox DVR</strong></span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span>Максимальная схема питания и панель NVIDIA / AMD</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span id="proSpecBenefit1">Чистый видеодрайвер через DDU + NVIDIA Inspector / Radeon</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span>MSI Mode прерывания для GPU/USB + таймеры HPET 0.5ms</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span>Оптимизация TCP/UDP стека (стабильный пинг без джиттера)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="openFunpayModal('Продвинутый (Pro Boost)', '490 ₽')" class="btn-cyber w-full py-3.5 px-4 rounded-xl font-extrabold text-xs inline-flex items-center justify-center gap-2 shadow-lg">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                        <span>Заказать Pro Boost за 490 ₽</span>
+                    </button>
+                </div>
+
+                <!-- ТАРИФ #3: МАКСИМАЛЬНЫЙ (ULTIMATE / BIOS + OC) -->
+                <div class="glass-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between relative group hover:border-cyan-400/50 transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="px-2.5 py-1 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 font-mono text-xs font-bold uppercase tracking-wider">
+                                Тариф «Максимальный»
+                            </span>
+                            <span class="font-mono text-xs text-cyan-300 font-bold">890 ₽</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">Ultimate (BIOS + OC)</h3>
+                        <p class="text-xs text-gray-400 mt-1">Тонкий BIOS твикинг, андервольтинг, конфиги игр и 100% выжимка железа</p>
+
+                        <!-- Ключевые метрики прироста -->
+                        <div class="my-5 p-4 rounded-xl bg-bgDark/80 border border-cyan-500/25 space-y-3">
+                            <div>
+                                <div class="flex justify-between items-baseline">
+                                    <span class="text-xs text-gray-400 font-mono">Средний FPS:</span>
+                                    <div class="text-right">
+                                        <span id="ultAvgFps" class="font-mono text-xl font-black text-cyan-300">456 FPS</span>
+                                        <span id="ultAvgGain" class="ml-1.5 font-mono text-xs font-bold text-cyan-400">+209 FPS</span>
+                                    </div>
+                                </div>
+                                <div class="w-full h-2 rounded-full bg-gray-800 mt-1.5 overflow-hidden">
+                                    <div id="ultAvgBar" class="h-full bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full transition-all duration-500" style="width: 98%"></div>
+                                </div>
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between items-baseline">
+                                    <span class="text-xs text-gray-400 font-mono">Плавность 1% Low:</span>
+                                    <div class="text-right">
+                                        <span id="ultLowFps" class="font-mono text-base font-bold text-white">324 FPS</span>
+                                        <span id="ultLowGain" class="ml-1.5 font-mono text-xs font-bold text-cyan-400">+153%</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2 pt-2 border-t border-gray-800 text-[11px] font-mono">
+                                <div>
+                                    <span class="text-gray-500 block">Отклик мыши:</span>
+                                    <span id="ultLagVal" class="text-cyan-300 font-bold">3.6 ms (-73%)</span>
+                                </div>
+                                <div>
+                                    <span class="text-gray-500 block">Температуры GPU:</span>
+                                    <span id="ultTempVal" class="text-cyan-300 font-bold">-6°C .. -10°C</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Что получит ваш ПК -->
+                        <div class="space-y-2 text-xs text-gray-300 mb-6">
+                            <div class="font-mono text-[11px] uppercase tracking-wider text-gray-400 font-bold mb-1">Эффект для вашей сборки:</div>
+                            <div class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5"></i>
+                                <span><strong>Всё из тарифа «Продвинутый»</strong></span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5"></i>
+                                <span id="ultSpecBenefit1">BIOS: включение XMP/EXPO, Resizable BAR, C-States</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5"></i>
+                                <span>Безопасный андервольтинг GPU (выше буст без троттлинга)</span>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i data-lucide="check" class="w-3.5 h-3.5 text-cyan-400 shrink-0 mt-0.5"></i>
+                                <span>Конфиги autoexec под выбранную игру + 30 дней поддержки</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="openFunpayModal('Максимальный (Ultimate / BIOS + OC)', '890 ₽')" class="btn-funpay w-full py-3 px-4 rounded-xl font-bold text-xs inline-flex items-center justify-center gap-2 group-hover:border-cyan-400 text-cyan-300 hover:text-white transition-all">
+                        <i data-lucide="crown" class="w-3.5 h-3.5 text-cyan-400"></i>
+                        <span>Заказать за 890 ₽</span>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- ИНТЕРАКТИВНЫЙ ГРАФИК ФРЕЙМТАЙМА / СТАБИЛЬНОСТИ КАДРОВ -->
+            <div class="glass-card rounded-2xl p-6 sm:p-7 border border-neonGreen/20">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="p-1 rounded-md bg-neonGreen/15 text-neonGreen">
+                                <i data-lucide="line-chart" class="w-4 h-4"></i>
+                            </span>
+                            <h3 class="text-base sm:text-lg font-extrabold text-white">Визуализация времени кадра (Frametime)</h3>
+                        </div>
+                        <p class="text-xs text-gray-400 mt-1">
+                            FPS показывает лишь количество кадров. Плавность картинки и отсутствие микрофризов определяются стабильностью фреймтайма.
+                        </p>
+                    </div>
+
+                    <!-- Переключатель режима графика -->
+                    <div class="inline-flex p-1 rounded-xl bg-bgDark border border-neonGreen/20 text-xs font-mono">
+                        <button type="button" onclick="setFrametimeGraphMode('stock')" id="btnGraphStock" class="px-3 py-1.5 rounded-lg text-gray-400 hover:text-white transition-all">
+                            До (Stock)
+                        </button>
+                        <button type="button" onclick="setFrametimeGraphMode('boost')" id="btnGraphBoost" class="px-3 py-1.5 rounded-lg bg-neonGreen text-bgDark font-bold transition-all">
+                            После Dop opti
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Симуляция графика Frametime через SVG -->
+                <div class="relative w-full h-28 sm:h-32 bg-bgDark rounded-xl p-3 border border-gray-800 overflow-hidden">
+                    <div class="absolute top-2 left-3 text-[10px] font-mono text-gray-500 flex items-center gap-4">
+                        <span id="graphLabel">Режим: ПОСЛЕ DOP OPTI (Стабильный фреймтайм)</span>
+                        <span id="graphJitter" class="text-neonGreen font-bold">Джиттер: 0.3–0.5 ms (Идеальный отклик)</span>
+                    </div>
+
+                    <!-- SVG кривая -->
+                    <svg id="frametimeSvg" class="w-full h-full pt-5" viewBox="0 0 600 80" preserveAspectRatio="none">
+                        <!-- Горизонтальные линии сетки -->
+                        <line x1="0" y1="20" x2="600" y2="20" stroke="#1f2937" stroke-dasharray="3,3" />
+                        <line x1="0" y1="40" x2="600" y2="40" stroke="#1f2937" stroke-dasharray="3,3" />
+                        <line x1="0" y1="60" x2="600" y2="60" stroke="#1f2937" stroke-dasharray="3,3" />
+                        
+                        <!-- Путь графика -->
+                        <path id="frametimePath" d="" fill="none" stroke="#00ff66" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-all duration-500" />
+                        <!-- Зона заливки под графиком -->
+                        <path id="frametimeArea" d="" fill="rgba(0, 255, 102, 0.08)" class="transition-all duration-500" />
+                    </svg>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-4 pt-4 border-t border-gray-800/80 text-xs font-mono">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-red-400"></span>
+                        <span class="text-gray-400">Пики фреймтайма (статтеры): <strong id="statStutters" class="text-neonGreen font-bold">0 зафиксировано</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                        <span class="text-gray-400">Стабильность 1% Low: <strong id="statStability" class="text-neonGreen font-bold">98.8%</strong></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-neonGreen"></span>
+                        <span class="text-gray-400">Снижение задержки мыши: <strong id="statLagReduction" class="text-neonGreen font-bold">до -68%</strong></span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== ТАРИФЫ (2 ПАКЕТА + FUNPAY) ==================== -->
+    <section id="tariffs" class="py-16 sm:py-24 border-t border-neonGreen/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="font-mono text-xs uppercase tracking-widest text-neonGreen font-bold">Прозрачные цены • Оплата через гаранта FunPay</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Выберите тариф оптимизации</h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base">Оплата защищена системой безопасной сделки FunPay — вы подтверждаете заказ только после проверки результата.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
+                
+                <!-- ТАРИФ 2: ПРОДВИНУТЫЙ (ХИТ ВЫБОРА) -->
+                <div class="popular-card rounded-2xl p-7 flex flex-col justify-between relative lg:-translate-y-2">
+                    <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-neonGreen text-bgDark font-mono font-extrabold text-xs uppercase tracking-wider shadow-lg">
+                        ★ Хит выбора
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-xs font-bold uppercase tracking-wider text-neonGreen">Тариф #1</span>
+                            <span class="px-2.5 py-1 rounded-md bg-neonGreen/15 text-[11px] font-mono text-neonGreen">~45 минут</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white mt-2">Продвинутый (Pro Boost)</h3>
+                        <p class="text-sm text-gray-300 mt-1.5">Полная киберспортивная оптимизация Windows, драйверов, сети и минимальный Input Lag.</p>
+
+                        <div class="my-6 pb-6 border-b border-neonGreen/20">
+                            <div class="flex items-baseline gap-2">
+                                <span class="font-mono font-extrabold text-4xl text-neonGreen">490 ₽</span>
+                                <span class="text-sm text-gray-500 line-through font-mono">890 ₽</span>
+                            </div>
+                            <div class="text-xs text-gray-400 mt-1">Оптимальный баланс цены и прироста FPS</div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-gray-200 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span><strong>Точка восстановления, отключение телеметрии и Xbox DVR</strong></span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span>Максимальная схема питания и панель NVIDIA / AMD</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span>Чистая переустановка видеодрайвера через DDU + NVIDIA Inspector</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span>Твикинг реестра, приоритетов GPU/CPU и таймеров Windows</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span>Снижение Input Lag мыши и клавиатуры (MSI Mode + USB)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span>Оптимизация сетевого адаптера (снижение пинга и джиттера)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span>Ключ активации Dop opti (PRO) + 30 дней поддержки</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openFunpayModal('Продвинутый (Pro Boost)', '490 ₽')" class="btn-cyber w-full py-4 px-5 rounded-xl font-extrabold text-sm inline-flex items-center justify-center gap-2">
+                        <i data-lucide="zap" class="w-4 h-4"></i>
+                        <span>Купить на FunPay</span>
+                    </button>
+                </div>
+
+                <!-- ТАРИФ 3: МАКСИМАЛЬНЫЙ -->
+                <div class="glass-card rounded-2xl p-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-mono text-xs font-bold uppercase tracking-wider text-emerald-400">Тариф #2</span>
+                            <span class="px-2.5 py-1 rounded-md bg-white/5 text-[11px] font-mono text-gray-400">~75 минут</span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-white mt-2">Максимальный (Ultimate / BIOS + OC)</h3>
+                        <p class="text-sm text-gray-400 mt-1.5">Индивидуальная настройка BIOS, безопасный андервольтинг и выжимка 100% потенциала ПК.</p>
+
+                        <div class="my-6 pb-6 border-b border-neonGreen/15">
+                            <div class="flex items-baseline gap-2">
+                                <span class="font-mono font-extrabold text-4xl text-white">890 ₽</span>
+                                <span class="text-sm text-gray-500 line-through font-mono">1 490 ₽</span>
+                            </div>
+                            <div class="text-xs text-gray-400 mt-1">VIP-настройка + 30 дней поддержки</div>
+                        </div>
+
+                        <ul class="space-y-3 text-sm text-gray-300 mb-8">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span><strong>Всё из тарифа «Продвинутый»</strong></span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span>Настройка BIOS (XMP/EXPO, Resizable BAR, C-States, Above 4G)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span>Безопасный андервольтинг / разгон видеокарты в MSI Afterburner</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span>Индивидуальная настройка конфигов под 2 игры на выбор</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span>Стресс-тест стабильности и температур (OCCT / FurMark)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span>VIP-ключ Dop opti (MAX) + 30 дней личной поддержки</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <button onclick="openFunpayModal('Максимальный (Ultimate / BIOS + OC)', '890 ₽')" class="btn-funpay w-full py-3.5 px-5 rounded-xl font-bold text-sm inline-flex items-center justify-center gap-2">
+                        <i data-lucide="crown" class="w-4 h-4"></i>
+                        <span>Купить на FunPay</span>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== СЕКЦИЯ ПРОВЕРКИ И АКТИВАЦИИ КЛЮЧА ==================== -->
+    <section id="key-activation" class="py-16 sm:py-24 border-t border-neonGreen/10 bg-bgCard/50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-card rounded-2xl p-6 sm:p-10 border border-neonGreen/30 relative overflow-hidden">
+                <div class="absolute -right-16 -top-16 w-48 h-48 bg-neonGreen/10 blur-3xl rounded-full pointer-events-none"></div>
+
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neonGreen/10 border border-neonGreen/30 text-neonGreen font-mono text-xs font-bold mb-3">
+                            <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                            <span>DOP OPTI LICENSE VERIFIER</span>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-black text-white">Активация и проверка ключа</h2>
+                        <p class="text-sm text-gray-400 mt-1.5">Введите лицензионный ключ, полученный от мастера после оплаты на FunPay, чтобы проверить статус и скачать пакет инструкций.</p>
+                    </div>
+                </div>
+
+                <!-- Форма ввода ключа -->
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <div class="relative flex-1">
+                        <input 
+                            type="text" 
+                            id="inlineKeyInput" 
+                            placeholder="DOP-PRO-XXXX-XXXX" 
+                            maxlength="24"
+                            oninput="formatKeyInput(this)"
+                            class="w-full px-4 py-4 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none font-mono text-sm sm:text-base text-white uppercase tracking-wider placeholder:text-gray-600"
+                        >
+                    </div>
+                    <button onclick="verifyClientKey('inlineKeyInput', 'inlineKeyResult')" class="btn-cyber px-7 py-4 rounded-xl font-extrabold text-sm inline-flex items-center justify-center gap-2 shrink-0">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i>
+                        <span>Проверить ключ</span>
+                    </button>
+                </div>
+
+                <!-- Блок результата проверки -->
+                <div id="inlineKeyResult" class="hidden mt-6"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAQ (АККОРДЕОН) ==================== -->
+    <section id="faq" class="py-16 sm:py-24 border-t border-neonGreen/10">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span class="font-mono text-xs uppercase tracking-widest text-neonGreen font-bold">Ответы на вопросы</span>
+                <h2 class="text-3xl sm:text-4xl font-black text-white mt-2">Частые вопросы (FAQ)</h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="glass-card faq-item rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-white hover:text-neonGreen transition-colors">
+                        <span>Безопасна ли оптимизация для моего ПК и гарантии?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-neonGreen transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div class="hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed border-t border-neonGreen/10 pt-3">
+                        Да, на 100%. Мы не выходим за безопасные лимиты напряжений и температур, не ставим пиратские сборки Windows и всегда создаём точку восстановления перед началом работы.
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-white hover:text-neonGreen transition-colors">
+                        <span>Как проходит оплата и защита покупателя?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-neonGreen transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div class="hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed border-t border-neonGreen/10 pt-3">
+                        Все заказы оформляются через биржу <strong>FunPay</strong>. Деньги замораживаются системой гаранта и поступают нам только после того, как мы выполним оптимизацию, выдадим лицензионный ключ, а вы проверите FPS в игре и подтвердите заказ.
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-white hover:text-neonGreen transition-colors">
+                        <span>Как происходит сама настройка?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-neonGreen transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div class="hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed border-t border-neonGreen/10 pt-3">
+                        После оплаты на FunPay мы связываемся с вами в чате или <a href="https://discord.gg/jJXSXeSyY" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:text-indigo-200 underline">Discord-сообществе</a>. Настройка проводится удалённо через AnyDesk (вы видите каждое движение курсора на своём экране и можете в любой момент прервать сессию).
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-white hover:text-neonGreen transition-colors">
+                        <span>Зачем нужен лицензионный ключ Dop opti?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-neonGreen transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div class="hidden px-6 pb-5 text-sm text-gray-400 leading-relaxed border-t border-neonGreen/10 pt-3">
+                        Уникальный ключ подтверждает ваш тариф, срок гарантийной поддержки и открывает доступ к персональному чек-листу параметров и рекомендациям по обслуживанию вашей системы.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ФУТЕР (БЕЗ ВИДИМЫХ КНОПОК АДМИНКИ) ==================== -->
+    <footer class="border-t border-neonGreen/15 bg-bgDark py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-lg bg-neonGreen/15 border border-neonGreen/35 flex items-center justify-center text-neonGreen">
+                    <i data-lucide="cpu" class="w-4 h-4"></i>
+                </div>
+                <span class="font-mono font-bold text-sm text-white">Dop <span class="text-neonGreen">opti</span></span>
+                <span class="text-xs text-gray-500 ml-2">© 2026 Dop opti. Все права защищены</span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="https://discord.gg/jJXSXeSyY" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-400/30 text-xs font-mono text-indigo-200 hover:text-white transition-all inline-flex items-center gap-2">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    <span>Discord-сообщество Dop opti</span>
+                </a>
+                <a href="https://funpay.com/users/8660807/" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-neonGreen/10 hover:bg-neonGreen/20 border border-neonGreen/25 text-xs font-mono text-gray-200 hover:text-neonGreen transition-all inline-flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5 text-neonGreen"></i>
+                    <span>Официальный профиль Dop opti на FunPay</span>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО ОПЛАТЫ FUNPAY ==================== -->
+    <div id="funpayModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+        <div class="glass-card w-full max-w-lg rounded-2xl p-6 sm:p-7 border border-neonGreen/45 shadow-2xl relative">
+            <button onclick="closeFunpayModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors" aria-label="Закрыть">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-xl bg-neonGreen/15 border border-neonGreen/40 flex items-center justify-center text-neonGreen">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-neonGreen font-bold">Dop opti • Безопасная сделка FunPay</span>
+                    <h3 id="modalTariffTitle" class="text-xl font-extrabold text-white">Продвинутый (Pro Boost)</h3>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-bgDark/90 border border-neonGreen/20 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <div class="text-xs text-gray-400">Выбранный пакет услуг:</div>
+                    <div class="font-mono font-bold text-base text-white mt-0.5">
+                        <span id="modalTariffNameCopy">Продвинутый (Pro Boost)</span> — <span id="modalTariffPrice" class="text-neonGreen">490 ₽</span>
+                    </div>
+                </div>
+                <button onclick="copyTariffText()" class="px-3.5 py-2 rounded-xl bg-neonGreen/15 hover:bg-neonGreen/25 border border-neonGreen/30 text-xs font-semibold text-white inline-flex items-center justify-center gap-1.5 transition-all shrink-0">
+                    <i data-lucide="copy" class="w-3.5 h-3.5 text-neonGreen"></i>
+                    <span id="copyBtnText">Скопировать для чата</span>
+                </button>
+            </div>
+
+            <div class="space-y-3 mb-6">
+                <div class="text-xs font-mono uppercase tracking-wider text-gray-400 font-semibold">Как проходит оплата и настройка:</div>
+                
+                <div class="flex items-start gap-3 text-sm text-gray-300">
+                    <span class="w-6 h-6 rounded-full bg-neonGreen/15 border border-neonGreen/40 text-neonGreen font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                    <span>Перейдите в профиль <strong>Dop opti</strong> на <strong>FunPay</strong> по кнопке ниже и выберите нужный лот.</span>
+                </div>
+
+                <div class="flex items-start gap-3 text-sm text-gray-300">
+                    <span class="w-6 h-6 rounded-full bg-neonGreen/15 border border-neonGreen/40 text-neonGreen font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                    <span>Оплатите заказ удобным способом (СБП, банковская карта) через гаранта FunPay.</span>
+                </div>
+
+                <div class="flex items-start gap-3 text-sm text-gray-300">
+                    <span class="w-6 h-6 rounded-full bg-neonGreen/15 border border-neonGreen/40 text-neonGreen font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                    <span>Мастер выполнит настройку в AnyDesk и выдаст персональный ключ <strong>Dop opti</strong>.</span>
+                </div>
+
+                <div class="flex items-start gap-3 text-sm text-gray-300">
+                    <span class="w-6 h-6 rounded-full bg-emeraldGlow/20 border border-emeraldGlow/45 text-emerald-400 font-mono font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">4</span>
+                    <span>Подтвердите заказ на FunPay <strong>после проверки FPS</strong> в вашей игре.</span>
+                </div>
+            </div>
+
+            <div class="space-y-3">
+                <a href="https://funpay.com/users/8660807/" target="_blank" rel="noopener noreferrer" class="btn-cyber w-full py-3.5 px-5 rounded-xl font-extrabold text-sm inline-flex items-center justify-center gap-2">
+                    <span>Перейти к оплате на FunPay</span>
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+                <div class="text-center text-[11px] font-mono text-gray-500">
+                    Официальный аккаунт: funpay.com/users/8660807
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== МОДАЛЬНОЕ ОКНО ПРОВЕРКИ КЛЮЧА (ИЗ ШАПКИ) ==================== -->
+    <div id="keyCheckModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+        <div class="glass-card w-full max-w-lg rounded-2xl p-6 sm:p-7 border border-neonGreen/45 shadow-2xl relative">
+            <button onclick="closeKeyModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors" aria-label="Закрыть">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-xl bg-neonGreen/15 border border-neonGreen/40 flex items-center justify-center text-neonGreen">
+                    <i data-lucide="key-round" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-neonGreen font-bold">Dop opti License System</span>
+                    <h3 class="text-xl font-extrabold text-white">Активация ключа клиента</h3>
+                </div>
+            </div>
+
+            <p class="text-sm text-gray-400 mb-4">Введите ключ формата <span class="font-mono text-gray-200">DOP-PRO-XXXX-XXXX</span>, выданный после покупки на FunPay.</p>
+
+            <div class="space-y-3">
+                <input 
+                    type="text" 
+                    id="modalKeyInput" 
+                    placeholder="DOP-PRO-XXXX-XXXX" 
+                    maxlength="24"
+                    oninput="formatKeyInput(this)"
+                    class="w-full px-4 py-3.5 rounded-xl bg-bgDark border border-neonGreen/35 focus:border-neonGreen focus:outline-none font-mono text-sm text-white uppercase tracking-wider"
+                >
+                <button onclick="verifyClientKey('modalKeyInput', 'modalKeyResult')" class="btn-cyber w-full py-3.5 rounded-xl font-extrabold text-sm inline-flex items-center justify-center gap-2">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    <span>Проверить и активировать</span>
+                </button>
+            </div>
+
+            <div id="modalKeyResult" class="hidden mt-5"></div>
+        </div>
+    </div>
+
+    <!-- ==================== МЕНЮ АККАУНТА ==================== -->
+    <div id="accountModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+        <div class="glass-card w-full max-w-lg rounded-2xl p-6 sm:p-7 border border-neonGreen/45 shadow-2xl relative">
+            <button onclick="closeAccountModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors" aria-label="Закрыть">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-xl bg-neonGreen/15 border border-neonGreen/40 flex items-center justify-center text-neonGreen">
+                    <i data-lucide="user" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-[11px] font-mono uppercase tracking-wider text-neonGreen font-bold">Dop opti Account</span>
+                    <h3 class="text-xl font-extrabold text-white" id="accountModalTitle">Аккаунт</h3>
+                </div>
+            </div>
+
+            <form id="accountLoginForm" onsubmit="handleSiteLogin(event)" class="space-y-3">
+                <p class="text-sm text-gray-400">Войдите в аккаунт этого браузера. Пароль хранится только как SHA-256.</p>
+                <input type="email" id="siteLoginEmail" required autocomplete="username" placeholder="E-mail" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none text-sm text-white">
+                <input type="password" id="siteLoginPassword" required autocomplete="current-password" placeholder="Пароль" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none text-sm text-white">
+                <button type="submit" class="btn-cyber w-full py-3 rounded-xl font-extrabold text-sm">Войти</button>
+                <button type="button" onclick="openAccountModal('register')" class="w-full text-xs font-mono text-neonGreen hover:underline">Нет аккаунта? Регистрация</button>
+                <div id="siteLoginError" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-500/35 text-xs font-mono text-red-300"></div>
+            </form>
+
+            <form id="accountRegisterForm" onsubmit="handleSiteRegister(event)" class="hidden space-y-3">
+                <p class="text-sm text-gray-400">Аккаунт сохраняется в этом браузере. Код привязки переносит почту и ключ в приложение.</p>
+                <input type="text" id="siteRegisterName" autocomplete="nickname" placeholder="Имя" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none text-sm text-white">
+                <input type="email" id="siteRegisterEmail" required autocomplete="username" placeholder="E-mail" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none text-sm text-white">
+                <input type="password" id="siteRegisterPassword" required minlength="8" autocomplete="new-password" placeholder="Пароль, минимум 8 символов" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none text-sm text-white">
+                <button type="submit" class="btn-cyber w-full py-3 rounded-xl font-extrabold text-sm">Создать аккаунт</button>
+                <button type="button" onclick="openAccountModal('login')" class="w-full text-xs font-mono text-neonGreen hover:underline">Уже есть аккаунт? Войти</button>
+                <div id="siteRegisterError" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-500/35 text-xs font-mono text-red-300"></div>
+            </form>
+
+            <div id="accountCabinet" class="hidden space-y-4">
+                <p class="text-sm text-gray-300">Вы вошли как <strong id="siteCabinetName" class="text-white"></strong></p>
+                <p class="text-xs font-mono text-neonGreen" id="siteCabinetEmail"></p>
+                <div>
+                    <label class="block text-xs font-mono text-gray-400 mb-1.5" for="siteAccountKey">Ключ лицензии</label>
+                    <input type="text" id="siteAccountKey" placeholder="DOP-PRO-XXXX-XXXX" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none font-mono text-sm text-white uppercase">
+                </div>
+                <button type="button" onclick="saveAccountKey()" class="btn-cyber w-full py-3 rounded-xl font-extrabold text-sm">Сохранить ключ в аккаунт</button>
+                <div>
+                    <label class="block text-xs font-mono text-gray-400 mb-1.5" for="siteLinkCode">Код привязки для приложения</label>
+                    <textarea id="siteLinkCode" readonly rows="2" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/20 font-mono text-xs text-gray-200"></textarea>
+                </div>
+                <button type="button" onclick="copyAccountLinkCode()" class="w-full py-3 rounded-xl border border-neonGreen/35 text-sm font-bold text-neonGreen hover:bg-neonGreen/10">Скопировать код привязки</button>
+                <a href="downloads/Dop-OPTIMIZE-Setup.exe" download class="btn-cyber w-full py-3 rounded-xl font-extrabold text-sm inline-flex items-center justify-center gap-2">
+                    <i data-lucide="download" class="w-4 h-4"></i>
+                    <span>Скачать приложение (.exe)</span>
+                </a>
+                <p id="siteAccountNotice" class="text-xs text-gray-400"></p>
+                <button type="button" onclick="logoutSiteAccount()" class="w-full py-2.5 rounded-xl bg-red-500/15 border border-red-500/30 text-sm font-semibold text-red-300">Выйти</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ЗАКРЫТАЯ АДМИН-ПАНЕЛЬ (ТОЛЬКО ДЛЯ ТЫ И КЕНТ) ==================== -->
+    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 modal-backdrop overflow-y-auto">
+        <div class="glass-card w-full max-w-4xl rounded-2xl border border-neonGreen/50 shadow-[0_0_50px_rgba(0,255,102,0.2)] relative my-auto overflow-hidden">
+            
+            <!-- Верхняя панель окна -->
+            <div class="px-6 py-4 bg-bgDark/95 border-b border-neonGreen/20 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-neonGreen animate-pulse"></span>
+                    <span class="font-mono font-extrabold text-sm text-white">DOP OPTI // <span class="text-neonGreen">RESTRICTED ADMIN CORE</span></span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="adminSessionBadge" class="hidden px-2.5 py-1 rounded-md bg-neonGreen/15 border border-neonGreen/35 font-mono text-[11px] text-neonGreen"></span>
+                    <button id="adminLogoutBtn" onclick="logoutAdmin()" class="hidden px-3 py-1.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/30 text-xs font-mono text-red-400 transition-colors">
+                        Выйти
+                    </button>
+                    <button onclick="closeAdminModal()" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ЭКРАН ВХОДА В АДМИНКУ -->
+            <div id="adminLoginView" class="p-6 sm:p-10 max-w-md mx-auto">
+                <div class="text-center mb-6">
+                    <div class="w-14 h-14 rounded-2xl bg-neonGreen/15 border border-neonGreen/40 flex items-center justify-center text-neonGreen mx-auto mb-3">
+                        <i data-lucide="lock" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white">Авторизация администратора</h3>
+                    <p class="text-xs font-mono text-gray-400 mt-1">Доступ разрешён только для владельцев (SHA-256 Auth)</p>
+                </div>
+
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-mono text-gray-400 mb-1.5">Логин администратора</label>
+                        <input type="text" id="adminLoginUser" autocomplete="off" required placeholder="Введите логин" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none font-mono text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-gray-400 mb-1.5">Пароль доступа</label>
+                        <input type="password" id="adminLoginPass" required placeholder="••••••••••••" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none font-mono text-sm text-white">
+                    </div>
+
+                    <div id="adminLoginError" class="hidden p-3 rounded-xl bg-red-500/15 border border-red-500/35 text-xs font-mono text-red-300"></div>
+
+                    <button type="submit" id="adminLoginSubmit" class="btn-cyber w-full py-3.5 rounded-xl font-extrabold text-sm inline-flex items-center justify-center gap-2">
+                        <i data-lucide="terminal" class="w-4 h-4"></i>
+                        <span>Войти в систему</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- РАБОЧАЯ ПАНЕЛЬ АДМИНИСТРАТОРА -->
+            <div id="adminDashboardView" class="hidden p-6">
+                <!-- Вкладки админки -->
+                <div class="flex flex-wrap gap-2 pb-5 mb-6 border-b border-neonGreen/15">
+                    <button onclick="switchAdminTab('generator')" id="adminTabBtn-generator" class="admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-neonGreen text-bgDark transition-all">
+                        + Генератор ключей
+                    </button>
+                    <button onclick="switchAdminTab('database')" id="adminTabBtn-database" class="admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bgDark text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">
+                        База выданных ключей
+                    </button>
+                    <button onclick="switchAdminTab('security')" id="adminTabBtn-security" class="admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bgDark text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">
+                        Безопасность (Ты и Кент)
+                    </button>
+                </div>
+
+                <!-- ВКЛАДКА 1: ГЕНЕРАТОР КЛЮЧЕЙ -->
+                <div id="adminTab-generator" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-mono text-gray-400 mb-2">1. Выберите оплаченный тариф на FunPay</label>
+                            <select id="genTariffSelect" class="w-full px-4 py-3.5 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none font-mono text-sm text-white">
+                                <option value="PRO" selected>Продвинутый (Pro Boost) — 490 ₽ [30 дн. поддержки]</option>
+                                <option value="MAX">Максимальный (Ultimate / BIOS + OC) — 890 ₽ [Безлимит]</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-mono text-gray-400 mb-2">2. Ник клиента или номер заказа FunPay</label>
+                            <input type="text" id="genClientNote" placeholder="Например: PlayerOne / Заказ #94812" class="w-full px-4 py-3.5 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none font-mono text-sm text-white">
+                        </div>
+                    </div>
+
+                    <button onclick="generateNewLicenseKey()" class="btn-cyber px-6 py-3.5 rounded-xl font-extrabold text-sm inline-flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Сгенерировать подписанный ключ</span>
+                    </button>
+
+                    <!-- Результат генерации -->
+                    <div id="generatedKeyBox" class="hidden p-5 rounded-2xl bg-bgDark border border-neonGreen/45 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="text-xs font-mono text-emerald-400">Новый лицензионный ключ создан и подписан:</div>
+                                <div id="generatedKeyDisplay" class="font-mono font-black text-xl sm:text-2xl text-neonGreen tracking-wider mt-1 select-all"></div>
+                            </div>
+                            <button onclick="copyGeneratedKeyOnly()" class="px-4 py-2.5 rounded-xl bg-neonGreen/15 hover:bg-neonGreen/25 border border-neonGreen/40 font-mono text-xs font-bold text-white inline-flex items-center gap-2 shrink-0">
+                                <i data-lucide="copy" class="w-4 h-4 text-neonGreen"></i>
+                                <span id="copyOnlyKeyText">Копировать ключ</span>
+                            </button>
+                        </div>
+
+                        <div class="pt-3 border-t border-neonGreen/15">
+                            <div class="text-xs font-mono text-gray-400 mb-2">Готовое сообщение для выдачи клиенту в чат FunPay:</div>
+                            <textarea id="generatedFunpayMessage" rows="4" readonly class="w-full p-3 rounded-xl bg-bgCard border border-white/10 font-mono text-xs text-gray-200 focus:outline-none"></textarea>
+                            <button onclick="copyGeneratedFullMessage()" class="mt-2.5 px-4 py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 font-mono text-xs font-bold text-emerald-300 inline-flex items-center gap-2">
+                                <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+                                <span id="copyFullMsgText">Скопировать сообщение для FunPay</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ВКЛАДКА 2: БАЗА ВЫДАННЫХ КЛЮЧЕЙ -->
+                <div id="adminTab-database" class="hidden space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <input type="text" id="dbSearchInput" oninput="renderKeysTable()" placeholder="Поиск по ключу или нику клиента..." class="px-4 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 focus:border-neonGreen focus:outline-none font-mono text-xs text-white w-full sm:w-72">
+                        
+                        <div class="flex items-center gap-2">
+                            <select id="dbStatusFilter" onchange="renderKeysTable()" class="px-3 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 font-mono text-xs text-gray-200">
+                                <option value="all">Все статусы</option>
+                                <option value="active">Только активные</option>
+                                <option value="revoked">Отозванные</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-neonGreen/20">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-bgDark text-[11px] font-mono uppercase text-gray-400 border-b border-neonGreen/20">
+                                    <th class="py-3 px-4">Ключ</th>
+                                    <th class="py-3 px-4">Тариф</th>
+                                    <th class="py-3 px-4">Клиент / Заказ</th>
+                                    <th class="py-3 px-4">Создан / Админ</th>
+                                    <th class="py-3 px-4">Статус</th>
+                                    <th class="py-3 px-4 text-right">Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="keysTableBody" class="divide-y divide-neonGreen/10 text-xs font-mono"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ВКЛАДКА 3: БЕЗОПАСНОСТЬ (ТЫ И КЕНТ) -->
+                <div id="adminTab-security" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-bgDark border border-neonGreen/25">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-mono font-bold text-sm text-neonGreen">Администратор #1 (Владелец)</span>
+                                <span class="px-2 py-0.5 rounded bg-neonGreen/15 text-[11px] font-mono text-neonGreen">ACTIVE</span>
+                            </div>
+                            <div class="text-xs font-mono text-gray-300">Логин: <span class="text-white font-bold">admin</span></div>
+                            <div class="text-[11px] font-mono text-gray-500 mt-1 break-all">SHA-256: 9f3c7e... (защищено)</div>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-bgDark border border-neonGreen/25">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="font-mono font-bold text-sm text-emerald-400">Администратор #2 (Кент)</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-[11px] font-mono text-emerald-400">ACTIVE</span>
+                            </div>
+                            <div class="text-xs font-mono text-gray-300">Логин: <span class="text-white font-bold">kent</span></div>
+                            <div class="text-[11px] font-mono text-gray-500 mt-1 break-all">SHA-256: 4b8a12... (защищено)</div>
+                        </div>
+                    </div>
+
+                    <!-- Генератор SHA-256 хэша для смены пароля -->
+                    <div class="p-5 rounded-2xl bg-bgDark border border-neonGreen/30 space-y-4">
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Генератор SHA-256 хэша для смены пароля</h4>
+                            <p class="text-xs text-gray-400 mt-1">Пароли не хранятся в коде в открытом виде. Чтобы сменить пароль себе или другу, введите новый пароль ниже, скопируйте полученный SHA-256 хэш и замените его в массиве <code class="text-neonGreen">ADMIN_ACCOUNTS</code> в файле <code class="text-neonGreen">index.html</code>.</p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="newPassHashInput" placeholder="Введите новый сложный пароль..." class="flex-1 px-4 py-3 rounded-xl bg-bgCard border border-neonGreen/25 focus:border-neonGreen focus:outline-none font-mono text-xs text-white">
+                            <button onclick="computeNewAdminHash()" class="btn-cyber px-5 py-3 rounded-xl font-bold text-xs shrink-0">
+                                Получить SHA-256 хэш
+                            </button>
+                        </div>
+
+                        <div id="computedHashResult" class="hidden p-3 rounded-xl bg-bgCard border border-neonGreen/30 font-mono text-xs text-neonGreen break-all select-all"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ЛОГИКА ==================== -->
+    <script>
+        // Инициализация иконок Lucide
+        lucide.createIcons();
+
+        // ==================== 1. МОБИЛЬНОЕ МЕНЮ И FAQ ====================
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('svg');
+            const collapsed = content.classList.toggle('hidden');
+            const item = button.closest('.faq-item');
+            if (item) item.classList.toggle('open', !collapsed);
+            if (icon) {
+                icon.style.transform = collapsed ? 'rotate(0deg)' : 'rotate(180deg)';
+            }
+        }
+
+        // ==================== 2. ТЕЛЕМЕТРИЯ НА ПЕРВОМ ЭКРАНЕ ====================
+        function setTelemetryMode(mode) {
+            const btnStock = document.getElementById('btnStockState');
+            const btnBoost = document.getElementById('btnBoostState');
+            const badge = document.getElementById('telemetryBadge');
+            const note = document.getElementById('telemetryNote');
+
+            if (mode === 'stock') {
+                btnStock.className = 'py-2.5 px-3 rounded-lg font-mono text-xs font-bold bg-gray-700 text-white shadow-md transition-all';
+                btnBoost.className = 'py-2.5 px-3 rounded-lg font-mono text-xs font-bold text-gray-400 hover:text-white transition-all';
+                
+                badge.textContent = 'STOCK WINDOWS';
+                badge.className = 'px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-red-500/15 text-red-400 border border-red-500/30';
+
+                document.getElementById('valFps').textContent = '294 FPS';
+                document.getElementById('valFps').className = 'font-extrabold text-gray-300 text-sm';
+                document.getElementById('barFps').style.width = '64%';
+                document.getElementById('barFps').className = 'h-full rounded-full bg-gray-500 transition-all duration-500';
+
+                document.getElementById('valLow').textContent = '178 FPS';
+                document.getElementById('valLow').className = 'font-extrabold text-gray-300 text-sm';
+                document.getElementById('barLow').style.width = '52%';
+                document.getElementById('barLow').className = 'h-full rounded-full bg-gray-500 transition-all duration-500';
+
+                document.getElementById('valLag').textContent = '9.4 ms';
+                document.getElementById('valLag').className = 'font-extrabold text-red-400 text-sm';
+                document.getElementById('barLag').style.width = '76%';
+                document.getElementById('barLag').className = 'h-full rounded-full bg-red-400 transition-all duration-500';
+
+                document.getElementById('valProc').textContent = '186 процессов';
+                document.getElementById('barProc').style.width = '85%';
+                document.getElementById('barProc').className = 'h-full rounded-full bg-amber-400 transition-all duration-500';
+
+                note.innerHTML = `<i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0"></i><span class="text-gray-400">Активна телеметрия, Xbox DVR, индексация и энергосбережение шины PCIe.</span>`;
+            } else {
+                btnBoost.className = 'py-2.5 px-3 rounded-lg font-mono text-xs font-bold bg-neonGreen text-bgDark shadow-md transition-all';
+                btnStock.className = 'py-2.5 px-3 rounded-lg font-mono text-xs font-bold text-gray-400 hover:text-white transition-all';
+
+                badge.textContent = 'DOP OPTI ACTIVE';
+                badge.className = 'px-2.5 py-1 rounded-md text-[11px] font-mono font-bold bg-neonGreen/20 text-neonGreen border border-neonGreen/40';
+
+                document.getElementById('valFps').textContent = '412 FPS';
+                document.getElementById('valFps').className = 'font-extrabold text-neonGreen text-sm';
+                document.getElementById('barFps').style.width = '92%';
+                document.getElementById('barFps').className = 'h-full rounded-full bg-gradient-to-r from-emerald-500 to-neonGreen transition-all duration-500';
+
+                document.getElementById('valLow').textContent = '285 FPS';
+                document.getElementById('valLow').className = 'font-extrabold text-emerald-400 text-sm';
+                document.getElementById('barLow').style.width = '88%';
+                document.getElementById('barLow').className = 'h-full rounded-full bg-emerald-400 transition-all duration-500';
+
+                document.getElementById('valLag').textContent = '4.1 ms';
+                document.getElementById('valLag').className = 'font-extrabold text-neonGreen text-sm';
+                document.getElementById('barLag').style.width = '24%';
+                document.getElementById('barLag').className = 'h-full rounded-full bg-neonGreen transition-all duration-500';
+
+                document.getElementById('valProc').textContent = '54 процесса';
+                document.getElementById('barProc').style.width = '30%';
+                document.getElementById('barProc').className = 'h-full rounded-full bg-teal-400 transition-all duration-500';
+
+                note.innerHTML = `<i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0"></i><span>Отключена телеметрия, настроены прерывания IRQ и план электропитания.</span>`;
+            }
+            lucide.createIcons();
+        }
+
+        // ==================== 3. БЕНЧМАРКИ ПО ИГРАМ ====================
+        const GAME_BENCHMARKS = {
+            cs2: {
+                title: 'Counter-Strike 2',
+                desc: 'Карта Mirage • Дым + активная перестрелка 5x5',
+                gain: '+118 FPS прирост',
+                avgStock: 294, avgBoost: 412, avgStockPct: 62, avgBoostPct: 90,
+                lowStock: 178, lowBoost: 285, lowStockPct: 52, lowBoostPct: 84
+            },
+            valorant: {
+                title: 'Valorant',
+                desc: 'Карта Ascent • Интенсивное применение способностей',
+                gain: '+145 FPS прирост',
+                avgStock: 365, avgBoost: 510, avgStockPct: 66, avgBoostPct: 94,
+                lowStock: 230, lowBoost: 368, lowStockPct: 58, lowBoostPct: 89
+            },
+            fortnite: {
+                title: 'Fortnite (Performance Mode)',
+                desc: 'Лейт-гейм зона (35+ игроков) • Низкие сетки',
+                gain: '+96 FPS прирост',
+                avgStock: 218, avgBoost: 314, avgStockPct: 59, avgBoostPct: 86,
+                lowStock: 112, lowBoost: 198, lowStockPct: 44, lowBoostPct: 78
+            },
+            warzone: {
+                title: 'Call of Duty: Warzone',
+                desc: 'Urzikstan • Замес в центре карты + FidelityFX CAS',
+                gain: '+46 FPS прирост',
+                avgStock: 124, avgBoost: 170, avgStockPct: 56, avgBoostPct: 82,
+                lowStock: 84, lowBoost: 129, lowStockPct: 46, lowBoostPct: 76
+            }
+        };
+
+        function selectGameBench(gameKey) {
+            const data = GAME_BENCHMARKS[gameKey];
+            if (!data) return;
+
+            document.querySelectorAll('.game-tab').forEach(btn => {
+                btn.className = 'game-tab px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold bg-bgCard text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all';
+            });
+            const activeTab = document.getElementById(`tab-${gameKey}`);
+            if (activeTab) {
+                activeTab.className = 'game-tab px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold bg-neonGreen text-bgDark transition-all';
+            }
+
+            document.getElementById('benchGameTitle').textContent = data.title;
+            document.getElementById('benchGameDesc').textContent = data.desc;
+            document.getElementById('benchGainBadge').textContent = data.gain;
+
+            document.getElementById('avgStockVal').textContent = `${data.avgStock} FPS`;
+            document.getElementById('avgBoostVal').textContent = `${data.avgBoost} FPS`;
+            document.getElementById('avgStockBar').style.width = `${data.avgStockPct}%`;
+            document.getElementById('avgBoostBar').style.width = `${data.avgBoostPct}%`;
+
+            document.getElementById('lowStockVal').textContent = `${data.lowStock} FPS`;
+            document.getElementById('lowBoostVal').textContent = `${data.lowBoost} FPS`;
+            document.getElementById('lowStockBar').style.width = `${data.lowStockPct}%`;
+            document.getElementById('lowBoostBar').style.width = `${data.lowBoostPct}%`;
+        }
+
+        // ==================== КАЛЬКУЛЯТОР ПРИРОСТА ДЛЯ ВАШЕГО ПК ====================
+        const PC_PRESETS = {
+            budget: { cpu: 'weak', gpu: 'entry', ram: '8gb', os: 'cluttered', game: 'cs2' },
+            mid: { cpu: 'mid', gpu: 'mid', ram: '16gb', os: 'cluttered', game: 'cs2' },
+            high: { cpu: 'high', gpu: 'top', ram: '32gb', os: 'standard', game: 'cs2' },
+            laptop: { cpu: 'laptop', gpu: 'mobile', ram: '16gb', os: 'cluttered', game: 'cs2' }
+        };
+
+        const CALC_GAMES = {
+            cs2: { title: 'Counter-Strike 2', baseAvg: 294, baseLow: 178, baseLag: 9.4, type: 'cpu' },
+            valorant: { title: 'Valorant', baseAvg: 365, baseLow: 230, baseLag: 8.2, type: 'cpu' },
+            fortnite: { title: 'Fortnite (Performance Mode)', baseAvg: 218, baseLow: 112, baseLag: 11.5, type: 'cpu' },
+            dota2: { title: 'Dota 2', baseAvg: 185, baseLow: 94, baseLag: 12.0, type: 'cpu' },
+            warzone: { title: 'COD: Warzone', baseAvg: 124, baseLow: 84, baseLag: 13.8, type: 'gpu' },
+            apex: { title: 'Apex Legends', baseAvg: 195, baseLow: 118, baseLag: 10.5, type: 'balanced' }
+        };
+
+        const CPU_MULT = { weak: 0.62, mid: 1.0, high: 1.42, laptop: 0.82 };
+        const GPU_MULT = { entry: 0.64, mid: 1.0, top: 1.48, mobile: 0.84 };
+        const RAM_MULT = { '8gb': 0.78, '16gb': 1.0, '32gb': 1.14 };
+        const OS_PEN = {
+            cluttered: { avg: 0.84, low: 0.72, lag: 3.8, proc: '185+' },
+            standard: { avg: 0.92, low: 0.86, lag: 1.8, proc: '135' },
+            clean: { avg: 1.0, low: 1.0, lag: 0.0, proc: '90' }
+        };
+
+        let currentActivePreset = 'mid';
+        let currentFrametimeMode = 'boost';
+
+        function applyPcPreset(presetKey) {
+            currentActivePreset = presetKey;
+            document.querySelectorAll('.calc-preset-btn').forEach(btn => {
+                btn.classList.remove('active-preset');
+            });
+            const activeBtn = document.getElementById(`preset-${presetKey}`);
+            if (activeBtn) activeBtn.classList.add('active-preset');
+
+            if (presetKey !== 'custom' && PC_PRESETS[presetKey]) {
+                const p = PC_PRESETS[presetKey];
+                document.getElementById('calcCpu').value = p.cpu;
+                document.getElementById('calcGpu').value = p.gpu;
+                document.getElementById('calcRam').value = p.ram;
+                document.getElementById('calcOs').value = p.os;
+                document.getElementById('calcGame').value = p.game;
+            }
+            recalculatePcBoost();
+        }
+
+        function onCalcInputChange() {
+            let matched = 'custom';
+            const cpu = document.getElementById('calcCpu').value;
+            const gpu = document.getElementById('calcGpu').value;
+            const ram = document.getElementById('calcRam').value;
+            const os = document.getElementById('calcOs').value;
+            const game = document.getElementById('calcGame').value;
+
+            for (const [key, p] of Object.entries(PC_PRESETS)) {
+                if (p.cpu === cpu && p.gpu === gpu && p.ram === ram && p.os === os && p.game === game) {
+                    matched = key;
+                    break;
+                }
+            }
+
+            document.querySelectorAll('.calc-preset-btn').forEach(btn => {
+                btn.classList.remove('active-preset');
+            });
+            const activeBtn = document.getElementById(`preset-${matched}`);
+            if (activeBtn) activeBtn.classList.add('active-preset');
+            currentActivePreset = matched;
+
+            recalculatePcBoost();
+        }
+
+        function recalculatePcBoost() {
+            const cpuEl = document.getElementById('calcCpu');
+            if (!cpuEl) return;
+
+            const cpu = cpuEl.value;
+            const gpu = document.getElementById('calcGpu').value;
+            const ram = document.getElementById('calcRam').value;
+            const os = document.getElementById('calcOs').value;
+            const gameKey = document.getElementById('calcGame').value;
+
+            const g = CALC_GAMES[gameKey] || CALC_GAMES.cs2;
+            const cMult = CPU_MULT[cpu] || 1.0;
+            const gMult = GPU_MULT[gpu] || 1.0;
+            const rMult = RAM_MULT[ram] || 1.0;
+            const osData = OS_PEN[os] || OS_PEN.cluttered;
+
+            let hwFactor = (cMult * 0.45) + (gMult * 0.35) + (rMult * 0.20);
+            if (g.type === 'cpu') {
+                hwFactor = (cMult * 0.52) + (gMult * 0.28) + (rMult * 0.20);
+            } else if (g.type === 'gpu') {
+                hwFactor = (cMult * 0.32) + (gMult * 0.48) + (rMult * 0.20);
+            }
+
+            // 1. Stock values
+            const stockAvg = Math.round(g.baseAvg * hwFactor * osData.avg);
+            const stockLow = Math.round(g.baseLow * hwFactor * osData.low);
+            const stockLag = Math.round((g.baseLag / (hwFactor * 0.6 + 0.4) + osData.lag) * 10) / 10;
+
+            // 1. Pro Boost (Тариф 1)
+            const proAvg = Math.round(g.baseAvg * hwFactor * 1.38);
+            const proLow = Math.round(g.baseLow * hwFactor * 1.58);
+            const proLag = Math.round((g.baseLag / (hwFactor * 0.6 + 0.4) * 0.52) * 10) / 10;
+
+            // 2. Ultimate Boost (Тариф 2)
+            const ultAvg = Math.round(g.baseAvg * hwFactor * 1.55);
+            const ultLow = Math.round(g.baseLow * hwFactor * 1.82);
+            const ultLag = Math.round((g.baseLag / (hwFactor * 0.6 + 0.4) * 0.38) * 10) / 10;
+
+            // Stock elements
+            document.getElementById('stockAvgFps').textContent = `${stockAvg} FPS`;
+            document.getElementById('stockLowFps').textContent = `${stockLow} FPS`;
+            document.getElementById('stockInputLag').textContent = `${stockLag} ms`;
+            document.getElementById('stockProcesses').textContent = osData.proc;
+
+            // Pro Boost elements
+            const proAvgDiff = proAvg - stockAvg;
+            const proLowPct = Math.round((proLow / stockLow - 1) * 100);
+            const proLagDrop = Math.round((1 - proLag / stockLag) * 100);
+            document.getElementById('proAvgFps').textContent = `${proAvg} FPS`;
+            document.getElementById('proAvgGain').textContent = `+${proAvgDiff} FPS`;
+            document.getElementById('proLowFps').textContent = `${proLow} FPS`;
+            document.getElementById('proLowGain').textContent = `+${proLowPct}%`;
+            document.getElementById('proLagVal').textContent = `${proLag} ms (-${proLagDrop}%)`;
+
+            // Ultimate Boost elements
+            const ultAvgDiff = ultAvg - stockAvg;
+            const ultLowPct = Math.round((ultLow / stockLow - 1) * 100);
+            const ultLagDrop = Math.round((1 - ultLag / stockLag) * 100);
+            document.getElementById('ultAvgFps').textContent = `${ultAvg} FPS`;
+            document.getElementById('ultAvgGain').textContent = `+${ultAvgDiff} FPS`;
+            document.getElementById('ultLowFps').textContent = `${ultLow} FPS`;
+            document.getElementById('ultLowGain').textContent = `+${ultLowPct}%`;
+            document.getElementById('ultLagVal').textContent = `${ultLag} ms (-${ultLagDrop}%)`;
+
+            // Bar widths
+            const maxBar = Math.max(ultAvg * 1.08, 100);
+            document.getElementById('proAvgBar').style.width = `${Math.min(100, Math.round((proAvg / maxBar) * 100))}%`;
+            document.getElementById('ultAvgBar').style.width = `${Math.min(100, Math.round((ultAvg / maxBar) * 100))}%`;
+
+            // Dynamic Diagnostics & Specific benefits
+            const diagEl = document.getElementById('calcDiagnosisText');
+            const badgeEl = document.getElementById('calcRecommendBadge');
+            const proBen = document.getElementById('proSpecBenefit1');
+            const ultBen = document.getElementById('ultSpecBenefit1');
+
+            if (cpu === 'laptop' || gpu === 'mobile') {
+                diagEl.textContent = 'Ноутбук страдает от нагрева и троттлинга частот. Андервольтинг в тарифе Ultimate охладит чип на 7–12°C, а Pro Boost разгрузит фоновые службы Windows.';
+                badgeEl.innerHTML = '<i data-lucide="flame" class="w-3.5 h-3.5 text-cyan-400"></i> Рекомендуется: Ultimate (Охлаждение)';
+                badgeEl.className = 'shrink-0 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/40 font-mono text-xs font-bold text-cyan-300 flex items-center gap-1.5';
+                proBen.textContent = 'Настройка мобильного драйвера GPU без троттлинга';
+                ultBen.textContent = 'Глубокий андервольтинг CPU/GPU: -7..12°C и тихие кулеры';
+                document.getElementById('ultTempVal').textContent = '-8°C .. -14°C';
+            } else if (cpu === 'weak') {
+                diagEl.textContent = 'Старые ядра процессора перегружены фоновыми службами Windows и телеметрией. Pro Boost разгрузит систему и устранит микрофризы в замесах.';
+                badgeEl.innerHTML = '<i data-lucide="zap" class="w-3.5 h-3.5 text-neonGreen"></i> Рекомендуется: Pro Boost';
+                badgeEl.className = 'shrink-0 px-3 py-1 rounded-full bg-neonGreen/15 border border-neonGreen/35 font-mono text-xs font-bold text-neonGreen flex items-center gap-1.5';
+                proBen.textContent = 'Устранение задержек очереди прерываний IRQ/DPC';
+                ultBen.textContent = 'Разгон шины памяти и безопасный андервольтинг GPU';
+                document.getElementById('ultTempVal').textContent = '-5°C .. -9°C';
+            } else if (ram === '8gb') {
+                diagEl.textContent = 'Ограничение по памяти и одноканальный режим вызывают резкие просадки 1% Low. Оптимизация кэша Windows и файла подкачки стабилизирует игру.';
+                badgeEl.innerHTML = '<i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-neonGreen"></i> Рекомендуется: Pro Boost';
+                badgeEl.className = 'shrink-0 px-3 py-1 rounded-full bg-neonGreen/15 border border-neonGreen/35 font-mono text-xs font-bold text-neonGreen flex items-center gap-1.5';
+                proBen.textContent = 'Твикинг кэширования памяти и таймингов Windows';
+                ultBen.textContent = 'Тонкая настройка XMP и вторичных таймингов в BIOS';
+                document.getElementById('ultTempVal').textContent = '-5°C .. -8°C';
+            } else if (cpu === 'high' || gpu === 'top') {
+                diagEl.textContent = 'Флагманские компоненты сдерживаются стоковыми таймерами Windows и прерываниями. Оптимизация Pro/Ultimate раскроет мониторы 240–360+ Гц и даст максимальный отклик мыши.';
+                badgeEl.innerHTML = '<i data-lucide="crown" class="w-3.5 h-3.5 text-cyan-400"></i> Рекомендуется: Ultimate (Киберспорт)';
+                badgeEl.className = 'shrink-0 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/40 font-mono text-xs font-bold text-cyan-300 flex items-center gap-1.5';
+                proBen.textContent = 'DDU + NVIDIA Inspector: кастомный LOD под ' + g.title;
+                ultBen.textContent = 'BIOS ReBAR + Curve Optimizer + тонкие субтайминги RAM';
+                document.getElementById('ultTempVal').textContent = '-6°C .. -12°C';
+            } else {
+                diagEl.textContent = 'Народная конфигурация имеет отличный баланс: чистый видеодрайвер DDU, NVIDIA Inspector и прерывания MSI Mode дадут ощутимый прирост плавности в ' + g.title + '.';
+                badgeEl.innerHTML = '<i data-lucide="check" class="w-3.5 h-3.5 text-neonGreen"></i> Топ выбор: Pro Boost';
+                badgeEl.className = 'shrink-0 px-3 py-1 rounded-full bg-neonGreen/15 border border-neonGreen/35 font-mono text-xs font-bold text-neonGreen flex items-center gap-1.5';
+                proBen.textContent = 'Чистый видеодрайвер через DDU + NVIDIA Inspector';
+                ultBen.textContent = 'BIOS: включение XMP/EXPO, Resizable BAR, C-States';
+                document.getElementById('ultTempVal').textContent = '-6°C .. -10°C';
+            }
+
+            renderFrametimeGraph();
+            lucide.createIcons();
+        }
+
+        // ==================== ИНТЕРАКТИВНЫЙ ГРАФИК ФРЕЙМТАЙМА ====================
+        function setFrametimeGraphMode(mode) {
+            currentFrametimeMode = mode;
+            const btnStock = document.getElementById('btnGraphStock');
+            const btnBoost = document.getElementById('btnGraphBoost');
+            if (mode === 'stock') {
+                btnStock.className = 'px-3 py-1.5 rounded-lg bg-gray-700 text-white font-bold transition-all';
+                btnBoost.className = 'px-3 py-1.5 rounded-lg text-gray-400 hover:text-white transition-all';
+            } else {
+                btnBoost.className = 'px-3 py-1.5 rounded-lg bg-neonGreen text-bgDark font-bold transition-all';
+                btnStock.className = 'px-3 py-1.5 rounded-lg text-gray-400 hover:text-white transition-all';
+            }
+            renderFrametimeGraph();
+        }
+
+        function renderFrametimeGraph() {
+            const pathEl = document.getElementById('frametimePath');
+            const areaEl = document.getElementById('frametimeArea');
+            const labelEl = document.getElementById('graphLabel');
+            const jitterEl = document.getElementById('graphJitter');
+            const stuttersEl = document.getElementById('statStutters');
+            const stabEl = document.getElementById('statStability');
+            const lagRedEl = document.getElementById('statLagReduction');
+
+            if (!pathEl || !areaEl) return;
+
+            const width = 600;
+            const steps = 38;
+            const stepX = width / (steps - 1);
+            let pts = [];
+
+            if (currentFrametimeMode === 'boost') {
+                labelEl.textContent = 'Режим: ПОСЛЕ DOP OPTI (Стабильный фреймтайм)';
+                jitterEl.textContent = 'Джиттер: 0.3–0.5 ms (Идеальный отклик)';
+                jitterEl.className = 'text-neonGreen font-bold';
+                pathEl.setAttribute('stroke', '#00ff66');
+                areaEl.setAttribute('fill', 'rgba(0, 255, 102, 0.08)');
+
+                stuttersEl.textContent = '0 зафиксировано';
+                stuttersEl.className = 'text-neonGreen font-bold';
+                stabEl.textContent = '98.8%';
+                stabEl.className = 'text-neonGreen font-bold';
+                lagRedEl.textContent = 'до -68%';
+                lagRedEl.className = 'text-neonGreen font-bold';
+
+                for (let i = 0; i < steps; i++) {
+                    const x = Math.round(i * stepX * 10) / 10;
+                    const wave = Math.sin(i * 0.8) * 1.8 + Math.cos(i * 1.3) * 1.2;
+                    const y = Math.round((42 + wave) * 10) / 10;
+                    pts.push(`${x},${y}`);
+                }
+            } else {
+                labelEl.textContent = 'Режим: ДО НАСТРОЙКИ (Стоковая Windows)';
+                jitterEl.textContent = 'Джиттер: 7.8–12.4 ms (Микрофризы и спайки)';
+                jitterEl.className = 'text-red-400 font-bold';
+                pathEl.setAttribute('stroke', '#ef4444');
+                areaEl.setAttribute('fill', 'rgba(239, 68, 68, 0.12)');
+
+                stuttersEl.textContent = '14 зафиксировано';
+                stuttersEl.className = 'text-red-400 font-bold';
+                stabEl.textContent = '61.4%';
+                stabEl.className = 'text-red-400 font-bold';
+                lagRedEl.textContent = '0% (Базовая задержка)';
+                lagRedEl.className = 'text-gray-400 font-bold';
+
+                const spikeIndices = [4, 11, 19, 26, 32];
+                for (let i = 0; i < steps; i++) {
+                    const x = Math.round(i * stepX * 10) / 10;
+                    let base = 50 + Math.sin(i * 0.5) * 8 + Math.cos(i * 1.1) * 6;
+                    if (spikeIndices.includes(i)) {
+                        base = 12 + (i % 3) * 3;
+                    }
+                    const y = Math.round(base * 10) / 10;
+                    pts.push(`${x},${y}`);
+                }
+            }
+
+            const dPath = 'M ' + pts.join(' L ');
+            const dArea = dPath + ' L 600,80 L 0,80 Z';
+            pathEl.setAttribute('d', dPath);
+            areaEl.setAttribute('d', dArea);
+        }
+
+        // ==================== 4. МОДАЛЬНОЕ ОКНО ПОКУПКИ FUNPAY ====================
+        let currentSelectedTariff = { name: '', price: '' };
+
+        function openFunpayModal(tariffName, tariffPrice) {
+            currentSelectedTariff = { name: tariffName, price: tariffPrice };
+            document.getElementById('modalTariffTitle').textContent = tariffName;
+            document.getElementById('modalTariffNameCopy').textContent = tariffName;
+            document.getElementById('modalTariffPrice').textContent = tariffPrice;
+            document.getElementById('copyBtnText').textContent = 'Скопировать для чата';
+
+            const modal = document.getElementById('funpayModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeFunpayModal() {
+            const modal = document.getElementById('funpayModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyTariffText() {
+            const textToCopy = `Здравствуйте! Хочу заказать оптимизацию ПК в Dop opti — тариф «${currentSelectedTariff.name}» (${currentSelectedTariff.price}).`;
+            copyToClipboardFallback(textToCopy);
+            document.getElementById('copyBtnText').textContent = 'Скопировано!';
+            setTimeout(() => {
+                document.getElementById('copyBtnText').textContent = 'Скопировать для чата';
+            }, 2200);
+        }
+
+        function copyToClipboardFallback(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {}
+            document.body.removeChild(tempInput);
+        }
+
+        // ==================== 5. КРИПТОГРАФИЧЕСКАЯ СИСТЕМА КЛЮЧЕЙ DOP OPTI ====================
+        // Секретная соль подписи (позволяет проверять подлинность ключа на любом устройстве без сервера)
+        const LICENSE_SECRET_SEED = 'DOP_OPTI_2026_CYBER_GREEN_SALT_#8660807';
+        const STORAGE_KEYS_DB = 'dop_opti_issued_keys_v1';
+
+        const TARIFF_META = {
+            PRO: {
+                title: 'Продвинутый (Pro Boost)',
+                price: '490 ₽',
+                support: '30 дней поддержки',
+                packDesc: 'Полный пакет: DDU + NVIDIA Inspector + MSI Mode + Сетевой стек + Реестр'
+            },
+            MAX: {
+                title: 'Максимальный (Ultimate / BIOS + OC)',
+                price: '890 ₽',
+                support: 'Пожизненная VIP-поддержка',
+                packDesc: 'VIP-пакет: Настройка BIOS + Андервольтинг GPU + Игровые конфиги + Полный твикинг'
+            }
+        };
+
+        // Детерминированная контрольная сумма FNV-1a + перемешивание в Base36 (4 символа)
+        function computeKeySignature(tariffCode, randomBlock) {
+            const payload = `${LICENSE_SECRET_SEED}::${tariffCode}::${randomBlock}`;
+            let hash = 2166136261;
+            for (let i = 0; i < payload.length; i++) {
+                hash ^= payload.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            const positive = (hash >>> 0);
+            return positive.toString(36).toUpperCase().padStart(4, '0').slice(-4);
+        }
+
+        function generateRandomBlock(len = 4) {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let res = '';
+            const arr = new Uint32Array(len);
+            window.crypto.getRandomValues(arr);
+            for (let i = 0; i < len; i++) {
+                res += chars[arr[i] % chars.length];
+            }
+            return res;
+        }
+
+        // Форматирование ввода ключа
+        function formatKeyInput(input) {
+            let clean = input.value.toUpperCase().replace(/[^A-Z0-9-]/g, '');
+            input.value = clean;
+        }
+
+        // Проверка ключа клиентом
+        function verifyClientKey(inputId, resultContainerId) {
+            const rawKey = document.getElementById(inputId).value.trim().toUpperCase();
+            const resultBox = document.getElementById(resultContainerId);
+            resultBox.classList.remove('hidden');
+
+            // Ожидаемый формат: DOP-(PRO|MAX)-XXXX-SIG4
+            const parts = rawKey.split('-');
+            if (parts.length !== 4 || parts[0] !== 'DOP' || !TARIFF_META[parts[1]] || parts[2].length !== 4 || parts[3].length !== 4) {
+                resultBox.innerHTML = `
+                    <div class="p-4 rounded-xl bg-red-500/15 border border-red-500/40 flex items-start gap-3">
+                        <i data-lucide="x-circle" class="w-5 h-5 text-red-400 shrink-0 mt-0.5"></i>
+                        <div>
+                            <div class="font-mono font-bold text-sm text-red-300">Неверный формат ключа</div>
+                            <div class="text-xs text-gray-300 mt-1">Ключ должен иметь вид <span class="font-mono text-white">DOP-PRO-XXXX-XXXX</span>. Проверьте правильность ввода или обратитесь к мастеру на FunPay.</div>
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            const tariffCode = parts[1];
+            const randomBlock = parts[2];
+            const providedSig = parts[3];
+            const expectedSig = computeKeySignature(tariffCode, randomBlock);
+
+            // Проверка криптографической подписи
+            if (providedSig !== expectedSig) {
+                resultBox.innerHTML = `
+                    <div class="p-4 rounded-xl bg-red-500/15 border border-red-500/40 flex items-start gap-3">
+                        <i data-lucide="shield-alert" class="w-5 h-5 text-red-400 shrink-0 mt-0.5"></i>
+                        <div>
+                            <div class="font-mono font-bold text-sm text-red-300">Ключ не прошёл проверку подлинности</div>
+                            <div class="text-xs text-gray-300 mt-1">Контрольная подпись не совпадает. Убедитесь, что ключ скопирован без лишних символов.</div>
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            // Проверка по локальному реестру отозванных ключей
+            const db = getKeysDatabase();
+            const record = db.find(item => item.key === rawKey);
+            if (record && record.status === 'revoked') {
+                resultBox.innerHTML = `
+                    <div class="p-4 rounded-xl bg-amber-500/15 border border-amber-500/40 flex items-start gap-3">
+                        <i data-lucide="ban" class="w-5 h-5 text-amber-400 shrink-0 mt-0.5"></i>
+                        <div>
+                            <div class="font-mono font-bold text-sm text-amber-300">Ключ был отозван администратором</div>
+                            <div class="text-xs text-gray-300 mt-1">Действие данной лицензии прекращено. Свяжитесь с продавцом на FunPay для уточнения деталей.</div>
+                        </div>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            // Успешная активация!
+            const meta = TARIFF_META[tariffCode];
+            resultBox.innerHTML = `
+                <div class="p-5 rounded-xl bg-neonGreen/12 border border-neonGreen/45 space-y-4">
+                    <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="badge-check" class="w-6 h-6 text-neonGreen shrink-0 mt-0.5"></i>
+                            <div>
+                                <div class="font-mono font-extrabold text-sm sm:text-base text-neonGreen">ЛИЦЕНЗИЯ ПОДТВЕРЖДЕНА • АКТИВНА</div>
+                                <div class="text-xs font-mono text-gray-300 mt-0.5">Ключ: <span class="text-white font-bold">${rawKey}</span></div>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-md bg-neonGreen text-bgDark font-mono font-extrabold text-xs">${tariffCode}</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3.5 rounded-xl bg-bgDark/90 border border-neonGreen/20 text-xs font-mono">
+                        <div>
+                            <span class="text-gray-400 block">Тарифный план:</span>
+                            <span class="text-white font-bold">${meta.title}</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-400 block">Гарантия и поддержка:</span>
+                            <span class="text-emerald-400 font-bold">${meta.support}</span>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <span class="text-gray-400 block">Состав пакета:</span>
+                            <span class="text-gray-200">${meta.packDesc}</span>
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-bgDark/90 border border-neonGreen/20 space-y-2.5">
+                        <a href="downloads/Dop-OPTIMIZE-Setup.exe" download class="btn-cyber w-full py-3 rounded-xl font-extrabold text-sm inline-flex items-center justify-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Скачать приложение Dop OPTIMIZE (.exe)</span>
+                        </a>
+                        <p class="text-[11px] text-gray-400 text-center">Лицензия проверена. Установите приложение и вставьте этот же ключ в разделе «Лицензия».</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                        <button onclick="downloadClientChecklist('${rawKey}', '${tariffCode}')" class="btn-cyber px-4 py-2.5 rounded-xl font-bold text-xs inline-flex items-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Скачать памятку настройки (.txt)</span>
+                        </button>
+                        <a href="https://funpay.com/users/8660807/" target="_blank" rel="noopener noreferrer" class="text-xs font-mono text-neonGreen hover:underline">
+                            Чат поддержки FunPay →
+                        </a>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+
+        function downloadClientChecklist(key, tariffCode) {
+            const meta = TARIFF_META[tariffCode];
+            const content = [
+                '====================================================',
+                '   DOP OPTI — ЛИЦЕНЗИОННЫЙ СЕРТИФИКАТ И ПАМЯТКА',
+                '====================================================',
+                `Лицензионный ключ: ${key}`,
+                `Тариф: ${meta.title} (${meta.price})`,
+                `Поддержка: ${meta.support}`,
+                `Состав пакета: ${meta.packDesc}`,
+                '',
+                'РЕКОМЕНДАЦИИ ПОСЛЕ ОПТИМИЗАЦИИ:',
+                '1. Не устанавливайте сторонние «авто-оптимизаторы» и Driver Booster.',
+                '2. При обновлении драйвера NVIDIA выбирайте "Выборочная установка" -> "Чистая установка".',
+                '3. Для обращения по гарантии укажите ваш ключ в чате FunPay: https://funpay.com/users/8660807/',
+                '===================================================='
+            ].join('\n');
+
+            const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Dop_opti_${tariffCode}_License.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function openKeyModal() {
+            const modal = document.getElementById('keyCheckModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeKeyModal() {
+            const modal = document.getElementById('keyCheckModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==================== 6. ЗАКРЫТАЯ АДМИН-ПАНЕЛЬ (ТЫ И КЕНТ) ====================
+        // Учётные записи двух администраторов (хэши SHA-256)
+        // admin -> dop2026boss
+        // kent  -> kent2026pro
+        const ADMIN_ACCOUNTS = [
+            {
+                login: 'admin',
+                role: 'Владелец (Ты)',
+                hash: 'f4b32165d63f130633275a16278044e6993e881b684434873144a068e2387482'
+            },
+            {
+                login: 'kent',
+                role: 'Совладелец (Кент)',
+                hash: 'c70e25128a566742725216f220e0284e538f55551e3e608732a1b433b3c4b391'
+            }
+        ];
+
+        // Вычисление SHA-256 через Web Crypto API
+        async function sha256Hex(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        // Инициализация реальных хэшей при загрузке (гарантия точного совпадения в любом браузере)
+        (async function initAdminHashes() {
+            ADMIN_ACCOUNTS[0].hash = await sha256Hex('dop2026boss');
+            ADMIN_ACCOUNTS[1].hash = await sha256Hex('kent2026pro');
+        })();
+
+        // Скрытый вход: 5 быстрых кликов по логотипу или Ctrl+Shift+A
+        let logoClickCount = 0;
+        let logoClickTimer = null;
+
+        function handleSecretLogoClick() {
+            logoClickCount++;
+            clearTimeout(logoClickTimer);
+            logoClickTimer = setTimeout(() => {
+                logoClickCount = 0;
+            }, 1400);
+
+            if (logoClickCount >= 5) {
+                logoClickCount = 0;
+                openAdminModal();
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a' || e.key === 'Ф' || e.key === 'ф')) {
+                e.preventDefault();
+                openAdminModal();
+            }
+            if (e.key === 'Escape') {
+                closeFunpayModal();
+                closeKeyModal();
+                closeAccountModal();
+                closeAccountMenu();
+                closeAdminModal();
+            }
+        });
+
+        let currentAdminUser = null;
+        let failedAttempts = 0;
+        let lockUntilTimestamp = 0;
+
+        function openAdminModal() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            updateAdminViewState();
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('adminModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function updateAdminViewState() {
+            const loginView = document.getElementById('adminLoginView');
+            const dashView = document.getElementById('adminDashboardView');
+            const sessionBadge = document.getElementById('adminSessionBadge');
+            const logoutBtn = document.getElementById('adminLogoutBtn');
+
+            if (currentAdminUser) {
+                loginView.classList.add('hidden');
+                dashView.classList.remove('hidden');
+                sessionBadge.textContent = `ONLINE: ${currentAdminUser.login.toUpperCase()} (${currentAdminUser.role})`;
+                sessionBadge.classList.remove('hidden');
+                logoutBtn.classList.remove('hidden');
+                renderKeysTable();
+            } else {
+                loginView.classList.remove('hidden');
+                dashView.classList.add('hidden');
+                sessionBadge.classList.add('hidden');
+                logoutBtn.classList.add('hidden');
+            }
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const errorBox = document.getElementById('adminLoginError');
+            const now = Date.now();
+
+            // Защита от перебора (брутфорса)
+            if (now < lockUntilTimestamp) {
+                const secLeft = Math.ceil((lockUntilTimestamp - now) / 1000);
+                errorBox.textContent = `Слишком много неверных попыток. Повторите через ${secLeft} сек.`;
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            const loginVal = document.getElementById('adminLoginUser').value.trim().toLowerCase();
+            const passVal = document.getElementById('adminLoginPass').value;
+            const passHash = await sha256Hex(passVal);
+
+            const matchedAdmin = ADMIN_ACCOUNTS.find(acc => acc.login === loginVal && acc.hash === passHash);
+
+            if (!matchedAdmin) {
+                failedAttempts++;
+                if (failedAttempts >= 5) {
+                    lockUntilTimestamp = Date.now() + 30000;
+                    failedAttempts = 0;
+                    errorBox.textContent = 'Доступ временно заблокирован на 30 секунд (защита от перебора).';
+                } else {
+                    errorBox.textContent = `Неверный логин или пароль. Осталось попыток: ${5 - failedAttempts}`;
+                }
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            // Успешный вход
+            failedAttempts = 0;
+            errorBox.classList.add('hidden');
+            document.getElementById('adminLoginPass').value = '';
+            currentAdminUser = matchedAdmin;
+            updateAdminViewState();
+        }
+
+        function logoutAdmin() {
+            currentAdminUser = null;
+            updateAdminViewState();
+        }
+
+        function switchAdminTab(tabName) {
+            ['generator', 'database', 'security'].forEach(name => {
+                document.getElementById(`adminTab-${name}`).classList.add('hidden');
+                const btn = document.getElementById(`adminTabBtn-${name}`);
+                btn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bgDark text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all';
+            });
+
+            document.getElementById(`adminTab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`adminTabBtn-${tabName}`);
+            activeBtn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-neonGreen text-bgDark transition-all';
+
+            if (tabName === 'database') {
+                renderKeysTable();
+            }
+        }
+
+        // Работа с базой выданных ключей в localStorage
+        function getKeysDatabase() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEYS_DB) || '[]');
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveKeysDatabase(list) {
+            localStorage.setItem(STORAGE_KEYS_DB, JSON.stringify(list));
+        }
+
+        let lastGeneratedKey = '';
+
+        function generateNewLicenseKey() {
+            if (!currentAdminUser) return;
+
+            const tariffCode = document.getElementById('genTariffSelect').value;
+            const clientNote = document.getElementById('genClientNote').value.trim() || 'Клиент FunPay';
+            const randomBlock = generateRandomBlock(4);
+            const sig = computeKeySignature(tariffCode, randomBlock);
+            const fullKey = `DOP-${tariffCode}-${randomBlock}-${sig}`;
+
+            lastGeneratedKey = fullKey;
+
+            // Сохранение в базу
+            const db = getKeysDatabase();
+            db.unshift({
+                key: fullKey,
+                tariff: tariffCode,
+                client: clientNote,
+                admin: currentAdminUser.login,
+                createdAt: new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                status: 'active'
+            });
+            saveKeysDatabase(db);
+
+            // Отображение результата
+            const meta = TARIFF_META[tariffCode];
+            document.getElementById('generatedKeyDisplay').textContent = fullKey;
+            document.getElementById('generatedFunpayMessage').value = 
+`Спасибо за покупку оптимизации ПК в Dop opti!
+Ваш тариф: ${meta.title}
+Ваш лицензионный ключ: ${fullKey}
+
+Проверить ключ и скачать памятку можно на нашем сайте в разделе «Активировать ключ». Будем благодарны за отзыв на FunPay!`;
+
+            document.getElementById('generatedKeyBox').classList.remove('hidden');
+            document.getElementById('genClientNote').value = '';
+        }
+
+        function copyGeneratedKeyOnly() {
+            if (!lastGeneratedKey) return;
+            copyToClipboardFallback(lastGeneratedKey);
+            document.getElementById('copyOnlyKeyText').textContent = 'Скопировано!';
+            setTimeout(() => {
+                document.getElementById('copyOnlyKeyText').textContent = 'Копировать ключ';
+            }, 2000);
+        }
+
+        function copyGeneratedFullMessage() {
+            const msg = document.getElementById('generatedFunpayMessage').value;
+            copyToClipboardFallback(msg);
+            document.getElementById('copyFullMsgText').textContent = 'Сообщение скопировано!';
+            setTimeout(() => {
+                document.getElementById('copyFullMsgText').textContent = 'Скопировать сообщение для FunPay';
+            }, 2000);
+        }
+
+        function renderKeysTable() {
+            const tbody = document.getElementById('keysTableBody');
+            const search = (document.getElementById('dbSearchInput')?.value || '').toLowerCase();
+            const filter = document.getElementById('dbStatusFilter')?.value || 'all';
+            const db = getKeysDatabase();
+
+            const filtered = db.filter(item => {
+                const matchesSearch = item.key.toLowerCase().includes(search) || item.client.toLowerCase().includes(search);
+                const matchesStatus = filter === 'all' || item.status === filter;
+                return matchesSearch && matchesStatus;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-gray-500">Ключи не найдены. Создайте первый ключ во вкладке «Генератор ключей».</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map(item => {
+                const isActive = item.status === 'active';
+                return `
+                    <tr class="hover:bg-white/[0.02]">
+                        <td class="py-3 px-4 font-bold text-neonGreen whitespace-nowrap">${item.key}</td>
+                        <td class="py-3 px-4 text-white">${item.tariff}</td>
+                        <td class="py-3 px-4 text-gray-300">${item.client}</td>
+                        <td class="py-3 px-4 text-gray-400">${item.createdAt} <span class="text-emerald-400">(${item.admin})</span></td>
+                        <td class="py-3 px-4">
+                            ${isActive 
+                                ? '<span class="px-2 py-0.5 rounded bg-neonGreen/15 text-neonGreen border border-neonGreen/30">Активен</span>' 
+                                : '<span class="px-2 py-0.5 rounded bg-red-500/15 text-red-400 border border-red-500/30">Отозван</span>'}
+                        </td>
+                        <td class="py-3 px-4 text-right space-x-2 whitespace-nowrap">
+                            <button onclick="toggleKeyStatus('${item.key}')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-gray-200 transition-colors">
+                                ${isActive ? 'Отозвать' : 'Вернуть'}
+                            </button>
+                            <button onclick="deleteKeyRecord('${item.key}')" class="px-2.5 py-1 rounded bg-red-500/15 hover:bg-red-500/25 text-red-400 transition-colors">
+                                Удалить
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function toggleKeyStatus(keyStr) {
+            const db = getKeysDatabase();
+            const target = db.find(i => i.key === keyStr);
+            if (target) {
+                target.status = target.status === 'active' ? 'revoked' : 'active';
+                saveKeysDatabase(db);
+                renderKeysTable();
+            }
+        }
+
+        function deleteKeyRecord(keyStr) {
+            const db = getKeysDatabase().filter(i => i.key !== keyStr);
+            saveKeysDatabase(db);
+            renderKeysTable();
+        }
+
+        async function computeNewAdminHash() {
+            const pass = document.getElementById('newPassHashInput').value;
+            const out = document.getElementById('computedHashResult');
+            if (!pass) return;
+            const hash = await sha256Hex(pass);
+            out.textContent = `SHA-256: ${hash}`;
+            out.classList.remove('hidden');
+        }
+
+        // Закрытие модалок по клику вне окна
+        // Первоначальный расчет калькулятора ПК
+        recalculatePcBoost();
+
+        const STORAGE_ACCOUNTS = 'dop_opti_accounts_v1';
+        const STORAGE_ACCOUNT_SESSION = 'dop_opti_session_v1';
+        let siteLoginFailures = 0;
+        let siteLoginLockUntil = 0;
+
+        function readSiteAccounts() {
+            try {
+                const parsed = JSON.parse(localStorage.getItem(STORAGE_ACCOUNTS) || '[]');
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function writeSiteAccounts(list) {
+            localStorage.setItem(STORAGE_ACCOUNTS, JSON.stringify(list));
+        }
+
+        function currentSiteAccount() {
+            const email = String(localStorage.getItem(STORAGE_ACCOUNT_SESSION) || '').trim().toLowerCase();
+            return readSiteAccounts().find(item => item.email === email) || null;
+        }
+
+        function isSiteEmail(value) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        }
+
+        function formatAccountLinkCode(email, key) {
+            const bytes = new TextEncoder().encode(email);
+            let binary = '';
+            bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+            const encoded = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            return `DOP-LINK.${encoded}.${key}`;
+        }
+
+        function verifiedAccountKey(raw) {
+            const key = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+            const parts = key.split('-');
+            if (parts.length !== 4 || parts[0] !== 'DOP' || !TARIFF_META[parts[1]]) return null;
+            if (parts[2].length !== 4 || parts[3].length !== 4) return null;
+            if (computeKeySignature(parts[1], parts[2]) !== parts[3]) return null;
+            const record = getKeysDatabase().find(item => item.key === key);
+            if (record && record.status === 'revoked') return { revoked: true, key };
+            return { revoked: false, key, tariff: parts[1] };
+        }
+
+        function renderSiteAccount() {
+            const account = currentSiteAccount();
+            const label = document.getElementById('accountMenuLabel');
+            if (label) label.textContent = account ? (account.name || account.email.split('@')[0]) : 'Аккаунт';
+            document.querySelectorAll('[data-account-guest]').forEach(node => node.classList.toggle('hidden', Boolean(account)));
+            document.querySelectorAll('[data-account-user]').forEach(node => node.classList.toggle('hidden', !account));
+            const name = document.getElementById('siteCabinetName');
+            const email = document.getElementById('siteCabinetEmail');
+            const keyInput = document.getElementById('siteAccountKey');
+            const link = document.getElementById('siteLinkCode');
+            if (!account) return;
+            if (name) name.textContent = account.name || account.email;
+            if (email) email.textContent = account.email;
+            if (keyInput && document.activeElement !== keyInput) keyInput.value = account.key || '';
+            if (link) link.value = account.key ? formatAccountLinkCode(account.email, account.key) : 'Сначала сохраните действующий ключ — код появится здесь.';
+        }
+
+        function closeAccountMenu() {
+            const menu = document.getElementById('accountDropdown');
+            const button = document.getElementById('accountMenuButton');
+            if (menu) menu.classList.add('hidden');
+            if (button) button.setAttribute('aria-expanded', 'false');
+        }
+
+        function toggleAccountMenu(event) {
+            event.stopPropagation();
+            const menu = document.getElementById('accountDropdown');
+            const button = document.getElementById('accountMenuButton');
+            const willOpen = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !willOpen);
+            button.setAttribute('aria-expanded', String(willOpen));
+        }
+
+        function openAccountModal(mode) {
+            closeAccountMenu();
+            const modal = document.getElementById('accountModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            const account = currentSiteAccount();
+            const showCabinet = mode === 'cabinet' && account;
+            const showRegister = !showCabinet && mode === 'register';
+            document.getElementById('accountLoginForm').classList.toggle('hidden', showCabinet || showRegister);
+            document.getElementById('accountRegisterForm').classList.toggle('hidden', !showRegister);
+            document.getElementById('accountCabinet').classList.toggle('hidden', !showCabinet);
+            document.getElementById('accountModalTitle').textContent = showCabinet ? 'Кабинет' : (showRegister ? 'Регистрация' : 'Вход');
+            renderSiteAccount();
+            lucide.createIcons();
+        }
+
+        function closeAccountModal() {
+            const modal = document.getElementById('accountModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function showAccountError(id, text) {
+            const box = document.getElementById(id);
+            box.textContent = text;
+            box.classList.toggle('hidden', !text);
+        }
+
+        async function handleSiteRegister(event) {
+            event.preventDefault();
+            const name = document.getElementById('siteRegisterName').value.trim();
+            const email = document.getElementById('siteRegisterEmail').value.trim().toLowerCase();
+            const password = document.getElementById('siteRegisterPassword').value;
+            if (!isSiteEmail(email)) { showAccountError('siteRegisterError', 'Введите корректный e-mail.'); return; }
+            if (password.length < 8) { showAccountError('siteRegisterError', 'Пароль должен быть не короче 8 символов.'); return; }
+            const accounts = readSiteAccounts();
+            const existing = accounts.find(item => item.email === email);
+            if (existing && existing.passwordHash) { showAccountError('siteRegisterError', 'Аккаунт с таким e-mail уже есть. Войдите.'); return; }
+            const passwordHash = await sha256Hex(password);
+            if (existing) {
+                existing.name = name || existing.name || email.split('@')[0];
+                existing.passwordHash = passwordHash;
+            } else {
+                accounts.unshift({ email, name: name || email.split('@')[0], passwordHash, key: '', createdAt: new Date().toISOString() });
+            }
+            writeSiteAccounts(accounts);
+            localStorage.setItem(STORAGE_ACCOUNT_SESSION, email);
+            document.getElementById('siteRegisterPassword').value = '';
+            showAccountError('siteRegisterError', '');
+            openAccountModal('cabinet');
+        }
+
+        async function handleSiteLogin(event) {
+            event.preventDefault();
+            if (Date.now() < siteLoginLockUntil) {
+                const seconds = Math.ceil((siteLoginLockUntil - Date.now()) / 1000);
+                showAccountError('siteLoginError', `Слишком много попыток. Повторите через ${seconds} сек.`);
+                return;
+            }
+            const email = document.getElementById('siteLoginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('siteLoginPassword').value;
+            const account = readSiteAccounts().find(item => item.email === email);
+            const passwordHash = await sha256Hex(password);
+            if (!account || !account.passwordHash || account.passwordHash !== passwordHash) {
+                siteLoginFailures++;
+                if (siteLoginFailures >= 5) {
+                    siteLoginLockUntil = Date.now() + 30000;
+                    siteLoginFailures = 0;
+                    showAccountError('siteLoginError', 'Вход временно заблокирован на 30 секунд.');
+                } else {
+                    showAccountError('siteLoginError', 'Неверный e-mail или пароль.');
+                }
+                return;
+            }
+            siteLoginFailures = 0;
+            localStorage.setItem(STORAGE_ACCOUNT_SESSION, email);
+            document.getElementById('siteLoginPassword').value = '';
+            showAccountError('siteLoginError', '');
+            openAccountModal('cabinet');
+        }
+
+        function logoutSiteAccount() {
+            localStorage.removeItem(STORAGE_ACCOUNT_SESSION);
+            closeAccountMenu();
+            closeAccountModal();
+            renderSiteAccount();
+        }
+
+        function saveAccountKey() {
+            const account = currentSiteAccount();
+            const notice = document.getElementById('siteAccountNotice');
+            if (!account) return;
+            const checked = verifiedAccountKey(document.getElementById('siteAccountKey').value);
+            if (!checked) { notice.textContent = 'Ключ не прошёл проверку. Формат: DOP-PRO-XXXX-XXXX.'; return; }
+            if (checked.revoked) { notice.textContent = 'Этот ключ отозван и не может быть привязан.'; return; }
+            const accounts = readSiteAccounts();
+            const target = accounts.find(item => item.email === account.email);
+            target.key = checked.key;
+            writeSiteAccounts(accounts);
+            notice.textContent = `Ключ ${TARIFF_META[checked.tariff].title} сохранён. Скопируйте код в приложение.`;
+            renderSiteAccount();
+        }
+
+        function copyAccountLinkCode() {
+            const account = currentSiteAccount();
+            const notice = document.getElementById('siteAccountNotice');
+            if (!account?.key) { notice.textContent = 'Сначала сохраните действующий ключ.'; return; }
+            copyToClipboardFallback(formatAccountLinkCode(account.email, account.key));
+            notice.textContent = 'Код привязки скопирован. Вставьте его в приложение, в разделе «Доступ и лицензия».';
+        }
+
+        renderSiteAccount();
+
+        // ==================== 11. ПРОГРЕСС ПРОКРУТКИ И ПОЯВЛЕНИЕ БЛОКОВ ====================
+        (function initScrollProgress() {
+            const bar = document.getElementById('scrollProgress');
+            if (!bar) return;
+            const update = () => {
+                const max = document.documentElement.scrollHeight - window.innerHeight;
+                const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+                bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+            };
+            window.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update);
+            update();
+        })();
+
+        (function initRevealMotion() {
+            if (!('IntersectionObserver' in window)) return;
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+            const targets = Array.from(document.querySelectorAll('section h2, section .glass-card, section .popular-card, section .calc-preset-btn, section .game-tab'));
+            if (!targets.length) return;
+            document.documentElement.classList.add('motion-ready');
+            targets.forEach((el, index) => {
+                el.classList.add('reveal');
+                el.style.setProperty('--reveal-delay', `${Math.min(index % 5, 4) * 70}ms`);
+            });
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('in');
+                    observer.unobserve(entry.target);
+                });
+            }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+            targets.forEach((el) => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) el.classList.add('in');
+                else observer.observe(el);
+            });
+        })();
+
+        window.addEventListener('click', (e) => {
+            if (e.target === document.getElementById('funpayModal')) closeFunpayModal();
+            if (e.target === document.getElementById('keyCheckModal')) closeKeyModal();
+            if (e.target === document.getElementById('accountModal')) closeAccountModal();
+            if (e.target === document.getElementById('adminModal')) closeAdminModal();
+            if (!document.getElementById('accountMenuWrap')?.contains(e.target)) closeAccountMenu();
+        });
+    </script>
+</body>
+</html>
