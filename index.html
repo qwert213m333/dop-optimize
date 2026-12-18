@@ -108,18 +108,26 @@
             color: #f2f2f2;
         }
 
-        /* Фон Rust (Steam CDN) в меню сайта — монохромный, не мешает читаемости */
+        /* Фон Rust (Steam CDN) в меню сайта — монохромный, плавно дрейфует */
         header.site-header::before {
             content: "";
             position: absolute;
             inset: 0;
             background:
                 linear-gradient(90deg, rgba(5, 5, 5, 0.94) 0%, rgba(5, 5, 5, 0.72) 45%, rgba(5, 5, 5, 0.92) 100%),
-                url("https://cdn.cloudflare.steamstatic.com/steam/apps/252490/library_hero.jpg") center 42% / cover no-repeat;
+                url("https://cdn.cloudflare.steamstatic.com/steam/apps/252490/library_hero.jpg") no-repeat;
+            background-size: 100% 100%, 135% 135%;
+            background-position: 0 0, 50% 42%;
             filter: grayscale(1) contrast(1.12) brightness(0.62);
             opacity: 0.55;
             pointer-events: none;
             z-index: 0;
+            animation: rustHeaderPan 24s ease-in-out infinite alternate;
+            will-change: background-position;
+        }
+        @keyframes rustHeaderPan {
+            from { background-position: 0 0, 36% 30%; }
+            to { background-position: 0 0, 64% 62%; }
         }
         header.site-header > * {
             position: relative;
@@ -136,11 +144,19 @@
             inset: 0;
             background:
                 linear-gradient(180deg, rgba(12, 12, 12, 0.86), rgba(5, 5, 5, 0.94)),
-                url("https://cdn.cloudflare.steamstatic.com/steam/apps/252490/capsule_616x353.jpg") center 30% / cover no-repeat;
+                url("https://cdn.cloudflare.steamstatic.com/steam/apps/252490/capsule_616x353.jpg") no-repeat;
+            background-size: 100% 100%, 150% 150%;
+            background-position: 0 0, 50% 30%;
             filter: grayscale(1) contrast(1.1) brightness(0.7);
             opacity: 0.5;
             pointer-events: none;
             z-index: -1;
+            animation: rustMenuPan 20s ease-in-out infinite alternate;
+            will-change: background-position;
+        }
+        @keyframes rustMenuPan {
+            from { background-position: 0 0, 35% 20%; }
+            to { background-position: 0 0, 65% 70%; }
         }
         #accountDropdown {
             background-image:
@@ -373,7 +389,7 @@
             background-image: radial-gradient(60% 130% at 50% 0%, rgba(232, 232, 232, 0.06), transparent 70%);
         }
 
-        /* ==================== DOTA AMBIENT: ГЕРОИ НА ФОНЕ ==================== */
+        /* ==================== АНИМИРОВАННЫЙ ФОН: DOTA 2 + RUST ==================== */
         body > section,
         body > footer {
             position: relative;
@@ -386,65 +402,136 @@
             z-index: 0;
             overflow: hidden;
             pointer-events: none;
+            background:
+                radial-gradient(ellipse 80% 60% at 16% 10%, rgba(242, 242, 242, 0.06), transparent 62%),
+                radial-gradient(ellipse 70% 55% at 88% 82%, rgba(242, 242, 242, 0.05), transparent 64%);
         }
         .dota-ambient::before {
             content: '';
             position: absolute;
             inset: -25%;
-            background: conic-gradient(from 0deg at 50% 50%, transparent 0 70%, rgba(242, 242, 242, 0.055) 82%, transparent 93%);
-            animation: dotaScan 28s linear infinite;
+            z-index: 3;
+            background: conic-gradient(from 0deg at 50% 50%, transparent 0 70%, rgba(242, 242, 242, 0.05) 82%, transparent 93%);
+            animation: dotaScan 30s linear infinite;
         }
         .dota-ambient::after {
             content: '';
             position: absolute;
             inset: 0;
+            z-index: 4;
             background:
-                radial-gradient(ellipse at 50% 28%, transparent 0 26%, rgba(5, 5, 5, 0.5) 68%, #050505 100%),
-                linear-gradient(180deg, rgba(5, 5, 5, 0.4) 0%, transparent 22%, transparent 78%, rgba(5, 5, 5, 0.65) 100%);
+                radial-gradient(ellipse at 50% 30%, transparent 0 26%, rgba(5, 5, 5, 0.46) 74%, #050505 100%),
+                linear-gradient(180deg, rgba(5, 5, 5, 0.46) 0%, transparent 22%, transparent 76%, rgba(5, 5, 5, 0.6) 100%);
         }
 
+        /* Вайбовые кадры Rust (Steam CDN): дрейфуют в глубине фона */
+        .ambient-rust-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            filter: grayscale(1) contrast(1.12) brightness(0.95);
+        }
+        .rust-frame {
+            position: absolute;
+            margin: 0;
+            width: var(--w, 420px);
+            aspect-ratio: 16 / 9;
+            border-radius: 22px;
+            overflow: hidden;
+            opacity: var(--op, 0.34);
+            border: 1px solid rgba(242, 242, 242, 0.16);
+            box-shadow:
+                0 30px 90px -34px rgba(0, 0, 0, 0.95),
+                0 0 64px -26px rgba(242, 242, 242, 0.3);
+            mask-image: radial-gradient(ellipse at 50% 50%, #000 46%, rgba(0, 0, 0, 0.55) 72%, transparent 98%);
+            -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 46%, rgba(0, 0, 0, 0.55) 72%, transparent 98%);
+            animation: var(--anim, ambientDriftA) var(--dur, 26s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+            will-change: transform;
+        }
+        .rust-frame::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 3px),
+                linear-gradient(160deg, rgba(5, 5, 5, 0.02), rgba(5, 5, 5, 0.36));
+            mix-blend-mode: multiply;
+        }
+        .rust-frame img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(1) contrast(1.16) brightness(0.95);
+            animation: rustFramePan var(--pan, 18s) ease-in-out infinite alternate;
+            will-change: transform;
+        }
+        .rust-frame-1 { top: 3%; left: -5%; --w: 440px; --op: 0.4; --anim: ambientDriftA; --dur: 27s; --pan: 19s; }
+        .rust-frame-2 { top: 20%; right: -6%; --w: 470px; --op: 0.36; --anim: ambientDriftB; --dur: 31s; --delay: -9s; --pan: 21s; }
+        .rust-frame-3 { bottom: 5%; left: 3%; --w: 400px; --op: 0.34; --anim: ambientDriftC; --dur: 29s; --delay: -14s; --pan: 17s; }
+        .rust-frame-4 { bottom: -6%; right: 4%; --w: 450px; --op: 0.34; --anim: ambientDriftD; --dur: 33s; --delay: -5s; --pan: 22s; }
+        .rust-frame-5 { top: 44%; left: 30%; --w: 340px; --op: 0.24; --anim: ambientDriftB; --dur: 35s; --delay: -20s; --pan: 16s; }
+        .rust-frame-6 { top: 56%; right: 23%; --w: 330px; --op: 0.22; --anim: ambientDriftA; --dur: 32s; --delay: -12s; --pan: 20s; }
+
+        /* Герои Dota 2 — парят в анимированном фоне */
+        .ambient-hero-layer {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+        }
         .dota-sigil {
             position: absolute;
-            width: var(--size, 340px);
+            width: var(--size, 360px);
             aspect-ratio: 1 / 1;
             background-repeat: no-repeat;
             background-position: center;
             background-size: contain;
-            filter: grayscale(1) contrast(1.2) brightness(0.95);
-            opacity: var(--op, 0.1);
+            filter: grayscale(1) contrast(1.25) brightness(1.02);
+            opacity: var(--op, 0.16);
             will-change: transform;
             animation: var(--anim, dotaFloatA) var(--dur, 22s) ease-in-out infinite;
             animation-delay: var(--delay, 0s);
-            mask-image: radial-gradient(circle at 50% 48%, #000 34%, transparent 72%);
-            -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 34%, transparent 72%);
+            mask-image: radial-gradient(circle at 50% 48%, #000 32%, transparent 72%);
+            -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 32%, transparent 72%);
         }
         .dota-sigil[data-hero="antimage"] {
-            top: 2%; right: -3%; --size: 540px; --op: 0.13; --anim: dotaFloatA; --dur: 25s;
+            top: -2%; right: -4%; --size: 560px; --op: 0.23; --anim: dotaFloatA; --dur: 25s;
             background-image: url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/antimage.png');
         }
         .dota-sigil[data-hero="nevermore"] {
-            top: 34%; left: -7%; --size: 480px; --op: 0.11; --anim: dotaFloatB; --dur: 29s; --delay: -7s;
+            top: 26%; left: -7%; --size: 520px; --op: 0.21; --anim: dotaFloatB; --dur: 29s; --delay: -7s;
             background-image: url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nevermore.png');
         }
         .dota-sigil[data-hero="invoker"] {
-            top: 58%; right: -5%; --size: 500px; --op: 0.12; --anim: dotaFloatC; --dur: 27s; --delay: -11s;
+            top: 52%; right: -5%; --size: 520px; --op: 0.21; --anim: dotaFloatC; --dur: 27s; --delay: -11s;
             background-image: url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png');
         }
         .dota-sigil[data-hero="juggernaut"] {
-            top: 82%; left: -3%; --size: 430px; --op: 0.1; --anim: dotaFloatA; --dur: 31s; --delay: -15s;
+            bottom: -5%; left: -4%; --size: 480px; --op: 0.2; --anim: dotaFloatA; --dur: 31s; --delay: -15s;
             background-image: url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png');
         }
         .dota-sigil[data-hero="rubick"] {
-            top: 108%; right: 8%; --size: 380px; --op: 0.09; --anim: dotaFloatB; --dur: 26s; --delay: -4s;
+            top: 68%; left: 28%; --size: 360px; --op: 0.14; --anim: dotaFloatB; --dur: 26s; --delay: -4s;
             background-image: url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/rubick.png');
         }
         .dota-sigil[data-hero="phantom-assassin"] {
-            top: 132%; left: 12%; --size: 360px; --op: 0.09; --anim: dotaFloatC; --dur: 30s; --delay: -13s;
+            top: 8%; left: 20%; --size: 340px; --op: 0.14; --anim: dotaFloatC; --dur: 30s; --delay: -13s;
             background-image: url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_assassin.png');
         }
+        .dota-sigil[data-hero="pudge"] {
+            top: 32%; right: 22%; --size: 360px; --op: 0.15; --anim: dotaFloatA; --dur: 28s; --delay: -17s;
+            background-image: url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pudge.png');
+        }
+        .dota-sigil[data-hero="queenofpain"] {
+            bottom: 8%; right: 22%; --size: 330px; --op: 0.14; --anim: dotaFloatB; --dur: 30s; --delay: -9s;
+            background-image: url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/queenofpain.png');
+        }
 
+        /* Плавающие искры */
         .ember {
             position: absolute;
+            z-index: 2;
             left: var(--x, 50%);
             bottom: -12px;
             width: 3px;
@@ -469,129 +556,34 @@
             50% { transform: translate3d(22px, 18px, 0) scale(0.97) rotate(-1deg); }
         }
         @keyframes dotaFloatC {
-            0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); opacity: var(--op, 0.1); }
-            50% { transform: translate3d(-14px, 24px, 0) rotate(1.6deg); opacity: calc(var(--op, 0.1) + 0.05); }
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); opacity: var(--op, 0.16); }
+            50% { transform: translate3d(-14px, 24px, 0) rotate(1.6deg); opacity: calc(var(--op, 0.16) + 0.05); }
+        }
+        @keyframes ambientDriftA {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg) scale(1); }
+            50% { transform: translate3d(36px, -28px, 0) rotate(1.2deg) scale(1.05); }
+        }
+        @keyframes ambientDriftB {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(1.6deg) scale(1.03); }
+            50% { transform: translate3d(-42px, 26px, 0) rotate(-1.2deg) scale(0.98); }
+        }
+        @keyframes ambientDriftC {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.2deg) scale(0.99); }
+            50% { transform: translate3d(28px, 34px, 0) rotate(1.6deg) scale(1.06); }
+        }
+        @keyframes ambientDriftD {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(1.2deg) scale(1.02); }
+            50% { transform: translate3d(-28px, -34px, 0) rotate(-1.4deg) scale(1.07); }
+        }
+        @keyframes rustFramePan {
+            from { transform: scale(1.03) translate3d(0, 0, 0); }
+            to { transform: scale(1.14) translate3d(-3%, 2%, 0); }
         }
         @keyframes emberRise {
             0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
             12% { opacity: 0.7; }
             80% { opacity: 0.3; }
             100% { transform: translate3d(var(--drift, 30px), -108vh, 0) scale(1.15); opacity: 0; }
-        }
-
-        /* ==================== HERO: АРЕНА ГЕРОЕВ DOTA ==================== */
-        .hero-duelists {
-            position: absolute;
-            inset: 0;
-            overflow: hidden;
-            pointer-events: none;
-        }
-        .duelist {
-            position: absolute;
-            width: clamp(150px, 16vw, 240px);
-            margin: 0;
-            opacity: 0.3;
-            filter: grayscale(1) contrast(1.28) brightness(0.96);
-            mix-blend-mode: screen;
-            animation: duelistFloat var(--dur, 15s) ease-in-out infinite;
-            animation-delay: var(--delay, 0s);
-            will-change: transform;
-        }
-        .duelist::before {
-            content: '';
-            position: absolute;
-            inset: -24%;
-            border-radius: 50%;
-            border: 1px solid rgba(242, 242, 242, 0.16);
-            box-shadow: 0 0 54px -18px rgba(242, 242, 242, 0.42), inset 0 0 42px -20px rgba(242, 242, 242, 0.3);
-            animation: ringPulse 5.5s ease-in-out infinite;
-        }
-        .duelist img {
-            position: relative;
-            display: block;
-            width: 100%;
-            height: auto;
-            border-radius: 16px;
-            mask-image: linear-gradient(to bottom, #000 52%, transparent 98%);
-            -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 98%);
-        }
-        .duelist figcaption {
-            position: relative;
-            margin-top: -16px;
-            text-align: center;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 10px;
-            letter-spacing: 0.28em;
-            text-transform: uppercase;
-            color: rgba(242, 242, 242, 0.78);
-            text-shadow: 0 0 14px rgba(242, 242, 242, 0.35);
-        }
-        .duelist-am { left: 1%; top: 12%; --dur: 15s; }
-        .duelist-sf { left: 5%; bottom: 4%; --dur: 18s; --delay: -6s; width: clamp(165px, 17vw, 260px); }
-        .duelist-inv { right: 1%; top: 9%; --dur: 17s; --delay: -3s; }
-        .duelist-jug { right: 4%; bottom: 3%; --dur: 16s; --delay: -9s; width: clamp(160px, 17vw, 250px); }
-        @keyframes duelistFloat {
-            0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.5deg) scale(1); }
-            50% { transform: translate3d(0, -18px, 0) rotate(1.5deg) scale(1.04); }
-        }
-        @keyframes ringPulse {
-            0%, 100% { opacity: 0.35; transform: scale(0.96); }
-            50% { opacity: 0.95; transform: scale(1.04); }
-        }
-        @media (max-width: 1279px) {
-            .hero-duelists { display: none; }
-        }
-
-        /* Бегущая строка с героями */
-        .hero-marquee {
-            overflow: hidden;
-            padding: 14px 0;
-            border-top: 1px solid rgba(242, 242, 242, 0.1);
-            border-bottom: 1px solid rgba(242, 242, 242, 0.1);
-            background: rgba(5, 5, 5, 0.72);
-            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-            -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-        }
-        .hero-marquee-track {
-            display: flex;
-            width: max-content;
-            animation: marqueeScroll 44s linear infinite;
-            will-change: transform;
-        }
-        .hero-marquee-group {
-            display: flex;
-            align-items: center;
-            gap: 42px;
-            padding-right: 42px;
-        }
-        .hero-marquee-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            white-space: nowrap;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 11px;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            color: rgba(242, 242, 242, 0.6);
-        }
-        .hero-marquee-item img {
-            width: 72px;
-            height: 40px;
-            object-fit: cover;
-            object-position: 50% 30%;
-            border-radius: 8px;
-            border: 1px solid rgba(242, 242, 242, 0.16);
-            filter: grayscale(1) contrast(1.25) brightness(0.92);
-            opacity: 0.78;
-            transition: opacity 0.3s ease, border-color 0.3s ease;
-        }
-        .hero-marquee-item:hover img {
-            opacity: 1;
-            border-color: rgba(242, 242, 242, 0.5);
-        }
-        @keyframes marqueeScroll {
-            to { transform: translateX(-50%); }
         }
 
         /* ==================== АНИМАЦИИ БЛОКОВ ==================== */
@@ -731,10 +723,16 @@
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
             }
-            .dota-ambient,
-            .hero-duelists,
             .ember {
                 display: none !important;
+            }
+            header.site-header::before,
+            #mobileMenu::before,
+            .rust-frame,
+            .rust-frame img,
+            .dota-sigil,
+            .dota-ambient::before {
+                animation: none !important;
             }
             html.motion-ready .reveal {
                 opacity: 1 !important;
@@ -748,14 +746,50 @@
 </head>
 <body class="cyber-grid selection:bg-neonGreen selection:text-bgDark">
 
-    <!-- ==================== ФОН: ГЕРОИ DOTA 2 (МОНОХРОМ) ==================== -->
+    <!-- ==================== АНИМИРОВАННЫЙ ФОН: DOTA 2 + RUST (МОНОХРОМ) ==================== -->
     <div class="dota-ambient" id="dotaAmbient" aria-hidden="true">
-        <div class="dota-sigil" data-hero="antimage"></div>
-        <div class="dota-sigil" data-hero="nevermore"></div>
-        <div class="dota-sigil" data-hero="invoker"></div>
-        <div class="dota-sigil" data-hero="juggernaut"></div>
-        <div class="dota-sigil" data-hero="rubick"></div>
-        <div class="dota-sigil" data-hero="phantom-assassin"></div>
+        <!-- Вайбовые кадры Rust (Steam CDN) -->
+        <div class="ambient-rust-layer">
+            <figure class="rust-frame rust-frame-1">
+                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_271feae67943bdc141c1249aba116349397e9ba9.1920x1080.jpg?t=1781536981" alt="" loading="eager" decoding="async">
+            </figure>
+            <figure class="rust-frame rust-frame-2">
+                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_e825b087b95e51c3534383cfd75ad6e8038147c3.1920x1080.jpg?t=1781536981" alt="" loading="lazy" decoding="async">
+            </figure>
+            <figure class="rust-frame rust-frame-3">
+                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_1c2d0d1eefee54f0c67626c74eb21699bbb0ef52.1920x1080.jpg?t=1781536981" alt="" loading="lazy" decoding="async">
+            </figure>
+            <figure class="rust-frame rust-frame-4">
+                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_0e646f1a70e5cb8eed00efef8adb9579d40d5b2e.1920x1080.jpg?t=1781536981" alt="" loading="lazy" decoding="async">
+            </figure>
+            <figure class="rust-frame rust-frame-5">
+                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_d0fdacaeef5a28a7cee525fd73376adfe083c964.1920x1080.jpg?t=1781536981" alt="" loading="lazy" decoding="async">
+            </figure>
+            <figure class="rust-frame rust-frame-6">
+                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_bbf6c96e490326ec877ae548cb148e53516b5f83.1920x1080.jpg?t=1781536981" alt="" loading="lazy" decoding="async">
+            </figure>
+        </div>
+        <!-- Герои Dota 2 -->
+        <div class="ambient-hero-layer">
+            <div class="dota-sigil" data-hero="antimage"></div>
+            <div class="dota-sigil" data-hero="nevermore"></div>
+            <div class="dota-sigil" data-hero="invoker"></div>
+            <div class="dota-sigil" data-hero="juggernaut"></div>
+            <div class="dota-sigil" data-hero="rubick"></div>
+            <div class="dota-sigil" data-hero="phantom-assassin"></div>
+            <div class="dota-sigil" data-hero="pudge"></div>
+            <div class="dota-sigil" data-hero="queenofpain"></div>
+        </div>
+        <!-- Искры -->
+        <span class="ember" style="--x: 8%; --dur: 20s; --delay: -2s; --drift: 46px"></span>
+        <span class="ember" style="--x: 17%; --dur: 24s; --delay: -11s; --drift: -34px"></span>
+        <span class="ember" style="--x: 28%; --dur: 18s; --delay: -7s; --drift: 28px"></span>
+        <span class="ember" style="--x: 39%; --dur: 26s; --delay: -16s; --drift: -40px"></span>
+        <span class="ember" style="--x: 52%; --dur: 21s; --delay: -5s; --drift: 36px"></span>
+        <span class="ember" style="--x: 63%; --dur: 25s; --delay: -19s; --drift: -28px"></span>
+        <span class="ember" style="--x: 74%; --dur: 19s; --delay: -9s; --drift: 32px"></span>
+        <span class="ember" style="--x: 86%; --dur: 23s; --delay: -14s; --drift: -44px"></span>
+        <span class="ember" style="--x: 94%; --dur: 27s; --delay: -21s; --drift: -24px"></span>
     </div>
 
     <!-- ==================== ШАПКА САЙТА ==================== -->
@@ -832,26 +866,6 @@
     <section class="relative pt-12 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
         <!-- Фоновое неоновое свечение -->
         <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[560px] h-[320px] bg-neonGreen/10 blur-[130px] rounded-full pointer-events-none"></div>
-
-        <!-- Арена героев Dota 2: Anti-Mage, Shadow Fiend, Invoker, Juggernaut -->
-        <div class="hero-duelists" aria-hidden="true">
-            <figure class="duelist duelist-am">
-                <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/antimage.png" alt="" loading="eager" decoding="async">
-                <figcaption>Anti-Mage</figcaption>
-            </figure>
-            <figure class="duelist duelist-sf">
-                <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nevermore.png" alt="" loading="lazy" decoding="async">
-                <figcaption>Shadow Fiend</figcaption>
-            </figure>
-            <figure class="duelist duelist-inv">
-                <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png" alt="" loading="eager" decoding="async">
-                <figcaption>Invoker</figcaption>
-            </figure>
-            <figure class="duelist duelist-jug">
-                <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png" alt="" loading="lazy" decoding="async">
-                <figcaption>Juggernaut</figcaption>
-            </figure>
-        </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -980,32 +994,6 @@
                     </div>
                 </div>
 
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== БЕГУЩАЯ СТРОКА ГЕРОЕВ DOTA 2 ==================== -->
-    <section class="hero-marquee" aria-hidden="true">
-        <div class="hero-marquee-track">
-            <div class="hero-marquee-group">
-                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/antimage.png" alt="" loading="lazy" decoding="async">Anti-Mage</span>
-                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nevermore.png" alt="" loading="lazy" decoding="async">Shadow Fiend</span>
-                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png" alt="" loading="lazy" decoding="async">Invoker</span>
-                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png" alt="" loading="lazy" decoding="async">Juggernaut</span>
-                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/rubick.png" alt="" loading="lazy" decoding="async">Rubick</span>
-                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_assassin.png" alt="" loading="lazy" decoding="async">Phantom Assassin</span>
-                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pudge.png" alt="" loading="lazy" decoding="async">Pudge</span>
-                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/queenofpain.png" alt="" loading="lazy" decoding="async">Queen of Pain</span>
-            </div>
-            <div class="hero-marquee-group">
-                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/antimage.png" alt="" loading="lazy" decoding="async">Anti-Mage</span>
-                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nevermore.png" alt="" loading="lazy" decoding="async">Shadow Fiend</span>
-                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png" alt="" loading="lazy" decoding="async">Invoker</span>
-                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png" alt="" loading="lazy" decoding="async">Juggernaut</span>
-                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/rubick.png" alt="" loading="lazy" decoding="async">Rubick</span>
-                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_assassin.png" alt="" loading="lazy" decoding="async">Phantom Assassin</span>
-                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pudge.png" alt="" loading="lazy" decoding="async">Pudge</span>
-                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/queenofpain.png" alt="" loading="lazy" decoding="async">Queen of Pain</span>
             </div>
         </div>
     </section>
