@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Dop opti — Админ-панель</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        bgDark: '#050505',
+                        bgCard: '#0c0c0c',
+                        neonGreen: '#f2f2f2',
+                        emeraldGlow: '#b8b8b8',
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            color: #e5e5e5;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+        .cyber-grid {
+            background-image:
+                linear-gradient(to right, rgba(232, 232, 232, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(232, 232, 232, 0.04) 1px, transparent 1px);
+            background-size: 44px 44px;
+        }
+        .glass-card {
+            background: rgba(19, 19, 19, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(232, 232, 232, 0.14);
+        }
+        .btn-cyber {
+            background: linear-gradient(135deg, #f2f2f2 0%, #a3a3a3 100%);
+            color: #0a0a0a;
+            font-weight: 800;
+            box-shadow: 0 4px 22px rgba(232, 232, 232, 0.32);
+            transition: all 0.2s ease;
+        }
+        .btn-cyber:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(232, 232, 232, 0.5);
+            filter: brightness(1.06);
+        }
+        .btn-cyber:active { transform: translateY(0); }
+        .admin-tab-btn { cursor: pointer; }
+        input, select, textarea, button { outline: none; }
+        option { background-color: #0c0c0c; color: #e5e5e5; }
+        .admin-shell::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(5, 5, 5, 0.9), rgba(5, 5, 5, 0.97)),
+                url("https://cdn.cloudflare.steamstatic.com/steam/apps/252490/library_hero.jpg") center 30% / cover no-repeat;
+            filter: grayscale(1) contrast(1.1) brightness(0.7);
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body class="cyber-grid admin-shell">
+    <div class="max-w-5xl mx-auto p-3 sm:p-5">
+        <div class="glass-card w-full rounded-2xl border border-neonGreen/50 shadow-[0_0_50px_rgba(232,232,232,0.2)] relative overflow-hidden">
+
+            <!-- Верхняя панель -->
+            <div class="px-6 py-4 bg-bgDark/95 border-b border-neonGreen/20 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-neonGreen animate-pulse shrink-0"></span>
+                    <span class="font-mono font-extrabold text-sm text-white truncate">DOP OPTI // <span class="text-neonGreen">RESTRICTED ADMIN CORE</span></span>
+                </div>
+                <div class="flex items-center gap-3 shrink-0">
+                    <span id="adminSessionBadge" class="hidden px-2.5 py-1 rounded-md bg-neonGreen/15 border border-neonGreen/35 font-mono text-[11px] text-neonGreen"></span>
+                    <button id="adminLogoutBtn" onclick="logoutAdmin()" class="hidden px-3 py-1.5 rounded-lg bg-gray-400/15 hover:bg-gray-400/25 border border-gray-400/30 text-xs font-mono text-gray-300 transition-colors">
+                        Выйти
+                    </button>
+                    <a href="index.html" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-gray-300 hover:text-white transition-colors inline-flex items-center gap-1.5" title="Вернуться на сайт">
+                        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                        На сайт
+                    </a>
+                </div>
+            </div>
+
+            <!-- ЭКРАН ВХОДА -->
+            <div id="adminLoginView" class="p-6 sm:p-10 max-w-md mx-auto">
+                <div class="text-center mb-6">
+                    <div class="w-14 h-14 rounded-2xl bg-neonGreen/15 border border-neonGreen/40 flex items-center justify-center text-neonGreen mx-auto mb-3">
+                        <i data-lucide="lock" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-white">Авторизация администратора</h3>
+                    <p class="text-xs font-mono text-gray-400 mt-1">Доступ только для владельцев (PBKDF2 Auth)</p>
+                </div>
+
+                <form onsubmit="handleAdminLogin(event)" class="space-y-4" novalidate>
+                    <div>
+                        <label class="block text-xs font-mono text-gray-400 mb-1.5" for="adminLoginUser">Логин администратора</label>
+                        <input type="text" id="adminLoginUser" autocomplete="off" required placeholder="Введите логин" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen font-mono text-sm text-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono text-gray-400 mb-1.5" for="adminLoginPass">Пароль доступа</label>
+                        <input type="password" id="adminLoginPass" required autocomplete="current-password" placeholder="••••••••••••" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen font-mono text-sm text-white">
+                    </div>
+
+                    <div id="adminLoginError" class="hidden p-3 rounded-xl bg-gray-400/15 border border-gray-400/35 text-xs font-mono text-gray-300" role="alert"></div>
+
+                    <button type="submit" id="adminLoginSubmit" class="btn-cyber w-full py-3.5 rounded-xl font-extrabold text-sm inline-flex items-center justify-center gap-2">
+                        <i data-lucide="terminal" class="w-4 h-4"></i>
+                        <span>Войти в систему</span>
+                    </button>
+                    <p class="text-[11px] font-mono text-gray-500 text-center">Сессия действует 30 минут и хранится до закрытия вкладки.</p>
+                </form>
+            </div>
+
+            <!-- РАБОЧАЯ ПАНЕЛЬ -->
+            <div id="adminDashboardView" class="hidden p-4 sm:p-6">
+                <div class="flex flex-wrap gap-2 pb-5 mb-6 border-b border-neonGreen/15">
+                    <button type="button" onclick="switchAdminTab('overview')" id="adminTabBtn-overview" class="admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-neonGreen text-bgDark transition-all">Обзор</button>
+                    <button type="button" onclick="switchAdminTab('generator')" id="adminTabBtn-generator" class="admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bgDark text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">Генератор ключей</button>
+                    <button type="button" onclick="switchAdminTab('database')" id="adminTabBtn-database" class="admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bgDark text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">База ключей</button>
+                    <button type="button" onclick="switchAdminTab('accounts')" id="adminTabBtn-accounts" class="admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bgDark text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">Аккаунты</button>
+                    <button type="button" onclick="switchAdminTab('security')" id="adminTabBtn-security" class="admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bgDark text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">Безопасность</button>
+                </div>
+
+                <!-- ВКЛАДКА: ОБЗОР -->
+                <div id="adminTab-overview" class="space-y-5">
+                    <div id="adminStatsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-bgDark border border-neonGreen/25">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="font-bold text-white text-sm">Последние ключи</h4>
+                                <button type="button" onclick="switchAdminTab('database')" class="text-[11px] font-mono text-neonGreen hover:underline">Вся база →</button>
+                            </div>
+                            <div id="adminRecentKeys" class="space-y-2 text-xs font-mono"></div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-bgDark border border-neonGreen/25">
+                            <div class="flex items-center justify-between mb-3">
+                                <h4 class="font-bold text-white text-sm">Журнал действий</h4>
+                                <button type="button" onclick="clearAdminAuditLog()" class="text-[11px] font-mono text-gray-400 hover:text-gray-200">Очистить</button>
+                            </div>
+                            <div id="adminAuditLog" class="space-y-2 text-[11px] font-mono max-h-64 overflow-y-auto"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-bgDark border border-neonGreen/25 space-y-3">
+                        <h4 class="font-bold text-white text-sm">Экспорт и импорт</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="exportKeysJson()" class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs text-gray-200">Ключи: JSON</button>
+                            <button type="button" onclick="exportKeysCsv()" class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs text-gray-200">Ключи: CSV</button>
+                            <button type="button" onclick="exportAccountsJson()" class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs text-gray-200">Аккаунты: JSON</button>
+                            <label class="px-3.5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs text-gray-200 cursor-pointer">
+                                Импорт ключей JSON
+                                <input type="file" id="adminKeysImportInput" accept="application/json,.json" class="hidden" onchange="importKeysFile(event)">
+                            </label>
+                        </div>
+                        <p id="adminExportNotice" class="text-[11px] font-mono text-gray-400" role="status"></p>
+                    </div>
+                </div>
+
+                <!-- ВКЛАДКА: ГЕНЕРАТОР КЛЮЧЕЙ -->
+                <div id="adminTab-generator" class="hidden space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-mono text-gray-400 mb-2" for="genTariffSelect">1. Выберите оплаченный тариф на FunPay</label>
+                            <select id="genTariffSelect" class="w-full px-4 py-3.5 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen font-mono text-sm text-white">
+                                <option value="PRO" selected>Pro Boost (Продвинутый) — 250 ₽ · все 224 твика</option>
+                                <option value="MAX">Ultimate (Максимальный / BIOS + OC) — 890 ₽ · все 224 твика + BIOS и разгон</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-gray-400 mb-2" for="genClientNote">2. Ник клиента или номер заказа FunPay</label>
+                            <input type="text" id="genClientNote" placeholder="Например: PlayerOne / Заказ #94812" class="w-full px-4 py-3.5 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen font-mono text-sm text-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-gray-400 mb-2" for="genExpirySelect">3. Срок действия ключа</label>
+                            <select id="genExpirySelect" class="w-full px-4 py-3.5 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen font-mono text-sm text-white">
+                                <option value="30">30 дней</option>
+                                <option value="90">90 дней</option>
+                                <option value="180">180 дней</option>
+                                <option value="365" selected>1 год (365 дней)</option>
+                                <option value="0">Бессрочный</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-mono text-gray-400 mb-2" for="genBatchCount">4. Сколько ключей выдать (1–20)</label>
+                            <input type="number" id="genBatchCount" min="1" max="20" value="1" class="w-full px-4 py-3.5 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen font-mono text-sm text-white">
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="generateNewLicenseKey()" class="btn-cyber px-6 py-3.5 rounded-xl font-extrabold text-sm inline-flex items-center gap-2">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Сгенерировать подписанный ключ</span>
+                    </button>
+
+                    <div id="generatedKeyBox" class="hidden p-5 rounded-2xl bg-bgDark border border-neonGreen/45 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <div class="text-xs font-mono text-gray-100">Новый лицензионный ключ создан и подписан:</div>
+                                <div id="generatedKeyDisplay" class="font-mono font-black text-xl sm:text-2xl text-neonGreen tracking-wider mt-1 select-all"></div>
+                            </div>
+                            <button type="button" onclick="copyGeneratedKeyOnly()" class="px-4 py-2.5 rounded-xl bg-neonGreen/15 hover:bg-neonGreen/25 border border-neonGreen/40 font-mono text-xs font-bold text-white inline-flex items-center gap-2 shrink-0">
+                                <i data-lucide="copy" class="w-4 h-4 text-neonGreen"></i>
+                                <span id="copyOnlyKeyText">Копировать ключ</span>
+                            </button>
+                        </div>
+
+                        <div class="pt-3 border-t border-neonGreen/15">
+                            <div class="text-xs font-mono text-gray-400 mb-2">Готовое сообщение для выдачи клиенту в чат FunPay:</div>
+                            <textarea id="generatedFunpayMessage" rows="5" readonly class="w-full p-3 rounded-xl bg-bgCard border border-white/10 font-mono text-xs text-gray-200"></textarea>
+                            <button type="button" onclick="copyGeneratedFullMessage()" class="mt-2.5 px-4 py-2.5 rounded-xl bg-gray-300/20 hover:bg-gray-300/30 border border-gray-100/40 font-mono text-xs font-bold text-gray-200 inline-flex items-center gap-2">
+                                <i data-lucide="message-square-plus" class="w-4 h-4"></i>
+                                <span id="copyFullMsgText">Скопировать сообщение для FunPay</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="generatedBatchBox" class="hidden p-5 rounded-2xl bg-bgDark border border-neonGreen/35 space-y-3">
+                        <div class="flex items-center justify-between gap-3">
+                            <div class="text-xs font-mono text-gray-100">Пакет ключей готов (по одному на строку):</div>
+                            <button type="button" onclick="copyGeneratedBatch()" class="px-4 py-2.5 rounded-xl bg-neonGreen/15 hover:bg-neonGreen/25 border border-neonGreen/40 font-mono text-xs font-bold text-white shrink-0">
+                                <span id="copyBatchText">Скопировать все ключи</span>
+                            </button>
+                        </div>
+                        <textarea id="generatedBatchList" rows="8" readonly class="w-full p-3 rounded-xl bg-bgCard border border-white/10 font-mono text-xs text-gray-200"></textarea>
+                    </div>
+                </div>
+
+                <!-- ВКЛАДКА: БАЗА ВЫДАННЫХ КЛЮЧЕЙ -->
+                <div id="adminTab-database" class="hidden space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <input type="text" id="dbSearchInput" oninput="renderKeysTable()" placeholder="Поиск по ключу, клиенту или привязке..." class="px-4 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 focus:border-neonGreen font-mono text-xs text-white w-full sm:w-72">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="dbStatusFilter" onchange="renderKeysTable()" class="px-3 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 font-mono text-xs text-gray-200">
+                                <option value="all">Все статусы</option>
+                                <option value="active">Только активные</option>
+                                <option value="revoked">Отозванные</option>
+                                <option value="expired">Истёкшие</option>
+                            </select>
+                            <select id="dbTariffFilter" onchange="renderKeysTable()" class="px-3 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 font-mono text-xs text-gray-200">
+                                <option value="all">Все тарифы</option>
+                                <option value="PRO">Pro Boost</option>
+                                <option value="MAX">Ultimate</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div id="dbStatsLine" class="text-[11px] font-mono text-gray-400"></div>
+                        <div class="flex gap-2">
+                            <button type="button" onclick="exportKeysJson()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs text-gray-200">Экспорт JSON</button>
+                            <button type="button" onclick="exportKeysCsv()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs text-gray-200">Экспорт CSV</button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-xl border border-neonGreen/20 max-h-[55vh] overflow-y-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="sticky top-0 z-10">
+                                <tr class="bg-bgDark text-[11px] font-mono uppercase text-gray-400 border-b border-neonGreen/20">
+                                    <th class="py-3 px-4">Ключ</th>
+                                    <th class="py-3 px-4">Тариф</th>
+                                    <th class="py-3 px-4">Клиент / Заказ</th>
+                                    <th class="py-3 px-4">Создан / Админ</th>
+                                    <th class="py-3 px-4">Срок</th>
+                                    <th class="py-3 px-4">Статус</th>
+                                    <th class="py-3 px-4 text-right">Действия</th>
+                                </tr>
+                            </thead>
+                            <tbody id="keysTableBody" class="divide-y divide-neonGreen/10 text-xs font-mono"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ВКЛАДКА: АККАУНТЫ САЙТА -->
+                <div id="adminTab-accounts" class="hidden space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <input type="text" id="adminAccountSearch" oninput="renderAdminAccounts()" placeholder="Поиск по e-mail, имени или ключу..." class="px-4 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 focus:border-neonGreen font-mono text-xs text-white w-full sm:w-72">
+                        <button type="button" onclick="exportAccountsJson()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs text-gray-200">Экспорт аккаунтов JSON</button>
+                    </div>
+                    <p class="text-[11px] font-mono text-gray-500">Пароли аккаунтов хранятся только как PBKDF2-хэши с солью и недоступны администратору. Здесь можно посмотреть привязанные ключи, отвязать ключ или удалить аккаунт.</p>
+                    <div id="adminAccountsList" class="space-y-2 max-h-[55vh] overflow-y-auto"></div>
+                </div>
+
+                <!-- ВКЛАДКА: БЕЗОПАСНОСТЬ -->
+                <div id="adminTab-security" class="hidden space-y-6">
+                    <div id="adminProfilesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+                    <div class="p-5 rounded-2xl bg-bgDark border border-neonGreen/30 space-y-4">
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Смена пароля администратора</h4>
+                            <p class="text-xs text-gray-400 mt-2">Новый пароль сохраняется в этом браузере как PBKDF2-хэш с солью. Пароль по умолчанию перестаёт действовать сразу после смены.</p>
+                        </div>
+                        <form onsubmit="changeAdminPassword(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3" novalidate>
+                            <input type="password" id="adminCurrentPass" autocomplete="current-password" placeholder="Текущий пароль" class="px-4 py-3 rounded-xl bg-bgCard border border-neonGreen/25 focus:border-neonGreen font-mono text-xs text-white">
+                            <input type="password" id="adminNewPass" autocomplete="new-password" placeholder="Новый пароль (минимум 10 символов)" class="px-4 py-3 rounded-xl bg-bgCard border border-neonGreen/25 focus:border-neonGreen font-mono text-xs text-white">
+                            <input type="password" id="adminNewPassConfirm" autocomplete="new-password" placeholder="Повторите новый пароль" class="px-4 py-3 rounded-xl bg-bgCard border border-neonGreen/25 focus:border-neonGreen font-mono text-xs text-white">
+                            <button type="submit" class="btn-cyber sm:col-span-3 py-3 rounded-xl font-extrabold text-xs">Сменить пароль</button>
+                        </form>
+                        <p id="adminPasswordNotice" class="text-xs font-mono text-gray-300" role="status"></p>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-bgDark border border-neonGreen/30 space-y-4">
+                        <div>
+                            <h4 class="font-bold text-white text-sm">Генератор пароля и SHA-256 хэша</h4>
+                            <p class="text-xs text-gray-400 mt-2">Сгенерируйте сложный пароль для администратора или получите его SHA-256. Для смены пароля используйте форму выше — она сохраняет PBKDF2-хэш с солью.</p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <input type="text" id="newPassHashInput" placeholder="Введите или сгенерируйте пароль..." class="flex-1 px-4 py-3 rounded-xl bg-bgCard border border-neonGreen/25 focus:border-neonGreen font-mono text-xs text-white">
+                            <button type="button" onclick="generateStrongAdminPassword()" class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs font-bold text-gray-200">Сгенерировать</button>
+                            <button type="button" onclick="computeNewAdminHash()" class="btn-cyber px-5 py-3 rounded-xl font-bold text-xs shrink-0">Получить SHA-256</button>
+                        </div>
+                        <div id="computedHashResult" class="hidden p-3 rounded-xl bg-bgCard border border-neonGreen/30 font-mono text-xs text-neonGreen break-all select-all"></div>
+                    </div>
+
+                    <div class="p-5 rounded-2xl bg-bgDark border border-neonGreen/30 space-y-3">
+                        <div class="flex items-center justify-between gap-3">
+                            <h4 class="font-bold text-white text-sm">История входов и действий</h4>
+                            <button type="button" onclick="clearAdminAuditLog()" class="text-[11px] font-mono text-gray-400 hover:text-gray-200">Очистить журнал</button>
+                        </div>
+                        <div id="adminLoginHistory" class="space-y-2 text-[11px] font-mono max-h-64 overflow-y-auto"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <p class="text-center text-[11px] font-mono text-gray-600 mt-4">Dop opti admin • данные хранятся локально в браузере • <a href="index.html" class="hover:text-gray-300">вернуться на сайт</a></p>
+    </div>
+
+    <script>
+        // ==================== ОБЩИЕ УТИЛИТЫ ====================
+        const LICENSE_SECRET_SEED = 'DOP_OPTI_2026_CYBER_GREEN_SALT_#8660807';
+        const STORAGE_KEYS_DB = 'dop_opti_issued_keys_v1';
+
+        const TARIFF_META = {
+            PRO: {
+                title: 'Продвинутый (Pro Boost)',
+                price: '250 ₽',
+                support: '30 дней поддержки',
+                packDesc: 'Все 224 твика: приватность, производительность, интерфейс'
+            },
+            MAX: {
+                title: 'Максимальный (Ultimate / BIOS + OC)',
+                price: '890 ₽',
+                support: 'Пожизненная VIP-поддержка',
+                packDesc: 'Все 224 твика + BIOS + Андервольтинг GPU + Игровые конфиги + VIP-поддержка'
+            }
+        };
+
+        function computeKeySignature(tariffCode, randomBlock) {
+            const payload = `${LICENSE_SECRET_SEED}::${tariffCode}::${randomBlock}`;
+            let hash = 2166136261;
+            for (let i = 0; i < payload.length; i++) {
+                hash ^= payload.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            const positive = (hash >>> 0);
+            return positive.toString(36).toUpperCase().padStart(4, '0').slice(-4);
+        }
+
+        function generateRandomBlock(len = 4) {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+            let res = '';
+            const arr = new Uint32Array(len);
+            window.crypto.getRandomValues(arr);
+            for (let i = 0; i < len; i++) {
+                res += chars[arr[i] % chars.length];
+            }
+            return res;
+        }
+
+        function copyToClipboardFallback(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+            } catch (e) {}
+            document.body.removeChild(tempInput);
+        }
+
+        // ==================== 6. ЗАКРЫТАЯ АДМИН-ПАНЕЛЬ (ТЫ И КЕНТ) ====================
+        // Админ-панель статического сайта: данные хранятся в localStorage этого браузера,
+        // пароли администраторов — только как PBKDF2-SHA-256 с солью.
+
+        function escapeAdminHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
+
+        function formatAdminDate(value) {
+            if (!value) return '—';
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return String(value);
+            return date.toLocaleString('ru-RU', {
+                day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+        }
+
+        function readJsonStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                return parsed === null || parsed === undefined ? fallback : parsed;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function writeJsonStorage(key, value) {
+            localStorage.setItem(key, JSON.stringify(value));
+        }
+
+        function bytesToHex(bytes) {
+            return Array.from(bytes).map((b) => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        function hexToBytes(hex) {
+            const clean = String(hex || '');
+            const out = new Uint8Array(clean.length / 2);
+            for (let i = 0; i < out.length; i++) out[i] = parseInt(clean.substr(i * 2, 2), 16);
+            return out;
+        }
+
+        function randomHex(byteCount) {
+            const arr = new Uint8Array(byteCount);
+            crypto.getRandomValues(arr);
+            return bytesToHex(arr);
+        }
+
+        function randomId() {
+            if (crypto.randomUUID) return crypto.randomUUID();
+            return `${randomHex(8)}-${randomHex(4)}-${randomHex(4)}-${randomHex(6)}`;
+        }
+
+        // Вычисление SHA-256 через Web Crypto API (для генератора хэшей)
+        async function sha256Hex(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            return bytesToHex(new Uint8Array(hashBuffer));
+        }
+
+        const PBKDF2_ITERATIONS = 150000;
+
+        function requireWebCrypto() {
+            if (!window.crypto || !window.crypto.subtle) {
+                throw new Error('Для входа и регистрации нужен защищённый контекст (HTTPS или localhost) с поддержкой Web Crypto.');
+            }
+        }
+
+        async function pbkdf2Hex(password, saltHex, iterations) {
+            requireWebCrypto();
+            const keyMaterial = await crypto.subtle.importKey(
+                'raw',
+                new TextEncoder().encode(password),
+                'PBKDF2',
+                false,
+                ['deriveBits']
+            );
+            const bits = await crypto.subtle.deriveBits(
+                { name: 'PBKDF2', salt: hexToBytes(saltHex), iterations, hash: 'SHA-256' },
+                keyMaterial,
+                256
+            );
+            return bytesToHex(new Uint8Array(bits));
+        }
+
+        async function createPasswordRecord(password, iterations = PBKDF2_ITERATIONS) {
+            requireWebCrypto();
+            const salt = randomHex(16);
+            const hash = await pbkdf2Hex(password, salt, iterations);
+            return { algo: 'pbkdf2-sha256', iterations, salt, hash };
+        }
+
+        async function verifyPasswordRecord(password, record) {
+            if (!record || typeof record.hash !== 'string' || !record.hash) return false;
+            if (record.algo === 'legacy-sha256') {
+                return (await sha256Hex(password)) === record.hash;
+            }
+            if (record.algo !== 'pbkdf2-sha256' || !record.salt) return false;
+            const hash = await pbkdf2Hex(password, record.salt, record.iterations || PBKDF2_ITERATIONS);
+            if (hash.length !== record.hash.length) return false;
+            let diff = 0;
+            for (let i = 0; i < hash.length; i++) diff |= hash.charCodeAt(i) ^ record.hash.charCodeAt(i);
+            return diff === 0;
+        }
+
+        // ---------- Администраторы ----------
+        const STORAGE_ADMINS = 'dop_opti_admins_v1';
+        const STORAGE_ADMIN_SESSION = 'dop_opti_admin_session_v1';
+        const STORAGE_ADMIN_AUDIT = 'dop_opti_admin_audit_v1';
+        const STORAGE_ADMIN_LOCK = 'dop_opti_admin_lock_v1';
+        const ADMIN_SESSION_TTL_MS = 30 * 60 * 1000;
+        const ADMIN_DEFAULT_ACCOUNTS = [
+            { login: 'admin', role: 'Владелец (Ты)', defaultPassword: 'dop2026boss' },
+            { login: 'kent', role: 'Совладелец (Кент)', defaultPassword: 'kent2026pro' }
+        ];
+
+        let adminReadyPromise = null;
+        let currentAdminUser = null;
+        let adminCurrentTab = 'overview';
+
+        async function ensureAdminAccountsReady() {
+            const saved = readJsonStorage(STORAGE_ADMINS, null);
+            if (Array.isArray(saved) && saved.length && saved.every((item) => item && item.login && item.password && item.password.hash)) {
+                return saved;
+            }
+            if (!adminReadyPromise) {
+                adminReadyPromise = (async () => {
+                    const seeded = [];
+                    for (const item of ADMIN_DEFAULT_ACCOUNTS) {
+                        seeded.push({
+                            login: item.login,
+                            role: item.role,
+                            password: await createPasswordRecord(item.defaultPassword),
+                            createdAt: new Date().toISOString(),
+                            passwordChangedAt: null
+                        });
+                    }
+                    writeJsonStorage(STORAGE_ADMINS, seeded);
+                    return seeded;
+                })().catch((error) => {
+                    adminReadyPromise = null;
+                    throw error;
+                });
+            }
+            return adminReadyPromise;
+        }
+
+        function getAdminAccounts() {
+            const saved = readJsonStorage(STORAGE_ADMINS, []);
+            return Array.isArray(saved) ? saved : [];
+        }
+
+        function readAdminSession() {
+            try {
+                const raw = sessionStorage.getItem(STORAGE_ADMIN_SESSION);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (!parsed || !parsed.login || !parsed.expiresAt) return null;
+                if (Date.parse(parsed.expiresAt) <= Date.now()) {
+                    sessionStorage.removeItem(STORAGE_ADMIN_SESSION);
+                    return null;
+                }
+                return parsed;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function writeAdminSession(login) {
+            sessionStorage.setItem(STORAGE_ADMIN_SESSION, JSON.stringify({
+                login,
+                issuedAt: new Date().toISOString(),
+                expiresAt: new Date(Date.now() + ADMIN_SESSION_TTL_MS).toISOString()
+            }));
+        }
+
+        function clearAdminSession() {
+            try { sessionStorage.removeItem(STORAGE_ADMIN_SESSION); } catch (e) {}
+        }
+
+        function getAdminAuditLog() {
+            const saved = readJsonStorage(STORAGE_ADMIN_AUDIT, []);
+            return Array.isArray(saved) ? saved : [];
+        }
+
+        function logAdminAction(action, details = '') {
+            const logs = getAdminAuditLog();
+            logs.unshift({
+                time: new Date().toISOString(),
+                admin: currentAdminUser ? currentAdminUser.login : 'system',
+                action,
+                details
+            });
+            writeJsonStorage(STORAGE_ADMIN_AUDIT, logs.slice(0, 120));
+        }
+
+        function getAdminLock() {
+            const lock = readJsonStorage(STORAGE_ADMIN_LOCK, { failed: 0, lockUntil: 0 });
+            return {
+                failed: Number(lock.failed) || 0,
+                lockUntil: Number(lock.lockUntil) || 0
+            };
+        }
+
+        function saveAdminLock(lock) {
+            writeJsonStorage(STORAGE_ADMIN_LOCK, lock);
+        }
+
+        // standalone-страница: вход выполняется сразу на admin.html
+
+        function showAdminLoginError(message) {
+            const box = document.getElementById('adminLoginError');
+            if (!box) return;
+            box.textContent = message || '';
+            box.classList.toggle('hidden', !message);
+        }
+
+        function setAdminNotice(id, message) {
+            const box = document.getElementById(id);
+            if (!box) return;
+            box.textContent = message || '';
+        }
+
+        async function updateAdminViewState() {
+            await ensureAdminAccountsReady();
+            if (currentAdminUser) {
+                const session = readAdminSession();
+                const fresh = getAdminAccounts().find((acc) => acc.login === currentAdminUser.login);
+                if (!session || session.login !== currentAdminUser.login || !fresh) {
+                    currentAdminUser = null;
+                    clearAdminSession();
+                } else {
+                    currentAdminUser = fresh;
+                }
+            }
+
+            const loginView = document.getElementById('adminLoginView');
+            const dashView = document.getElementById('adminDashboardView');
+            const sessionBadge = document.getElementById('adminSessionBadge');
+            const logoutBtn = document.getElementById('adminLogoutBtn');
+
+            if (currentAdminUser) {
+                loginView.classList.add('hidden');
+                dashView.classList.remove('hidden');
+                sessionBadge.textContent = `ONLINE: ${currentAdminUser.login.toUpperCase()} · ${currentAdminUser.role}`;
+                sessionBadge.classList.remove('hidden');
+                logoutBtn.classList.remove('hidden');
+                renderAdminTab();
+            } else {
+                loginView.classList.remove('hidden');
+                dashView.classList.add('hidden');
+                sessionBadge.classList.add('hidden');
+                logoutBtn.classList.add('hidden');
+            }
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const errorBox = document.getElementById('adminLoginError');
+            try {
+                await ensureAdminAccountsReady();
+            } catch (error) {
+                showAdminLoginError(error.message || 'Web Crypto недоступен.');
+                return;
+            }
+            const lock = getAdminLock();
+            const now = Date.now();
+
+            if (now < lock.lockUntil) {
+                const secLeft = Math.ceil((lock.lockUntil - now) / 1000);
+                showAdminLoginError(`Слишком много неверных попыток. Повторите через ${secLeft} сек.`);
+                return;
+            }
+
+            const loginVal = document.getElementById('adminLoginUser').value.trim().toLowerCase();
+            const passVal = document.getElementById('adminLoginPass').value;
+            const account = getAdminAccounts().find((acc) => acc.login === loginVal);
+            let ok = false;
+            if (account) {
+                try {
+                    ok = await verifyPasswordRecord(passVal, account.password);
+                } catch (error) {
+                    showAdminLoginError(error.message || 'Не удалось проверить пароль.');
+                    return;
+                }
+            }
+
+            if (!ok) {
+                lock.failed += 1;
+                let message;
+                if (lock.failed >= 5) {
+                    lock.lockUntil = Date.now() + 30000;
+                    lock.failed = 0;
+                    message = 'Доступ временно заблокирован на 30 секунд (защита от перебора).';
+                } else {
+                    message = `Неверный логин или пароль. Осталось попыток: ${5 - lock.failed}`;
+                }
+                saveAdminLock(lock);
+                logAdminAction('Неудачный вход', `логин: ${loginVal || '(пусто)'}`);
+                renderAdminAudit();
+                showAdminLoginError(message);
+                return;
+            }
+
+            saveAdminLock({ failed: 0, lockUntil: 0 });
+            showAdminLoginError('');
+            document.getElementById('adminLoginPass').value = '';
+            currentAdminUser = account;
+            writeAdminSession(account.login);
+            logAdminAction('Вход в админ-панель', `роль: ${account.role}`);
+            await updateAdminViewState();
+        }
+
+        function logoutAdmin() {
+            if (currentAdminUser) logAdminAction('Выход из админ-панели', '');
+            currentAdminUser = null;
+            clearAdminSession();
+            updateAdminViewState();
+        }
+
+        function adminTabButtonClass(active) {
+            return active
+                ? 'admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-neonGreen text-bgDark transition-all'
+                : 'admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bgDark text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all';
+        }
+
+        function switchAdminTab(tabName) {
+            const tabs = ['overview', 'generator', 'database', 'accounts', 'security'];
+            adminCurrentTab = tabs.includes(tabName) ? tabName : 'overview';
+            tabs.forEach((name) => {
+                const panel = document.getElementById(`adminTab-${name}`);
+                const btn = document.getElementById(`adminTabBtn-${name}`);
+                if (panel) panel.classList.toggle('hidden', name !== adminCurrentTab);
+                if (btn) btn.className = adminTabButtonClass(name === adminCurrentTab);
+            });
+            renderAdminTab();
+            lucide.createIcons();
+        }
+
+        function renderAdminTab() {
+            renderAdminStats();
+            renderAdminAudit();
+            renderAdminProfiles();
+            if (adminCurrentTab === 'database' || adminCurrentTab === 'overview') renderKeysTable();
+            if (adminCurrentTab === 'accounts') renderAdminAccounts();
+        }
+
+        function renderAdminStats() {
+            const grid = document.getElementById('adminStatsGrid');
+            if (!grid) return;
+            const db = getKeysDatabase();
+            const statusCounts = { active: 0, revoked: 0, expired: 0 };
+            const tariffCounts = { PRO: 0, MAX: 0 };
+            db.forEach((item) => {
+                statusCounts[keyEffectiveStatus(item)] += 1;
+                if (tariffCounts[item.tariff] !== undefined) tariffCounts[item.tariff] += 1;
+            });
+            const accounts = readSiteAccounts();
+            const bound = accounts.filter((acc) => acc.key).length;
+            const cards = [
+                { label: 'Ключей всего', value: db.length, hint: `PRO: ${tariffCounts.PRO} · MAX: ${tariffCounts.MAX}` },
+                { label: 'Активных ключей', value: statusCounts.active, hint: 'подпись верна, срок не истёк' },
+                { label: 'Отозвано / истекло', value: statusCounts.revoked + statusCounts.expired, hint: `отозвано ${statusCounts.revoked} · истекло ${statusCounts.expired}` },
+                { label: 'Аккаунтов сайта', value: accounts.length, hint: `с ключом: ${bound}` }
+            ];
+            grid.innerHTML = cards.map((card) => `
+                <div class="p-4 rounded-xl bg-bgDark border border-neonGreen/25">
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-gray-400">${escapeAdminHtml(card.label)}</div>
+                    <div class="mt-2 font-mono font-extrabold text-2xl text-white">${escapeAdminHtml(card.value)}</div>
+                    <div class="mt-1 text-[10px] font-mono text-gray-500">${escapeAdminHtml(card.hint)}</div>
+                </div>
+            `).join('');
+
+            const recentEl = document.getElementById('adminRecentKeys');
+            if (recentEl) {
+                const recent = db.slice(0, 6);
+                recentEl.innerHTML = recent.length
+                    ? recent.map((item) => {
+                        const status = keyEffectiveStatus(item);
+                        const statusClass = status === 'active'
+                            ? 'text-neonGreen'
+                            : (status === 'revoked' ? 'text-gray-300' : 'text-gray-500');
+                        return `<div class="flex items-center justify-between gap-2 py-1.5 border-b border-white/5 last:border-0">
+                            <span class="text-neonGreen font-bold truncate">${escapeAdminHtml(item.key)}</span>
+                            <span class="text-gray-400 shrink-0">${escapeAdminHtml(item.tariff)} · ${escapeAdminHtml(status === 'active' ? 'активен' : status === 'revoked' ? 'отозван' : 'истёк')}</span>
+                        </div>`;
+                    }).join('')
+                    : '<div class="text-gray-500 py-2">Ключей пока нет. Создайте первый во вкладке «Генератор ключей».</div>';
+            }
+        }
+
+        function renderAdminAudit() {
+            const logs = getAdminAuditLog();
+            const formatLog = (entry) => {
+                const dotClass = entry.action === 'Неудачный вход' ? 'bg-gray-500' : 'bg-neonGreen';
+                return `<div class="flex items-start gap-2 py-1.5 border-b border-white/5 last:border-0">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full ${dotClass} shrink-0"></span>
+                    <div class="min-w-0">
+                        <div class="text-gray-200">${escapeAdminHtml(entry.action)} <span class="text-gray-500">· ${escapeAdminHtml(entry.admin)}</span></div>
+                        <div class="text-gray-500 break-all">${escapeAdminHtml(formatAdminDate(entry.time))}${entry.details ? ` · ${escapeAdminHtml(entry.details)}` : ''}</div>
+                    </div>
+                </div>`;
+            };
+            const auditEl = document.getElementById('adminAuditLog');
+            if (auditEl) {
+                auditEl.innerHTML = logs.length
+                    ? logs.slice(0, 30).map(formatLog).join('')
+                    : '<div class="text-gray-500 py-2">Журнал пуст. Здесь появятся входы, генерация и отзыв ключей.</div>';
+            }
+            const historyEl = document.getElementById('adminLoginHistory');
+            if (historyEl) {
+                const logins = logs.filter((entry) => ['Вход в админ-панель', 'Неудачный вход', 'Выход из админ-панели'].includes(entry.action));
+                historyEl.innerHTML = logins.length
+                    ? logins.slice(0, 30).map(formatLog).join('')
+                    : '<div class="text-gray-500 py-2">Входов пока не было.</div>';
+            }
+        }
+
+        function clearAdminAuditLog() {
+            if (!window.confirm('Очистить журнал действий администраторов?')) return;
+            writeJsonStorage(STORAGE_ADMIN_AUDIT, []);
+            renderAdminAudit();
+        }
+
+        function renderAdminProfiles() {
+            const grid = document.getElementById('adminProfilesGrid');
+            if (!grid) return;
+            const accounts = getAdminAccounts();
+            if (!accounts.length) {
+                grid.innerHTML = '<div class="text-xs font-mono text-gray-500">Профили администраторов ещё не инициализированы.</div>';
+                return;
+            }
+            grid.innerHTML = accounts.map((acc, index) => {
+                const isMe = currentAdminUser && currentAdminUser.login === acc.login;
+                const changed = acc.passwordChangedAt
+                    ? `Пароль изменён: ${escapeAdminHtml(formatAdminDate(acc.passwordChangedAt))}`
+                    : 'Используется пароль по умолчанию — рекомендуется сменить';
+                return `<div class="p-4 rounded-xl bg-bgDark border border-neonGreen/25">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="font-mono font-bold text-sm ${index === 0 ? 'text-neonGreen' : 'text-gray-100'}">${escapeAdminHtml(acc.role)}</span>
+                        <span class="px-2 py-0.5 rounded bg-neonGreen/15 text-[11px] font-mono text-neonGreen">${isMe ? 'ONLINE' : 'ACTIVE'}</span>
+                    </div>
+                    <div class="text-xs font-mono text-gray-300">Логин: <span class="text-white font-bold">${escapeAdminHtml(acc.login)}</span></div>
+                    <div class="text-[11px] font-mono text-gray-500 mt-1">${changed}</div>
+                    <div class="text-[11px] font-mono text-gray-500 mt-1 break-all">Хэш: PBKDF2-SHA-256 · ${escapeAdminHtml(String(acc.password?.hash || '').slice(0, 12))}…</div>
+                </div>`;
+            }).join('');
+        }
+
+        async function changeAdminPassword(event) {
+            event.preventDefault();
+            const notice = document.getElementById('adminPasswordNotice');
+            if (!currentAdminUser) return;
+            const currentPass = document.getElementById('adminCurrentPass').value;
+            const newPass = document.getElementById('adminNewPass').value;
+            const confirmPass = document.getElementById('adminNewPassConfirm').value;
+            if (newPass.length < 10) { notice.textContent = 'Новый пароль должен быть не короче 10 символов.'; return; }
+            if (newPass !== confirmPass) { notice.textContent = 'Новые пароли не совпадают.'; return; }
+            if (newPass === currentPass) { notice.textContent = 'Новый пароль должен отличаться от текущего.'; return; }
+            try {
+                const ok = await verifyPasswordRecord(currentPass, currentAdminUser.password);
+                if (!ok) { notice.textContent = 'Текущий пароль указан неверно.'; return; }
+                const record = await createPasswordRecord(newPass);
+                const accounts = getAdminAccounts();
+                const target = accounts.find((acc) => acc.login === currentAdminUser.login);
+                if (!target) { notice.textContent = 'Профиль администратора не найден.'; return; }
+                target.password = record;
+                target.passwordChangedAt = new Date().toISOString();
+                writeJsonStorage(STORAGE_ADMINS, accounts);
+                currentAdminUser = target;
+                logAdminAction('Смена пароля администратора', target.login);
+                document.getElementById('adminCurrentPass').value = '';
+                document.getElementById('adminNewPass').value = '';
+                document.getElementById('adminNewPassConfirm').value = '';
+                notice.textContent = `Пароль администратора ${target.login} изменён.`;
+                renderAdminProfiles();
+                renderAdminAudit();
+            } catch (error) {
+                notice.textContent = error.message || 'Не удалось сменить пароль.';
+            }
+        }
+
+        function generateStrongAdminPassword() {
+            const input = document.getElementById('newPassHashInput');
+            const out = document.getElementById('computedHashResult');
+            const sets = ['ABCDEFGHJKLMNPQRSTUVWXYZ', 'abcdefghijkmnopqrstuvwxyz', '23456789', '!@#$%^&*-_=+'];
+            const all = sets.join('');
+            const chars = sets.map((set) => set[Math.floor(Math.random() * set.length)]);
+            while (chars.length < 16) chars.push(all[Math.floor(Math.random() * all.length)]);
+            for (let i = chars.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [chars[i], chars[j]] = [chars[j], chars[i]];
+            }
+            input.value = chars.join('');
+            if (out) {
+                out.textContent = 'Сложный пароль сгенерирован. Скопируйте его и используйте в форме смены пароля выше.';
+                out.classList.remove('hidden');
+            }
+        }
+
+        async function computeNewAdminHash() {
+            const input = document.getElementById('newPassHashInput');
+            const pass = input.value;
+            const out = document.getElementById('computedHashResult');
+            if (!pass) { out.textContent = 'Введите пароль для расчёта SHA-256.'; out.classList.remove('hidden'); return; }
+            const hash = await sha256Hex(pass);
+            out.textContent = `SHA-256: ${hash}`;
+            out.classList.remove('hidden');
+        }
+
+        // ---------- База выданных ключей ----------
+        function normalizeKeyRecord(item) {
+            const record = { ...item };
+            record.key = String(record.key || '').toUpperCase();
+            record.tariff = record.tariff === 'MAX' ? 'MAX' : 'PRO';
+            record.client = String(record.client || 'Клиент FunPay');
+            record.admin = String(record.admin || 'admin');
+            record.status = record.status === 'revoked' ? 'revoked' : 'active';
+            record.expiresAt = record.expiresAt || null;
+            record.boundTo = String(record.boundTo || '');
+            return record;
+        }
+
+        function getKeysDatabase() {
+            try {
+                const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS_DB) || '[]');
+                return Array.isArray(parsed) ? parsed.filter((item) => item && item.key).map(normalizeKeyRecord) : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveKeysDatabase(list) {
+            localStorage.setItem(STORAGE_KEYS_DB, JSON.stringify(list));
+        }
+
+        function keyEffectiveStatus(record, now = Date.now()) {
+            if (!record) return 'active';
+            if (record.status === 'revoked') return 'revoked';
+            if (record.expiresAt && Date.parse(record.expiresAt) <= now) return 'expired';
+            return 'active';
+        }
+
+        let lastGeneratedKey = '';
+        let lastGeneratedBatch = [];
+
+        function uniqueLicenseKey(tariffCode, existingKeys) {
+            for (let attempt = 0; attempt < 100; attempt++) {
+                const randomBlock = generateRandomBlock(4);
+                const sig = computeKeySignature(tariffCode, randomBlock);
+                const fullKey = `DOP-${tariffCode}-${randomBlock}-${sig}`;
+                if (!existingKeys.has(fullKey)) return fullKey;
+            }
+            throw new Error('Не удалось подобрать уникальный ключ, попробуйте ещё раз.');
+        }
+
+        function buildFunpayMessage(key, meta, expiresAt) {
+            const expiryLine = expiresAt ? `Срок действия ключа: до ${formatAdminDate(expiresAt)}` : 'Срок действия ключа: бессрочный';
+            return `Спасибо за покупку оптимизации ПК в Dop opti!
+Ваш тариф: ${meta.title}
+Ваш лицензионный ключ: ${key}
+${expiryLine}
+Состав тарифа: ${meta.packDesc}.
+
+Что дальше:
+1. Откройте сайт Dop opti в разделе «Проверка ключа», проверьте ключ и скачайте приложение.
+2. Зарегистрируйтесь на сайте, привяжите ключ в личном кабинете и скопируйте код привязки (DOP-LINK...) в приложение.
+3. Поддержка и общение: Discord https://discord.gg/jJXSXeSyY
+
+Будем благодарны за отзыв на FunPay!`;
+        }
+
+        function generateNewLicenseKey() {
+            if (!currentAdminUser) return;
+            const tariffCode = document.getElementById('genTariffSelect').value;
+            if (!TARIFF_META[tariffCode]) return;
+            const clientNote = document.getElementById('genClientNote').value.trim() || 'Клиент FunPay';
+            const expiryDays = parseInt(document.getElementById('genExpirySelect')?.value || '0', 10) || 0;
+            const batchRaw = parseInt(document.getElementById('genBatchCount')?.value || '1', 10) || 1;
+            const count = Math.min(20, Math.max(1, batchRaw));
+
+            const db = getKeysDatabase();
+            const existing = new Set(db.map((item) => item.key));
+            const now = new Date();
+            const expiresAt = expiryDays > 0 ? new Date(now.getTime() + expiryDays * 86400000).toISOString() : null;
+            const created = [];
+
+            for (let i = 0; i < count; i++) {
+                const fullKey = uniqueLicenseKey(tariffCode, existing);
+                existing.add(fullKey);
+                created.push(fullKey);
+                db.unshift({
+                    key: fullKey,
+                    tariff: tariffCode,
+                    client: clientNote,
+                    admin: currentAdminUser.login,
+                    createdAt: now.toISOString(),
+                    expiresAt,
+                    status: 'active',
+                    boundTo: ''
+                });
+            }
+            saveKeysDatabase(db);
+            lastGeneratedKey = created[0];
+            lastGeneratedBatch = created;
+            logAdminAction('Генерация ключей', `${created.length} × ${tariffCode}, клиент: ${clientNote}, срок: ${expiryDays > 0 ? expiryDays + ' дн.' : 'бессрочно'}`);
+
+            const meta = TARIFF_META[tariffCode];
+            const singleBox = document.getElementById('generatedKeyBox');
+            const batchBox = document.getElementById('generatedBatchBox');
+
+            if (count === 1) {
+                document.getElementById('generatedKeyDisplay').textContent = lastGeneratedKey;
+                document.getElementById('generatedFunpayMessage').value = buildFunpayMessage(lastGeneratedKey, meta, expiresAt);
+                singleBox.classList.remove('hidden');
+                if (batchBox) batchBox.classList.add('hidden');
+            } else {
+                singleBox.classList.add('hidden');
+                if (batchBox) {
+                    batchBox.classList.remove('hidden');
+                    document.getElementById('generatedBatchList').value = created.join('\n');
+                }
+            }
+
+            document.getElementById('genClientNote').value = '';
+            renderAdminTab();
+            lucide.createIcons();
+        }
+
+        function copyGeneratedKeyOnly() {
+            if (!lastGeneratedKey) return;
+            copyToClipboardFallback(lastGeneratedKey);
+            const label = document.getElementById('copyOnlyKeyText');
+            if (label) {
+                label.textContent = 'Скопировано!';
+                setTimeout(() => { label.textContent = 'Копировать ключ'; }, 2000);
+            }
+            notifyAdmin('Ключ скопирован в буфер обмена.');
+        }
+
+        function copyGeneratedFullMessage() {
+            const msg = document.getElementById('generatedFunpayMessage').value;
+            if (!msg) return;
+            copyToClipboardFallback(msg);
+            const label = document.getElementById('copyFullMsgText');
+            if (label) {
+                label.textContent = 'Сообщение скопировано!';
+                setTimeout(() => { label.textContent = 'Скопировать сообщение для FunPay'; }, 2000);
+            }
+            notifyAdmin('Сообщение для FunPay скопировано.');
+        }
+
+        function copyGeneratedBatch() {
+            const list = lastGeneratedBatch.length ? lastGeneratedBatch.join('\n') : (document.getElementById('generatedBatchList')?.value || '');
+            if (!list) return;
+            copyToClipboardFallback(list);
+            const label = document.getElementById('copyBatchText');
+            if (label) {
+                label.textContent = 'Скопировано!';
+                setTimeout(() => { label.textContent = 'Скопировать все ключи'; }, 2000);
+            }
+            notifyAdmin(`Скопировано ключей: ${lastGeneratedBatch.length || list.split('\n').length}.`);
+        }
+
+        function notifyAdmin(message) {
+            setAdminNotice('adminExportNotice', message || '');
+        }
+
+        function copyKeyValue(keyStr) {
+            copyToClipboardFallback(keyStr);
+            notifyAdmin(`Ключ ${keyStr} скопирован.`);
+        }
+
+        function renderKeysTable() {
+            const tbody = document.getElementById('keysTableBody');
+            if (!tbody) return;
+            const search = (document.getElementById('dbSearchInput')?.value || '').trim().toLowerCase();
+            const statusFilter = document.getElementById('dbStatusFilter')?.value || 'all';
+            const tariffFilter = document.getElementById('dbTariffFilter')?.value || 'all';
+            const db = getKeysDatabase();
+            const counts = { active: 0, revoked: 0, expired: 0 };
+            db.forEach((item) => { counts[keyEffectiveStatus(item)] += 1; });
+            const statsLine = document.getElementById('dbStatsLine');
+            if (statsLine) {
+                statsLine.textContent = `Всего: ${db.length} · активных: ${counts.active} · отозвано: ${counts.revoked} · истекло: ${counts.expired}`;
+            }
+
+            const filtered = db.filter((item) => {
+                const haystack = `${item.key} ${item.client} ${item.boundTo} ${item.tariff} ${item.admin}`.toLowerCase();
+                const matchesSearch = !search || haystack.includes(search);
+                const effective = keyEffectiveStatus(item);
+                const matchesStatus = statusFilter === 'all' || effective === statusFilter;
+                const matchesTariff = tariffFilter === 'all' || item.tariff === tariffFilter;
+                return matchesSearch && matchesStatus && matchesTariff;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-gray-500">Ключи не найдены. Измените фильтры или создайте первый ключ во вкладке «Генератор ключей».</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = filtered.map((item) => {
+                const effective = keyEffectiveStatus(item);
+                const statusHtml = effective === 'active'
+                    ? '<span class="px-2 py-0.5 rounded bg-neonGreen/15 text-neonGreen border border-neonGreen/30">Активен</span>'
+                    : (effective === 'revoked'
+                        ? '<span class="px-2 py-0.5 rounded bg-gray-400/15 text-gray-300 border border-gray-400/30">Отозван</span>'
+                        : '<span class="px-2 py-0.5 rounded bg-gray-500/10 text-gray-500 border border-gray-500/30">Истёк</span>');
+                const expiryHtml = item.expiresAt ? escapeAdminHtml(formatAdminDate(item.expiresAt)) : '<span class="text-neonGreen">Бессрочно</span>';
+                const boundHtml = item.boundTo ? `<div class="text-[10px] text-gray-500 mt-1 break-all">Привязан: ${escapeAdminHtml(item.boundTo)}</div>` : '';
+                const safeKey = escapeAdminHtml(item.key);
+                return `
+                    <tr class="hover:bg-white/[0.02] align-top">
+                        <td class="py-3 px-4 font-bold text-neonGreen whitespace-nowrap">${safeKey}${boundHtml}</td>
+                        <td class="py-3 px-4 text-white">${escapeAdminHtml(item.tariff)}</td>
+                        <td class="py-3 px-4 text-gray-300">${escapeAdminHtml(item.client)}</td>
+                        <td class="py-3 px-4 text-gray-400">${escapeAdminHtml(formatAdminDate(item.createdAt))} <span class="text-gray-100">(${escapeAdminHtml(item.admin)})</span></td>
+                        <td class="py-3 px-4 text-gray-400 whitespace-nowrap">${expiryHtml}</td>
+                        <td class="py-3 px-4">${statusHtml}</td>
+                        <td class="py-3 px-4 text-right space-x-2 whitespace-nowrap">
+                            <button type="button" onclick="copyKeyValue('${safeKey}')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-gray-200 transition-colors">
+                                Копировать
+                            </button>
+                            <button type="button" onclick="toggleKeyStatus('${safeKey}')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-gray-200 transition-colors">
+                                ${effective === 'revoked' ? 'Вернуть' : 'Отозвать'}
+                            </button>
+                            <button type="button" onclick="deleteKeyRecord('${safeKey}')" class="px-2.5 py-1 rounded bg-gray-400/15 hover:bg-gray-400/25 text-gray-300 transition-colors">
+                                Удалить
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function toggleKeyStatus(keyStr) {
+            const db = getKeysDatabase();
+            const target = db.find((item) => item.key === keyStr);
+            if (!target) return;
+            const revoking = target.status !== 'revoked';
+            target.status = revoking ? 'revoked' : 'active';
+            saveKeysDatabase(db);
+            logAdminAction(revoking ? 'Отзыв ключа' : 'Возврат ключа', keyStr);
+            renderAdminTab();
+        }
+
+        function deleteKeyRecord(keyStr) {
+            if (!window.confirm(`Удалить запись о ключе ${keyStr}? Это действие необратимо.`)) return;
+            const db = getKeysDatabase().filter((item) => item.key !== keyStr);
+            saveKeysDatabase(db);
+            logAdminAction('Удаление ключа', keyStr);
+            renderAdminTab();
+        }
+
+        // ---------- Экспорт / импорт ----------
+        function fileDateStamp() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function downloadTextFile(filename, content, mime = 'text/plain;charset=utf-8') {
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function exportKeysJson() {
+            const db = getKeysDatabase();
+            downloadTextFile(`dop_opti_keys_${fileDateStamp()}.json`, JSON.stringify(db, null, 2), 'application/json');
+            logAdminAction('Экспорт ключей', `JSON (${db.length})`);
+            notifyAdmin(`Экспортировано ключей в JSON: ${db.length}.`);
+            renderAdminAudit();
+        }
+
+        function csvCell(value) {
+            const text = String(value ?? '');
+            return /[",;\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+        }
+
+        function exportKeysCsv() {
+            const db = getKeysDatabase();
+            const header = ['key', 'tariff', 'client', 'admin', 'createdAt', 'expiresAt', 'status', 'boundTo'];
+            const rows = db.map((item) => [
+                item.key,
+                item.tariff,
+                item.client,
+                item.admin,
+                item.createdAt || '',
+                item.expiresAt || '',
+                keyEffectiveStatus(item),
+                item.boundTo || ''
+            ].map(csvCell).join(','));
+            const csv = `\uFEFF${[header.join(','), ...rows].join('\r\n')}`;
+            downloadTextFile(`dop_opti_keys_${fileDateStamp()}.csv`, csv, 'text/csv;charset=utf-8');
+            logAdminAction('Экспорт ключей', `CSV (${db.length})`);
+            notifyAdmin(`Экспортировано ключей в CSV: ${db.length}.`);
+            renderAdminAudit();
+        }
+
+        function exportAccountsJson() {
+            const accounts = readSiteAccounts().map((acc) => ({
+                id: acc.id,
+                email: acc.email,
+                name: acc.name,
+                key: acc.key || '',
+                tier: acc.key ? accountTierInfo(acc).tariff : null,
+                createdAt: acc.createdAt,
+                updatedAt: acc.updatedAt,
+                lastLoginAt: acc.lastLoginAt || null
+            }));
+            downloadTextFile(`dop_opti_accounts_${fileDateStamp()}.json`, JSON.stringify(accounts, null, 2), 'application/json');
+            logAdminAction('Экспорт аккаунтов', `JSON (${accounts.length})`);
+            notifyAdmin(`Экспортировано аккаунтов: ${accounts.length}. Пароли и хэши в выгрузку не попадают.`);
+            renderAdminAudit();
+        }
+
+        async function importKeysFile(event) {
+            const input = event.target;
+            const file = input.files && input.files[0];
+            if (!file) return;
+            try {
+                const text = await file.text();
+                const parsed = JSON.parse(text);
+                const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.keys) ? parsed.keys : null);
+                if (!list) throw new Error('Ожидается JSON-массив ключей или объект с полем keys.');
+                const db = getKeysDatabase();
+                const existing = new Set(db.map((item) => item.key));
+                let added = 0;
+                let skipped = 0;
+                list.forEach((raw) => {
+                    if (!raw || typeof raw !== 'object') { skipped++; return; }
+                    const key = String(raw.key || '').trim().toUpperCase();
+                    const parts = key.split('-');
+                    const valid = parts.length === 4 && parts[0] === 'DOP' && TARIFF_META[parts[1]]
+                        && parts[2].length === 4 && parts[3].length === 4
+                        && computeKeySignature(parts[1], parts[2]) === parts[3];
+                    if (!valid || existing.has(key)) { skipped++; return; }
+                    const record = normalizeKeyRecord({
+                        key,
+                        tariff: parts[1],
+                        client: raw.client || 'Импорт',
+                        admin: raw.admin || currentAdminUser?.login || 'import',
+                        createdAt: raw.createdAt || new Date().toISOString(),
+                        expiresAt: raw.expiresAt || null,
+                        status: raw.status === 'revoked' ? 'revoked' : 'active',
+                        boundTo: raw.boundTo || ''
+                    });
+                    db.unshift(record);
+                    existing.add(key);
+                    added++;
+                });
+                saveKeysDatabase(db);
+                logAdminAction('Импорт ключей', `добавлено ${added}, пропущено ${skipped}`);
+                notifyAdmin(`Импорт завершён: добавлено ${added}, пропущено ${skipped}.`);
+                renderAdminTab();
+            } catch (error) {
+                notifyAdmin(`Ошибка импорта: ${error.message || 'некорректный файл'}`);
+            } finally {
+                input.value = '';
+            }
+        }
+
+        // ---------- Аккаунты сайта в админке ----------
+        function renderAdminAccounts() {
+            const container = document.getElementById('adminAccountsList');
+            if (!container) return;
+            const search = (document.getElementById('adminAccountSearch')?.value || '').trim().toLowerCase();
+            const accounts = readSiteAccounts().filter((acc) => {
+                if (!search) return true;
+                return `${acc.email} ${acc.name} ${acc.key || ''} ${acc.id}`.toLowerCase().includes(search);
+            });
+            if (!accounts.length) {
+                container.innerHTML = '<div class="p-5 rounded-xl bg-bgDark border border-white/10 text-xs font-mono text-gray-500">Аккаунты не найдены. Пользователи появляются здесь после регистрации на сайте.</div>';
+                return;
+            }
+            container.innerHTML = accounts.map((acc) => {
+                const info = accountTierInfo(acc);
+                const keyHtml = info.hasKey
+                    ? `<span class="${info.status === 'active' && info.signatureOk ? 'text-neonGreen' : 'text-gray-500'}">${escapeAdminHtml(acc.key)}</span> <span class="text-gray-400">· ${info.signatureOk ? escapeAdminHtml(info.tariff || '?') : 'подпись неверна'} · ${info.status === 'active' ? 'активен' : info.status === 'revoked' ? 'отозван' : 'истёк'}</span>`
+                    : '<span class="text-gray-500">ключ не привязан</span>';
+                const emailAttr = escapeAdminHtml(acc.email);
+                return `<div class="p-4 rounded-xl bg-bgDark border border-neonGreen/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="font-bold text-white text-sm">${escapeAdminHtml(acc.name || acc.email.split('@')[0])} <span class="text-gray-400 font-mono text-xs font-normal">${emailAttr}</span></div>
+                        <div class="text-[11px] font-mono text-gray-500 mt-1 break-all">ID: ${escapeAdminHtml(acc.id)} · создан: ${escapeAdminHtml(formatAdminDate(acc.createdAt))}${acc.lastLoginAt ? ` · вход: ${escapeAdminHtml(formatAdminDate(acc.lastLoginAt))}` : ''}</div>
+                        <div class="text-[11px] font-mono text-gray-300 mt-1 break-all">Ключ: ${keyHtml}</div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        ${info.hasKey ? `<button type="button" data-account-email="${emailAttr}" onclick="adminUnbindAccountKey(this.dataset.accountEmail)" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-[11px] font-mono text-gray-200 transition-colors">Отвязать ключ</button>` : ''}
+                        <button type="button" data-account-email="${emailAttr}" onclick="adminDeleteAccount(this.dataset.accountEmail)" class="px-2.5 py-1.5 rounded-lg bg-gray-400/15 hover:bg-gray-400/25 text-[11px] font-mono text-gray-300 transition-colors">Удалить</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function adminUnbindAccountKey(email) {
+            const accounts = readSiteAccounts();
+            const target = accounts.find((acc) => acc.email === email);
+            if (!target) return;
+            const oldKey = target.key;
+            target.key = '';
+            target.updatedAt = new Date().toISOString();
+            writeSiteAccounts(accounts);
+            if (oldKey) {
+                const db = getKeysDatabase();
+                const record = db.find((item) => item.key === oldKey);
+                if (record && record.boundTo === email) {
+                    record.boundTo = '';
+                    saveKeysDatabase(db);
+                }
+            }
+            logAdminAction('Отвязка ключа аккаунта', `${email} (${oldKey || 'без ключа'})`);
+            renderAdminAccounts();
+            renderAdminTab();
+            if (typeof renderSiteAccount === 'function') renderSiteAccount();
+        }
+
+        function adminDeleteAccount(email) {
+            if (!window.confirm(`Удалить аккаунт сайта ${email}? Сессия пользователя станет недействительной.`)) return;
+            const accounts = readSiteAccounts();
+            const target = accounts.find((acc) => acc.email === email);
+            if (target && target.key) {
+                const db = getKeysDatabase();
+                const record = db.find((item) => item.key === target.key);
+                if (record && record.boundTo === email) {
+                    record.boundTo = '';
+                    saveKeysDatabase(db);
+                }
+            }
+            writeSiteAccounts(accounts.filter((acc) => acc.email !== email));
+            logAdminAction('Удаление аккаунта', email);
+            renderAdminAccounts();
+            renderAdminTab();
+            if (typeof renderSiteAccount === 'function') renderSiteAccount();
+        }
+
+        // Восстановление сессии администратора при загрузке страницы
+        (async function restoreAdminSession() {
+            const session = readAdminSession();
+            if (!session) return;
+            try {
+                await ensureAdminAccountsReady();
+                const acc = getAdminAccounts().find((item) => item.login === session.login);
+                if (acc) {
+                    currentAdminUser = acc;
+                    await updateAdminViewState();
+                } else {
+                    clearAdminSession();
+                }
+            } catch (e) {
+                clearAdminSession();
+            }
+        })();
+
+        // ==================== ДАННЫЕ АККАУНТОВ САЙТА ====================
+        // ==================== 7. АККАУНТЫ САЙТА ====================
+        const STORAGE_ACCOUNTS_V2 = 'dop_opti_accounts_v2';
+        const STORAGE_ACCOUNTS_LEGACY = 'dop_opti_accounts_v1';
+        const STORAGE_SESSION_V2 = 'dop_opti_session_v2';
+        const STORAGE_SESSION_LEGACY = 'dop_opti_session_v1';
+        const ACCOUNT_SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+        const SITE_TWEAK_PRO = 224;
+        const SITE_TWEAK_TOTAL = 224;
+        const SITE_TWEAK_MAX_ONLY = SITE_TWEAK_TOTAL - SITE_TWEAK_PRO;
+        let siteLoginFailures = 0;
+        let siteLoginLockUntil = 0;
+
+        function readSiteAccounts() {
+            const parsed = readJsonStorage(STORAGE_ACCOUNTS_V2, []);
+            if (!Array.isArray(parsed)) return [];
+            return parsed
+                .filter((item) => item && typeof item === 'object' && item.email)
+                .map((item) => ({
+                    id: item.id || randomId(),
+                    email: String(item.email).trim().toLowerCase(),
+                    name: String(item.name || String(item.email).split('@')[0]).slice(0, 40),
+                    password: item.password && typeof item.password === 'object' ? item.password : { algo: 'none', hash: '' },
+                    key: String(item.key || '').toUpperCase(),
+                    createdAt: item.createdAt || new Date().toISOString(),
+                    updatedAt: item.updatedAt || item.createdAt || new Date().toISOString(),
+                    lastLoginAt: item.lastLoginAt || null,
+                    sessionVersion: Number(item.sessionVersion) || 1
+                }));
+        }
+
+        function writeSiteAccounts(list) {
+            localStorage.setItem(STORAGE_ACCOUNTS_V2, JSON.stringify(list));
+        }
+
+        function isSiteEmail(value) {
+            return typeof value === 'string'
+                && value.length <= 254
+                && /^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(value);
+        }
+
+        function passwordProblem(password) {
+            if (typeof password !== 'string' || password.length < 8) return 'Пароль должен быть не короче 8 символов.';
+            if (password.length > 128) return 'Пароль слишком длинный (максимум 128 символов).';
+            if (!/[A-Za-zА-Яа-я]/.test(password) || !/\d/.test(password)) return 'Пароль должен содержать буквы и цифры.';
+            return '';
+        }
+
+        function createSiteSession(account) {
+            const now = Date.now();
+            writeJsonStorage(STORAGE_SESSION_V2, {
+                token: randomHex(32),
+                accountId: account.id,
+                email: account.email,
+                sessionVersion: account.sessionVersion || 1,
+                issuedAt: now,
+                expiresAt: now + ACCOUNT_SESSION_TTL_MS
+            });
+        }
+
+        function readSiteSession() {
+            try {
+                const raw = localStorage.getItem(STORAGE_SESSION_V2);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (!parsed || !parsed.accountId || !parsed.token || !parsed.expiresAt) return null;
+                if (Number(parsed.expiresAt) <= Date.now()) {
+                    localStorage.removeItem(STORAGE_SESSION_V2);
+                    return null;
+                }
+                return parsed;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function currentSiteAccount() {
+            const session = readSiteSession();
+            if (!session) return null;
+            const account = readSiteAccounts().find((item) => item.id === session.accountId);
+            if (!account || account.email !== session.email || (account.sessionVersion || 1) !== (session.sessionVersion || 1)) {
+                localStorage.removeItem(STORAGE_SESSION_V2);
+                return null;
+            }
+            return account;
+        }
+
+        function formatAccountLinkCode(email, key) {
+            const bytes = new TextEncoder().encode(email);
+            let binary = '';
+            bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
+            const encoded = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            return `DOP-LINK.${encoded}.${key}`;
+        }
+
+        function verifiedAccountKey(raw) {
+            const key = String(raw || '').trim().toUpperCase().replace(/\s+/g, '');
+            const parts = key.split('-');
+            if (parts.length !== 4 || parts[0] !== 'DOP' || !TARIFF_META[parts[1]]) return null;
+            if (parts[2].length !== 4 || parts[3].length !== 4) return null;
+            if (computeKeySignature(parts[1], parts[2]) !== parts[3]) return null;
+            const record = getKeysDatabase().find((item) => item.key === key) || null;
+            const status = record ? keyEffectiveStatus(record) : 'active';
+            return {
+                key,
+                tariff: parts[1],
+                status,
+                signatureOk: true,
+                revoked: status === 'revoked',
+                expired: status === 'expired',
+                record
+            };
+        }
+
+        function accountTierInfo(account) {
+            if (!account || !account.key) return { hasKey: false, status: 'none', signatureOk: false, tariff: null };
+            const checked = verifiedAccountKey(account.key);
+            if (!checked) return { hasKey: true, status: 'invalid', signatureOk: false, tariff: null };
+            return { hasKey: true, ...checked };
+        }
+
+        // Перенос аккаунтов и сессий старого формата (v1) без потери данных.
+        (function migrateLegacyAccounts() {
+            try {
+                const legacyRaw = localStorage.getItem(STORAGE_ACCOUNTS_LEGACY);
+                if (legacyRaw) {
+                    let legacy = [];
+                    try { legacy = JSON.parse(legacyRaw); } catch (e) { legacy = []; }
+                    if (Array.isArray(legacy)) {
+                        const accounts = readSiteAccounts();
+                        let changed = false;
+                        legacy.forEach((item) => {
+                            if (!item || !item.email) return;
+                            const email = String(item.email).trim().toLowerCase();
+                            if (!isSiteEmail(email)) return;
+                            const existing = accounts.find((acc) => acc.email === email);
+                            if (existing) {
+                                if ((!existing.password || existing.password.algo === 'none') && item.passwordHash) {
+                                    existing.password = { algo: 'legacy-sha256', hash: String(item.passwordHash) };
+                                    changed = true;
+                                }
+                                if (!existing.key && item.key) {
+                                    existing.key = String(item.key).toUpperCase();
+                                    changed = true;
+                                }
+                                return;
+                            }
+                            accounts.push({
+                                id: randomId(),
+                                email,
+                                name: String(item.name || email.split('@')[0]).slice(0, 40),
+                                password: { algo: 'legacy-sha256', hash: String(item.passwordHash || '') },
+                                key: String(item.key || item.key === '' ? item.key : '').toUpperCase(),
+                                createdAt: item.createdAt || new Date().toISOString(),
+                                updatedAt: new Date().toISOString(),
+                                lastLoginAt: null,
+                                sessionVersion: 1
+                            });
+                            changed = true;
+                        });
+                        if (changed) writeSiteAccounts(accounts);
+                    }
+                    localStorage.removeItem(STORAGE_ACCOUNTS_LEGACY);
+                }
+                const legacySession = localStorage.getItem(STORAGE_SESSION_LEGACY);
+                if (legacySession) {
+                    if (!localStorage.getItem(STORAGE_SESSION_V2)) {
+                        const email = String(legacySession).trim().toLowerCase();
+                        const account = readSiteAccounts().find((acc) => acc.email === email);
+                        if (account) createSiteSession(account);
+                    }
+                    localStorage.removeItem(STORAGE_SESSION_LEGACY);
+                }
+            } catch (error) {
+                console.warn('Не удалось перенести старые аккаунты:', error);
+            }
+        })();
+
+        // ==================== СТАРТ АДМИН-ПАНЕЛИ ====================
+        (async function initAdminPage() {
+            try {
+                await ensureAdminAccountsReady();
+                await updateAdminViewState();
+            } catch (error) {
+                showAdminLoginError(error.message || 'Ошибка инициализации панели.');
+            }
+            if (lucide && lucide.createIcons) lucide.createIcons();
+        })();
+
+    </script>
+</body>
+</html>

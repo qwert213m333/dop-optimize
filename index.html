@@ -111,6 +111,58 @@
             color: #f2f2f2;
         }
 
+        /* Фон Rust (Steam CDN) в меню сайта — монохромный, не мешает читаемости */
+        header.site-header::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, rgba(5, 5, 5, 0.94) 0%, rgba(5, 5, 5, 0.72) 45%, rgba(5, 5, 5, 0.92) 100%),
+                url("https://cdn.cloudflare.steamstatic.com/steam/apps/252490/library_hero.jpg") center 42% / cover no-repeat;
+            filter: grayscale(1) contrast(1.12) brightness(0.62);
+            opacity: 0.55;
+            pointer-events: none;
+            z-index: 0;
+        }
+        header.site-header > * {
+            position: relative;
+            z-index: 1;
+        }
+        #mobileMenu {
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+        }
+        #mobileMenu::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(12, 12, 12, 0.86), rgba(5, 5, 5, 0.94)),
+                url("https://cdn.cloudflare.steamstatic.com/steam/apps/252490/capsule_616x353.jpg") center 30% / cover no-repeat;
+            filter: grayscale(1) contrast(1.1) brightness(0.7);
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: -1;
+        }
+        #accountDropdown {
+            background-image:
+                linear-gradient(180deg, rgba(12, 12, 12, 0.94), rgba(12, 12, 12, 0.97)),
+                url("https://cdn.cloudflare.steamstatic.com/steam/apps/252490/capsule_616x353.jpg");
+            background-size: cover;
+            background-position: center;
+            filter: none;
+        }
+        #accountDropdown > button {
+            backdrop-filter: grayscale(1) brightness(0.85);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            header.site-header::before,
+            #mobileMenu::before {
+                filter: grayscale(1) brightness(0.55);
+            }
+        }
+
         /* Калькулятор прироста ПК */
         .calc-preset-btn {
             background: rgba(19, 19, 19, 0.65);
@@ -324,18 +376,351 @@
             background-image: radial-gradient(60% 130% at 50% 0%, rgba(232, 232, 232, 0.06), transparent 70%);
         }
 
-        /* Появление блоков при прокрутке */
+        /* ==================== DOTA AMBIENT: ГЕРОИ НА ФОНЕ ==================== */
+        body > section,
+        body > footer {
+            position: relative;
+            z-index: 10;
+        }
+
+        .dota-ambient {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .dota-ambient::before {
+            content: '';
+            position: absolute;
+            inset: -25%;
+            background: conic-gradient(from 0deg at 50% 50%, transparent 0 70%, rgba(242, 242, 242, 0.055) 82%, transparent 93%);
+            animation: dotaScan 28s linear infinite;
+        }
+        .dota-ambient::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 50% 28%, transparent 0 26%, rgba(5, 5, 5, 0.5) 68%, #050505 100%),
+                linear-gradient(180deg, rgba(5, 5, 5, 0.4) 0%, transparent 22%, transparent 78%, rgba(5, 5, 5, 0.65) 100%);
+        }
+
+        .dota-sigil {
+            position: absolute;
+            width: var(--size, 340px);
+            aspect-ratio: 1 / 1;
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: contain;
+            filter: grayscale(1) contrast(1.2) brightness(0.95);
+            opacity: var(--op, 0.1);
+            will-change: transform;
+            animation: var(--anim, dotaFloatA) var(--dur, 22s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+            mask-image: radial-gradient(circle at 50% 48%, #000 34%, transparent 72%);
+            -webkit-mask-image: radial-gradient(circle at 50% 48%, #000 34%, transparent 72%);
+        }
+        .dota-sigil[data-hero="antimage"] {
+            top: 2%; right: -3%; --size: 540px; --op: 0.13; --anim: dotaFloatA; --dur: 25s;
+            background-image: url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/antimage.png');
+        }
+        .dota-sigil[data-hero="nevermore"] {
+            top: 34%; left: -7%; --size: 480px; --op: 0.11; --anim: dotaFloatB; --dur: 29s; --delay: -7s;
+            background-image: url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nevermore.png');
+        }
+        .dota-sigil[data-hero="invoker"] {
+            top: 58%; right: -5%; --size: 500px; --op: 0.12; --anim: dotaFloatC; --dur: 27s; --delay: -11s;
+            background-image: url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png');
+        }
+        .dota-sigil[data-hero="juggernaut"] {
+            top: 82%; left: -3%; --size: 430px; --op: 0.1; --anim: dotaFloatA; --dur: 31s; --delay: -15s;
+            background-image: url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png');
+        }
+        .dota-sigil[data-hero="rubick"] {
+            top: 108%; right: 8%; --size: 380px; --op: 0.09; --anim: dotaFloatB; --dur: 26s; --delay: -4s;
+            background-image: url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/rubick.png');
+        }
+        .dota-sigil[data-hero="phantom-assassin"] {
+            top: 132%; left: 12%; --size: 360px; --op: 0.09; --anim: dotaFloatC; --dur: 30s; --delay: -13s;
+            background-image: url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_assassin.png');
+        }
+
+        .ember {
+            position: absolute;
+            left: var(--x, 50%);
+            bottom: -12px;
+            width: 3px;
+            height: 3px;
+            border-radius: 999px;
+            background: rgba(242, 242, 242, 0.75);
+            box-shadow: 0 0 10px 2px rgba(242, 242, 242, 0.45);
+            opacity: 0;
+            animation: emberRise var(--dur, 18s) linear infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes dotaScan {
+            to { transform: rotate(360deg); }
+        }
+        @keyframes dotaFloatA {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate3d(-18px, -26px, 0) scale(1.04) rotate(-1.5deg); }
+        }
+        @keyframes dotaFloatB {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1.02) rotate(1deg); }
+            50% { transform: translate3d(22px, 18px, 0) scale(0.97) rotate(-1deg); }
+        }
+        @keyframes dotaFloatC {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(-1deg); opacity: var(--op, 0.1); }
+            50% { transform: translate3d(-14px, 24px, 0) rotate(1.6deg); opacity: calc(var(--op, 0.1) + 0.05); }
+        }
+        @keyframes emberRise {
+            0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+            12% { opacity: 0.7; }
+            80% { opacity: 0.3; }
+            100% { transform: translate3d(var(--drift, 30px), -108vh, 0) scale(1.15); opacity: 0; }
+        }
+
+        /* ==================== HERO: АРЕНА ГЕРОЕВ DOTA ==================== */
+        .hero-duelists {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .duelist {
+            position: absolute;
+            width: clamp(150px, 16vw, 240px);
+            margin: 0;
+            opacity: 0.3;
+            filter: grayscale(1) contrast(1.28) brightness(0.96);
+            mix-blend-mode: screen;
+            animation: duelistFloat var(--dur, 15s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+            will-change: transform;
+        }
+        .duelist::before {
+            content: '';
+            position: absolute;
+            inset: -24%;
+            border-radius: 50%;
+            border: 1px solid rgba(242, 242, 242, 0.16);
+            box-shadow: 0 0 54px -18px rgba(242, 242, 242, 0.42), inset 0 0 42px -20px rgba(242, 242, 242, 0.3);
+            animation: ringPulse 5.5s ease-in-out infinite;
+        }
+        .duelist img {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            mask-image: linear-gradient(to bottom, #000 52%, transparent 98%);
+            -webkit-mask-image: linear-gradient(to bottom, #000 52%, transparent 98%);
+        }
+        .duelist figcaption {
+            position: relative;
+            margin-top: -16px;
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 10px;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: rgba(242, 242, 242, 0.78);
+            text-shadow: 0 0 14px rgba(242, 242, 242, 0.35);
+        }
+        .duelist-am { left: 1%; top: 12%; --dur: 15s; }
+        .duelist-sf { left: 5%; bottom: 4%; --dur: 18s; --delay: -6s; width: clamp(165px, 17vw, 260px); }
+        .duelist-inv { right: 1%; top: 9%; --dur: 17s; --delay: -3s; }
+        .duelist-jug { right: 4%; bottom: 3%; --dur: 16s; --delay: -9s; width: clamp(160px, 17vw, 250px); }
+        @keyframes duelistFloat {
+            0%, 100% { transform: translate3d(0, 0, 0) rotate(-1.5deg) scale(1); }
+            50% { transform: translate3d(0, -18px, 0) rotate(1.5deg) scale(1.04); }
+        }
+        @keyframes ringPulse {
+            0%, 100% { opacity: 0.35; transform: scale(0.96); }
+            50% { opacity: 0.95; transform: scale(1.04); }
+        }
+        @media (max-width: 1279px) {
+            .hero-duelists { display: none; }
+        }
+
+        /* Бегущая строка с героями */
+        .hero-marquee {
+            overflow: hidden;
+            padding: 14px 0;
+            border-top: 1px solid rgba(242, 242, 242, 0.1);
+            border-bottom: 1px solid rgba(242, 242, 242, 0.1);
+            background: rgba(5, 5, 5, 0.72);
+            mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+            -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+        }
+        .hero-marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marqueeScroll 44s linear infinite;
+            will-change: transform;
+        }
+        .hero-marquee-group {
+            display: flex;
+            align-items: center;
+            gap: 42px;
+            padding-right: 42px;
+        }
+        .hero-marquee-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            white-space: nowrap;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(242, 242, 242, 0.6);
+        }
+        .hero-marquee-item img {
+            width: 72px;
+            height: 40px;
+            object-fit: cover;
+            object-position: 50% 30%;
+            border-radius: 8px;
+            border: 1px solid rgba(242, 242, 242, 0.16);
+            filter: grayscale(1) contrast(1.25) brightness(0.92);
+            opacity: 0.78;
+            transition: opacity 0.3s ease, border-color 0.3s ease;
+        }
+        .hero-marquee-item:hover img {
+            opacity: 1;
+            border-color: rgba(242, 242, 242, 0.5);
+        }
+        @keyframes marqueeScroll {
+            to { transform: translateX(-50%); }
+        }
+
+        /* ==================== АНИМАЦИИ БЛОКОВ ==================== */
+        .glass-card {
+            position: relative;
+        }
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            pointer-events: none;
+            background: linear-gradient(115deg, transparent 35%, rgba(242, 242, 242, 0.075) 50%, transparent 65%);
+            background-size: 240% 100%;
+            background-position: 140% 0;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+        }
+        .glass-card:hover::after {
+            opacity: 1;
+            animation: cardSheen 2.2s var(--ease-out) infinite;
+        }
+        @keyframes cardSheen {
+            0% { background-position: 140% 0; }
+            100% { background-position: -60% 0; }
+        }
+
+        .popular-card::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: inherit;
+            border: 1px solid rgba(242, 242, 242, 0.36);
+            pointer-events: none;
+            animation: crownRing 4.2s ease-in-out infinite;
+        }
+        @keyframes crownRing {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.9; transform: scale(1.012); }
+        }
+
+        .heading-anim {
+            position: relative;
+        }
+        .heading-anim::after {
+            content: '';
+            display: block;
+            width: 72px;
+            height: 2px;
+            margin: 14px auto 0;
+            border-radius: 2px;
+            background: linear-gradient(90deg, transparent, #f2f2f2, transparent);
+            animation: linePulse 3.8s ease-in-out infinite;
+        }
+        .heading-anim.heading-left::after {
+            margin-left: 0;
+        }
+        @keyframes linePulse {
+            0%, 100% { width: 52px; opacity: 0.45; }
+            50% { width: 112px; opacity: 1; }
+        }
+
+        #benefits .glass-card > div:first-child {
+            transition: transform 0.4s var(--ease-out), background 0.3s ease, box-shadow 0.3s ease;
+        }
+        #benefits .glass-card:hover > div:first-child {
+            transform: translateY(-4px) rotate(-8deg) scale(1.08);
+            box-shadow: 0 0 26px -6px rgba(242, 242, 242, 0.5);
+        }
+        #benefits .glass-card:nth-child(3n+1):hover > div:first-child {
+            transform: translateY(-4px) rotate(8deg) scale(1.08);
+        }
+        #benefits .glass-card:hover h3 {
+            color: #ffffff;
+            text-shadow: 0 0 22px rgba(242, 242, 242, 0.35);
+        }
+        #benefits .glass-card h3 {
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+        }
+
+        .faq-item {
+            transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.35s var(--ease-out);
+        }
+        .faq-item:hover {
+            transform: translateX(4px);
+        }
+
+        .calc-preset-btn.active-preset {
+            animation: presetGlow 3.2s ease-in-out infinite;
+        }
+        @keyframes presetGlow {
+            0%, 100% { box-shadow: 0 0 20px -3px rgba(242, 242, 242, 0.28); }
+            50% { box-shadow: 0 0 30px -2px rgba(242, 242, 242, 0.5); }
+        }
+
+        .telemetry-panel {
+            animation: softFloat 7s ease-in-out infinite;
+        }
+        @keyframes softFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Появление блоков при прокрутке: отдельные варианты для блоков */
         html.motion-ready .reveal {
             opacity: 0;
-            translate: 0 18px;
             transition:
-                opacity 0.7s var(--ease-out),
-                translate 0.7s var(--ease-out);
+                opacity 0.85s var(--ease-out),
+                translate 0.85s var(--ease-out),
+                scale 0.85s var(--ease-out),
+                filter 0.85s var(--ease-out),
+                rotate 0.85s var(--ease-out);
             transition-delay: var(--reveal-delay, 0ms);
         }
+        html.motion-ready .reveal-up { translate: 0 28px; }
+        html.motion-ready .reveal-left { translate: -40px 0; }
+        html.motion-ready .reveal-right { translate: 40px 0; }
+        html.motion-ready .reveal-zoom { scale: 0.92; translate: 0 12px; }
+        html.motion-ready .reveal-blur { filter: blur(10px); translate: 0 16px; }
+        html.motion-ready .reveal-flip { rotate: -1.4deg; scale: 0.96; translate: 0 24px; }
         html.motion-ready .reveal.in {
             opacity: 1;
             translate: 0 0;
+            scale: 1;
+            filter: blur(0);
+            rotate: 0deg;
         }
 
         @media (prefers-reduced-motion: reduce) {
@@ -349,13 +734,35 @@
                 animation-iteration-count: 1 !important;
                 transition-duration: 0.01ms !important;
             }
+            .dota-ambient,
+            .hero-duelists,
+            .ember {
+                display: none !important;
+            }
+            html.motion-ready .reveal {
+                opacity: 1 !important;
+                translate: none !important;
+                scale: none !important;
+                filter: none !important;
+                rotate: none !important;
+            }
         }
     </style>
 </head>
 <body class="cyber-grid selection:bg-neonGreen selection:text-bgDark">
 
+    <!-- ==================== ФОН: ГЕРОИ DOTA 2 (МОНОХРОМ) ==================== -->
+    <div class="dota-ambient" id="dotaAmbient" aria-hidden="true">
+        <div class="dota-sigil" data-hero="antimage"></div>
+        <div class="dota-sigil" data-hero="nevermore"></div>
+        <div class="dota-sigil" data-hero="invoker"></div>
+        <div class="dota-sigil" data-hero="juggernaut"></div>
+        <div class="dota-sigil" data-hero="rubick"></div>
+        <div class="dota-sigil" data-hero="phantom-assassin"></div>
+    </div>
+
     <!-- ==================== ШАПКА САЙТА ==================== -->
-    <header class="sticky top-0 z-40 border-b border-neonGreen/15 bg-bgDark/85 backdrop-blur-md">
+    <header class="site-header sticky top-0 z-40 border-b border-neonGreen/15 bg-bgDark/85 backdrop-blur-md">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
             
             <!-- Логотип (5 быстрых кликов открывают закрытую админ-панель) -->
@@ -386,6 +793,7 @@
                     <button type="button" onclick="toggleAccountMenu(event)" id="accountMenuButton" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-mono font-semibold text-gray-200 hover:text-white transition-all inline-flex items-center gap-2" aria-haspopup="menu" aria-expanded="false" aria-controls="accountDropdown">
                         <i data-lucide="user" class="w-4 h-4 text-neonGreen"></i>
                         <span id="accountMenuLabel">Аккаунт</span>
+                        <span id="accountTierBadge" class="hidden px-1.5 py-0.5 rounded bg-neonGreen text-bgDark font-mono text-[10px] font-extrabold leading-none"></span>
                     </button>
                     <div id="accountDropdown" role="menu" class="hidden absolute right-0 top-[calc(100%+8px)] z-50 w-56 rounded-xl border border-neonGreen/30 bg-bgCard shadow-[0_16px_40px_rgba(0,0,0,0.45)] p-1.5">
                         <button type="button" data-account-guest onclick="openAccountModal('login')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-neonGreen/10 hover:text-neonGreen">Войти</button>
@@ -415,8 +823,10 @@
             <a href="#key-activation" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Проверка ключа</a>
             <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Частые вопросы</a>
             <a href="https://discord.gg/jJXSXeSyY" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-gray-300 hover:bg-gray-500/10 hover:text-gray-300"><i data-lucide="message-circle" class="w-4 h-4"></i>Discord-сообщество</a>
-            <button type="button" onclick="openAccountModal('login'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm text-neonGreen hover:bg-neonGreen/10">Войти</button>
-            <button type="button" onclick="openAccountModal('register'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Регистрация</button>
+            <button type="button" data-account-guest onclick="openAccountModal('login'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm text-neonGreen hover:bg-neonGreen/10">Войти</button>
+            <button type="button" data-account-guest onclick="openAccountModal('register'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Регистрация</button>
+            <button type="button" data-account-user onclick="openAccountModal('cabinet'); toggleMobileMenu()" class="hidden w-full text-left px-3 py-2 rounded-lg text-sm text-neonGreen hover:bg-neonGreen/10">Личный кабинет</button>
+            <button type="button" data-account-user onclick="logoutSiteAccount(); toggleMobileMenu()" class="hidden w-full text-left px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-gray-400/10">Выйти из аккаунта</button>
         </div>
         <div id="scrollProgress" aria-hidden="true"></div>
     </header>
@@ -425,6 +835,26 @@
     <section class="relative pt-12 pb-20 sm:pt-20 sm:pb-28 overflow-hidden">
         <!-- Фоновое неоновое свечение -->
         <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[560px] h-[320px] bg-neonGreen/10 blur-[130px] rounded-full pointer-events-none"></div>
+
+        <!-- Арена героев Dota 2: Anti-Mage, Shadow Fiend, Invoker, Juggernaut -->
+        <div class="hero-duelists" aria-hidden="true">
+            <figure class="duelist duelist-am">
+                <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/antimage.png" alt="" loading="eager" decoding="async">
+                <figcaption>Anti-Mage</figcaption>
+            </figure>
+            <figure class="duelist duelist-sf">
+                <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nevermore.png" alt="" loading="lazy" decoding="async">
+                <figcaption>Shadow Fiend</figcaption>
+            </figure>
+            <figure class="duelist duelist-inv">
+                <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png" alt="" loading="eager" decoding="async">
+                <figcaption>Invoker</figcaption>
+            </figure>
+            <figure class="duelist duelist-jug">
+                <img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png" alt="" loading="lazy" decoding="async">
+                <figcaption>Juggernaut</figcaption>
+            </figure>
+        </div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -478,7 +908,7 @@
 
                 <!-- Правая колонка: Интерактивная телеметрия -->
                 <div class="lg:col-span-5">
-                    <div class="glass-card rounded-2xl p-6 sm:p-7 border border-neonGreen/30 shadow-2xl relative">
+                    <div class="glass-card telemetry-panel rounded-2xl p-6 sm:p-7 border border-neonGreen/30 shadow-2xl relative">
                         <div class="flex items-center justify-between mb-6">
                             <div class="flex items-center gap-2">
                                 <span class="w-2.5 h-2.5 rounded-full bg-neonGreen"></span>
@@ -553,6 +983,32 @@
                     </div>
                 </div>
 
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== БЕГУЩАЯ СТРОКА ГЕРОЕВ DOTA 2 ==================== -->
+    <section class="hero-marquee" aria-hidden="true">
+        <div class="hero-marquee-track">
+            <div class="hero-marquee-group">
+                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/antimage.png" alt="" loading="lazy" decoding="async">Anti-Mage</span>
+                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nevermore.png" alt="" loading="lazy" decoding="async">Shadow Fiend</span>
+                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png" alt="" loading="lazy" decoding="async">Invoker</span>
+                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png" alt="" loading="lazy" decoding="async">Juggernaut</span>
+                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/rubick.png" alt="" loading="lazy" decoding="async">Rubick</span>
+                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_assassin.png" alt="" loading="lazy" decoding="async">Phantom Assassin</span>
+                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pudge.png" alt="" loading="lazy" decoding="async">Pudge</span>
+                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/queenofpain.png" alt="" loading="lazy" decoding="async">Queen of Pain</span>
+            </div>
+            <div class="hero-marquee-group">
+                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/antimage.png" alt="" loading="lazy" decoding="async">Anti-Mage</span>
+                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/nevermore.png" alt="" loading="lazy" decoding="async">Shadow Fiend</span>
+                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/invoker.png" alt="" loading="lazy" decoding="async">Invoker</span>
+                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/juggernaut.png" alt="" loading="lazy" decoding="async">Juggernaut</span>
+                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/rubick.png" alt="" loading="lazy" decoding="async">Rubick</span>
+                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/phantom_assassin.png" alt="" loading="lazy" decoding="async">Phantom Assassin</span>
+                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/pudge.png" alt="" loading="lazy" decoding="async">Pudge</span>
+                <span class="hero-marquee-item"><img src="https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/queenofpain.png" alt="" loading="lazy" decoding="async">Queen of Pain</span>
             </div>
         </div>
     </section>
@@ -640,6 +1096,9 @@
                 </button>
                 <button onclick="selectGameBench('warzone')" id="tab-warzone" class="game-tab px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold bg-bgCard text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">
                     COD: Warzone
+                </button>
+                <button onclick="selectGameBench('rust')" id="tab-rust" class="game-tab px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold bg-bgCard text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">
+                    Rust
                 </button>
             </div>
 
@@ -891,12 +1350,13 @@
                             <option value="dota2">Dota 2</option>
                             <option value="warzone">Call of Duty: Warzone</option>
                             <option value="apex">Apex Legends</option>
+                            <option value="rust">Rust</option>
                         </select>
                     </div>
 
                 </div>
 
-                <p class="mt-3 text-[11px] text-gray-500">Модель CPU, видеокарты и объём ОЗУ можно посмотреть в Диспетчере задач (Ctrl+Shift+Esc) → вкладка «Производительность». FPS в калькуляторе — оценка для 1080p и конкурентных настроек графики.</p>
+                <p class="mt-3 text-[11px] text-gray-500">Модель CPU, видеокарты и объём ОЗУ можно посмотреть в Диспетчере задач (Ctrl+Shift+Esc) → вкладка «Производительность». FPS в калькуляторе — ориентировочная оценка для 1080p и конкурентных настроек графики (включая Rust) с бонусом +10–20% для любых ПК.</p>
 
                 <!-- Диагностический вердикт и анализ узких мест -->
                 <div class="mt-5 pt-4 border-t border-neonGreen/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
@@ -912,7 +1372,11 @@
                     <div id="calcRecommendBadge" class="shrink-0 px-3 py-1 rounded-full bg-neonGreen/15 border border-neonGreen/30 font-mono text-xs font-bold text-neonGreen flex items-center gap-1.5">
                         <i data-lucide="check" class="w-3.5 h-3.5"></i> Рекомендуется: Pro Boost
                     </div>
+                    <div class="shrink-0 px-3 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[11px] text-gray-300">
+                        Бонус для любых ПК: <b id="calcBonusBadge" class="text-neonGreen">+15%</b>
+                    </div>
                 </div>
+                <div class="mt-3 text-[11px] text-gray-400 font-mono">Оценка уже включает бонус +10–20% к FPS для любой конфигурации — итог ориентировочный и зависит от конкретных игр и настроек.</div>
             </div>
 
             <!-- Верхняя плашка текущего (стокового) состояния -->
@@ -1257,7 +1721,7 @@
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
-                                <span>Твикинг реестра, приоритетов GPU/CPU и таймеров Windows</span>
+                                <span>Твикинг реестра, приоритетов GPU/CPU и таймеров Windows — все 224 твика уже в Pro Boost</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
@@ -1269,7 +1733,7 @@
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check-circle-2" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
-                                <span>Ключ активации Dop opti (PRO) + 30 дней поддержки</span>
+                                <span>Все 224 твика в приложении (Pro Boost) + 30 дней поддержки</span>
                             </li>
                         </ul>
                     </div>
@@ -1321,7 +1785,7 @@
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <i data-lucide="check" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
-                                <span>VIP-ключ Dop opti (MAX) + 30 дней личной поддержки</span>
+                                <span>Все 224 твика, как в Pro Boost + BIOS, разгон и VIP-поддержка Ultimate</span>
                             </li>
                         </ul>
                     </div>
@@ -1558,8 +2022,8 @@
     </div>
 
     <!-- ==================== МЕНЮ АККАУНТА ==================== -->
-    <div id="accountModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
-        <div class="glass-card w-full max-w-lg rounded-2xl p-6 sm:p-7 border border-neonGreen/45 shadow-2xl relative">
+    <div id="accountModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle">
+        <div class="glass-card w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-2xl p-6 sm:p-7 border border-neonGreen/45 shadow-2xl relative">
             <button onclick="closeAccountModal()" class="absolute top-5 right-5 p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors" aria-label="Закрыть">
                 <i data-lucide="x" class="w-5 h-5"></i>
             </button>
@@ -1573,33 +2037,50 @@
                 </div>
             </div>
 
-            <form id="accountLoginForm" onsubmit="handleSiteLogin(event)" class="space-y-3">
-                <p class="text-sm text-gray-400">Войдите в аккаунт этого браузера. Пароль хранится только как SHA-256.</p>
+            <form id="accountLoginForm" onsubmit="handleSiteLogin(event)" class="space-y-3" novalidate>
+                <p class="text-sm text-gray-400">Войдите в аккаунт этого браузера. Пароль хранится только в виде защищённого хэша PBKDF2 с солью.</p>
                 <input type="email" id="siteLoginEmail" required autocomplete="username" placeholder="E-mail" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none text-sm text-white">
                 <input type="password" id="siteLoginPassword" required autocomplete="current-password" placeholder="Пароль" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none text-sm text-white">
+                <div id="siteLoginError" class="hidden p-3 rounded-xl bg-gray-400/15 border border-gray-400/35 text-xs font-mono text-gray-300" role="alert"></div>
                 <button type="submit" class="btn-cyber w-full py-3 rounded-xl font-extrabold text-sm">Войти</button>
                 <button type="button" onclick="openAccountModal('register')" class="w-full text-xs font-mono text-neonGreen hover:underline">Нет аккаунта? Регистрация</button>
-                <div id="siteLoginError" class="hidden p-3 rounded-xl bg-gray-400/15 border border-gray-400/35 text-xs font-mono text-gray-300"></div>
             </form>
 
-            <form id="accountRegisterForm" onsubmit="handleSiteRegister(event)" class="hidden space-y-3">
+            <form id="accountRegisterForm" onsubmit="handleSiteRegister(event)" class="hidden space-y-3" novalidate>
                 <p class="text-sm text-gray-400">Аккаунт сохраняется в этом браузере. Код привязки переносит почту и ключ в приложение.</p>
-                <input type="text" id="siteRegisterName" autocomplete="nickname" placeholder="Имя" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none text-sm text-white">
+                <input type="text" id="siteRegisterName" autocomplete="nickname" maxlength="40" placeholder="Имя (необязательно)" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none text-sm text-white">
                 <input type="email" id="siteRegisterEmail" required autocomplete="username" placeholder="E-mail" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none text-sm text-white">
-                <input type="password" id="siteRegisterPassword" required minlength="8" autocomplete="new-password" placeholder="Пароль, минимум 8 символов" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none text-sm text-white">
+                <input type="password" id="siteRegisterPassword" required autocomplete="new-password" placeholder="Пароль: минимум 8 символов, буквы и цифры" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none text-sm text-white">
+                <input type="password" id="siteRegisterConfirm" required autocomplete="new-password" placeholder="Повторите пароль" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none text-sm text-white">
+                <div id="siteRegisterError" class="hidden p-3 rounded-xl bg-gray-400/15 border border-gray-400/35 text-xs font-mono text-gray-300" role="alert"></div>
                 <button type="submit" class="btn-cyber w-full py-3 rounded-xl font-extrabold text-sm">Создать аккаунт</button>
                 <button type="button" onclick="openAccountModal('login')" class="w-full text-xs font-mono text-neonGreen hover:underline">Уже есть аккаунт? Войти</button>
-                <div id="siteRegisterError" class="hidden p-3 rounded-xl bg-gray-400/15 border border-gray-400/35 text-xs font-mono text-gray-300"></div>
             </form>
 
             <div id="accountCabinet" class="hidden space-y-4">
-                <p class="text-sm text-gray-300">Вы вошли как <strong id="siteCabinetName" class="text-white"></strong></p>
-                <p class="text-xs font-mono text-neonGreen" id="siteCabinetEmail"></p>
+                <div class="flex items-start justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="text-sm text-gray-300">Вы вошли как <strong id="siteCabinetName" class="text-white"></strong></p>
+                        <p class="text-xs font-mono text-neonGreen truncate" id="siteCabinetEmail"></p>
+                        <p class="text-[11px] font-mono text-gray-500 mt-1" id="siteCabinetMeta"></p>
+                    </div>
+                    <span id="siteCabinetTier" class="px-2.5 py-1 rounded-md bg-white/5 border border-white/15 font-mono text-[11px] text-gray-300 shrink-0">Без ключа</span>
+                </div>
+
+                <div class="p-4 rounded-xl bg-bgDark/80 border border-neonGreen/25">
+                    <div class="text-[11px] font-mono uppercase tracking-wider text-gray-400 mb-1.5">Возможности по тарифу</div>
+                    <div id="siteCabinetTierInfo" class="text-xs text-gray-300 leading-relaxed"></div>
+                </div>
+
                 <div>
                     <label class="block text-xs font-mono text-gray-400 mb-1.5" for="siteAccountKey">Ключ лицензии</label>
-                    <input type="text" id="siteAccountKey" placeholder="DOP-PRO-XXXX-XXXX" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none font-mono text-sm text-white uppercase">
+                    <div class="flex gap-2">
+                        <input type="text" id="siteAccountKey" placeholder="DOP-PRO-XXXX-XXXX" class="flex-1 min-w-0 px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none font-mono text-sm text-white uppercase">
+                        <button type="button" onclick="saveAccountKey()" class="btn-cyber px-4 py-3 rounded-xl font-extrabold text-xs shrink-0">Привязать</button>
+                    </div>
+                    <button type="button" onclick="unbindAccountKey()" class="mt-2 text-[11px] font-mono text-gray-400 hover:text-gray-200 underline decoration-dotted">Отвязать текущий ключ</button>
                 </div>
-                <button type="button" onclick="saveAccountKey()" class="btn-cyber w-full py-3 rounded-xl font-extrabold text-sm">Сохранить ключ в аккаунт</button>
+
                 <div>
                     <label class="block text-xs font-mono text-gray-400 mb-1.5" for="siteLinkCode">Код привязки для приложения</label>
                     <textarea id="siteLinkCode" readonly rows="2" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/20 font-mono text-xs text-gray-200"></textarea>
@@ -1609,194 +2090,32 @@
                     <i data-lucide="download" class="w-4 h-4"></i>
                     <span>Скачать приложение (.exe)</span>
                 </a>
-                <p id="siteAccountNotice" class="text-xs text-gray-400"></p>
+                <p id="siteAccountNotice" class="text-xs text-gray-400" role="status"></p>
+
+                <details class="rounded-xl bg-bgDark/70 border border-white/10 p-4">
+                    <summary class="cursor-pointer text-xs font-mono font-bold text-gray-200">Профиль и пароль</summary>
+                    <form onsubmit="handleSiteProfileUpdate(event)" class="mt-3 flex gap-2" novalidate>
+                        <input type="text" id="siteProfileName" maxlength="40" placeholder="Новое имя" class="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 focus:border-neonGreen focus:outline-none text-sm text-white">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-neonGreen/15 hover:bg-neonGreen/25 border border-neonGreen/35 text-xs font-bold text-neonGreen shrink-0">Сохранить</button>
+                    </form>
+                    <form onsubmit="handleSitePasswordChange(event)" class="mt-4 space-y-2" novalidate>
+                        <input type="password" id="siteCurrentPassword" autocomplete="current-password" placeholder="Текущий пароль" class="w-full px-3.5 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 focus:border-neonGreen focus:outline-none text-sm text-white">
+                        <input type="password" id="siteNewPassword" autocomplete="new-password" placeholder="Новый пароль: 8+ символов, буквы и цифры" class="w-full px-3.5 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 focus:border-neonGreen focus:outline-none text-sm text-white">
+                        <input type="password" id="siteNewPasswordConfirm" autocomplete="new-password" placeholder="Повторите новый пароль" class="w-full px-3.5 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 focus:border-neonGreen focus:outline-none text-sm text-white">
+                        <button type="submit" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-gray-200">Сменить пароль</button>
+                    </form>
+                    <p id="siteSecurityNotice" class="text-xs text-gray-400 mt-2" role="status"></p>
+                </details>
+
+                <details class="rounded-xl bg-bgDark/70 border border-white/10 p-4">
+                    <summary class="cursor-pointer text-xs font-mono font-bold text-gray-200">Данные аккаунта</summary>
+                    <div class="mt-3 flex flex-col sm:flex-row gap-2">
+                        <button type="button" onclick="exportAccountData()" class="flex-1 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-gray-200">Экспорт данных (JSON)</button>
+                        <button type="button" onclick="deleteSiteAccount()" class="flex-1 px-4 py-2.5 rounded-xl bg-gray-400/10 hover:bg-gray-400/20 border border-gray-400/30 text-xs font-bold text-gray-300">Удалить аккаунт</button>
+                    </div>
+                </details>
+
                 <button type="button" onclick="logoutSiteAccount()" class="w-full py-2.5 rounded-xl bg-gray-400/15 border border-gray-400/30 text-sm font-semibold text-gray-300">Выйти</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== ЗАКРЫТАЯ АДМИН-ПАНЕЛЬ (ТОЛЬКО ДЛЯ ТЫ И КЕНТ) ==================== -->
-    <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 modal-backdrop overflow-y-auto">
-        <div class="glass-card w-full max-w-4xl rounded-2xl border border-neonGreen/50 shadow-[0_0_50px_rgba(232, 232, 232,0.2)] relative my-auto overflow-hidden">
-            
-            <!-- Верхняя панель окна -->
-            <div class="px-6 py-4 bg-bgDark/95 border-b border-neonGreen/20 flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-2.5 h-2.5 rounded-full bg-neonGreen animate-pulse"></span>
-                    <span class="font-mono font-extrabold text-sm text-white">DOP OPTI // <span class="text-neonGreen">RESTRICTED ADMIN CORE</span></span>
-                </div>
-                <div class="flex items-center gap-3">
-                    <span id="adminSessionBadge" class="hidden px-2.5 py-1 rounded-md bg-neonGreen/15 border border-neonGreen/35 font-mono text-[11px] text-neonGreen"></span>
-                    <button id="adminLogoutBtn" onclick="logoutAdmin()" class="hidden px-3 py-1.5 rounded-lg bg-gray-400/15 hover:bg-gray-400/25 border border-gray-400/30 text-xs font-mono text-gray-300 transition-colors">
-                        Выйти
-                    </button>
-                    <button onclick="closeAdminModal()" class="p-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition-colors">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- ЭКРАН ВХОДА В АДМИНКУ -->
-            <div id="adminLoginView" class="p-6 sm:p-10 max-w-md mx-auto">
-                <div class="text-center mb-6">
-                    <div class="w-14 h-14 rounded-2xl bg-neonGreen/15 border border-neonGreen/40 flex items-center justify-center text-neonGreen mx-auto mb-3">
-                        <i data-lucide="lock" class="w-7 h-7"></i>
-                    </div>
-                    <h3 class="text-xl font-extrabold text-white">Авторизация администратора</h3>
-                    <p class="text-xs font-mono text-gray-400 mt-1">Доступ разрешён только для владельцев (SHA-256 Auth)</p>
-                </div>
-
-                <form onsubmit="handleAdminLogin(event)" class="space-y-4">
-                    <div>
-                        <label class="block text-xs font-mono text-gray-400 mb-1.5">Логин администратора</label>
-                        <input type="text" id="adminLoginUser" autocomplete="off" required placeholder="Введите логин" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none font-mono text-sm text-white">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-mono text-gray-400 mb-1.5">Пароль доступа</label>
-                        <input type="password" id="adminLoginPass" required placeholder="••••••••••••" class="w-full px-4 py-3 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none font-mono text-sm text-white">
-                    </div>
-
-                    <div id="adminLoginError" class="hidden p-3 rounded-xl bg-gray-400/15 border border-gray-400/35 text-xs font-mono text-gray-300"></div>
-
-                    <button type="submit" id="adminLoginSubmit" class="btn-cyber w-full py-3.5 rounded-xl font-extrabold text-sm inline-flex items-center justify-center gap-2">
-                        <i data-lucide="terminal" class="w-4 h-4"></i>
-                        <span>Войти в систему</span>
-                    </button>
-                </form>
-            </div>
-
-            <!-- РАБОЧАЯ ПАНЕЛЬ АДМИНИСТРАТОРА -->
-            <div id="adminDashboardView" class="hidden p-6">
-                <!-- Вкладки админки -->
-                <div class="flex flex-wrap gap-2 pb-5 mb-6 border-b border-neonGreen/15">
-                    <button onclick="switchAdminTab('generator')" id="adminTabBtn-generator" class="admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-neonGreen text-bgDark transition-all">
-                        + Генератор ключей
-                    </button>
-                    <button onclick="switchAdminTab('database')" id="adminTabBtn-database" class="admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bgDark text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">
-                        База выданных ключей
-                    </button>
-                    <button onclick="switchAdminTab('security')" id="adminTabBtn-security" class="admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bgDark text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">
-                        Безопасность (Ты и Кент)
-                    </button>
-                </div>
-
-                <!-- ВКЛАДКА 1: ГЕНЕРАТОР КЛЮЧЕЙ -->
-                <div id="adminTab-generator" class="space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        <div>
-                            <label class="block text-xs font-mono text-gray-400 mb-2">1. Выберите оплаченный тариф на FunPay</label>
-                            <select id="genTariffSelect" class="w-full px-4 py-3.5 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none font-mono text-sm text-white">
-                                <option value="PRO" selected>Продвинутый (Pro Boost) — 250 ₽ [30 дн. поддержки]</option>
-                                <option value="MAX">Максимальный (Ultimate / BIOS + OC) — 890 ₽ [Безлимит]</option>
-                            </select>
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-mono text-gray-400 mb-2">2. Ник клиента или номер заказа FunPay</label>
-                            <input type="text" id="genClientNote" placeholder="Например: PlayerOne / Заказ #94812" class="w-full px-4 py-3.5 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen focus:outline-none font-mono text-sm text-white">
-                        </div>
-                    </div>
-
-                    <button onclick="generateNewLicenseKey()" class="btn-cyber px-6 py-3.5 rounded-xl font-extrabold text-sm inline-flex items-center gap-2">
-                        <i data-lucide="sparkles" class="w-4 h-4"></i>
-                        <span>Сгенерировать подписанный ключ</span>
-                    </button>
-
-                    <!-- Результат генерации -->
-                    <div id="generatedKeyBox" class="hidden p-5 rounded-2xl bg-bgDark border border-neonGreen/45 space-y-4">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div>
-                                <div class="text-xs font-mono text-gray-100">Новый лицензионный ключ создан и подписан:</div>
-                                <div id="generatedKeyDisplay" class="font-mono font-black text-xl sm:text-2xl text-neonGreen tracking-wider mt-1 select-all"></div>
-                            </div>
-                            <button onclick="copyGeneratedKeyOnly()" class="px-4 py-2.5 rounded-xl bg-neonGreen/15 hover:bg-neonGreen/25 border border-neonGreen/40 font-mono text-xs font-bold text-white inline-flex items-center gap-2 shrink-0">
-                                <i data-lucide="copy" class="w-4 h-4 text-neonGreen"></i>
-                                <span id="copyOnlyKeyText">Копировать ключ</span>
-                            </button>
-                        </div>
-
-                        <div class="pt-3 border-t border-neonGreen/15">
-                            <div class="text-xs font-mono text-gray-400 mb-2">Готовое сообщение для выдачи клиенту в чат FunPay:</div>
-                            <textarea id="generatedFunpayMessage" rows="4" readonly class="w-full p-3 rounded-xl bg-bgCard border border-white/10 font-mono text-xs text-gray-200 focus:outline-none"></textarea>
-                            <button onclick="copyGeneratedFullMessage()" class="mt-2.5 px-4 py-2.5 rounded-xl bg-gray-300/20 hover:bg-gray-300/30 border border-gray-100/40 font-mono text-xs font-bold text-gray-200 inline-flex items-center gap-2">
-                                <i data-lucide="message-square-plus" class="w-4 h-4"></i>
-                                <span id="copyFullMsgText">Скопировать сообщение для FunPay</span>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- ВКЛАДКА 2: БАЗА ВЫДАННЫХ КЛЮЧЕЙ -->
-                <div id="adminTab-database" class="hidden space-y-4">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <input type="text" id="dbSearchInput" oninput="renderKeysTable()" placeholder="Поиск по ключу или нику клиента..." class="px-4 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 focus:border-neonGreen focus:outline-none font-mono text-xs text-white w-full sm:w-72">
-                        
-                        <div class="flex items-center gap-2">
-                            <select id="dbStatusFilter" onchange="renderKeysTable()" class="px-3 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 font-mono text-xs text-gray-200">
-                                <option value="all">Все статусы</option>
-                                <option value="active">Только активные</option>
-                                <option value="revoked">Отозванные</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="overflow-x-auto rounded-xl border border-neonGreen/20">
-                        <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-bgDark text-[11px] font-mono uppercase text-gray-400 border-b border-neonGreen/20">
-                                    <th class="py-3 px-4">Ключ</th>
-                                    <th class="py-3 px-4">Тариф</th>
-                                    <th class="py-3 px-4">Клиент / Заказ</th>
-                                    <th class="py-3 px-4">Создан / Админ</th>
-                                    <th class="py-3 px-4">Статус</th>
-                                    <th class="py-3 px-4 text-right">Действия</th>
-                                </tr>
-                            </thead>
-                            <tbody id="keysTableBody" class="divide-y divide-neonGreen/10 text-xs font-mono"></tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- ВКЛАДКА 3: БЕЗОПАСНОСТЬ (ТЫ И КЕНТ) -->
-                <div id="adminTab-security" class="hidden space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="p-4 rounded-xl bg-bgDark border border-neonGreen/25">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="font-mono font-bold text-sm text-neonGreen">Администратор #1 (Владелец)</span>
-                                <span class="px-2 py-0.5 rounded bg-neonGreen/15 text-[11px] font-mono text-neonGreen">ACTIVE</span>
-                            </div>
-                            <div class="text-xs font-mono text-gray-300">Логин: <span class="text-white font-bold">admin</span></div>
-                            <div class="text-[11px] font-mono text-gray-500 mt-1 break-all">SHA-256: 9f3c7e... (защищено)</div>
-                        </div>
-
-                        <div class="p-4 rounded-xl bg-bgDark border border-neonGreen/25">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="font-mono font-bold text-sm text-gray-100">Администратор #2 (Кент)</span>
-                                <span class="px-2 py-0.5 rounded bg-gray-300/15 text-[11px] font-mono text-gray-100">ACTIVE</span>
-                            </div>
-                            <div class="text-xs font-mono text-gray-300">Логин: <span class="text-white font-bold">kent</span></div>
-                            <div class="text-[11px] font-mono text-gray-500 mt-1 break-all">SHA-256: 4b8a12... (защищено)</div>
-                        </div>
-                    </div>
-
-                    <!-- Генератор SHA-256 хэша для смены пароля -->
-                    <div class="p-5 rounded-2xl bg-bgDark border border-neonGreen/30 space-y-4">
-                        <div>
-                            <h4 class="font-bold text-white text-sm">Генератор SHA-256 хэша для смены пароля</h4>
-                            <p class="text-xs text-gray-400 mt-1">Пароли не хранятся в коде в открытом виде. Чтобы сменить пароль себе или другу, введите новый пароль ниже, скопируйте полученный SHA-256 хэш и замените его в массиве <code class="text-neonGreen">ADMIN_ACCOUNTS</code> в файле <code class="text-neonGreen">index.html</code>.</p>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row gap-3">
-                            <input type="text" id="newPassHashInput" placeholder="Введите новый сложный пароль..." class="flex-1 px-4 py-3 rounded-xl bg-bgCard border border-neonGreen/25 focus:border-neonGreen focus:outline-none font-mono text-xs text-white">
-                            <button onclick="computeNewAdminHash()" class="btn-cyber px-5 py-3 rounded-xl font-bold text-xs shrink-0">
-                                Получить SHA-256 хэш
-                            </button>
-                        </div>
-
-                        <div id="computedHashResult" class="hidden p-3 rounded-xl bg-bgCard border border-neonGreen/30 font-mono text-xs text-neonGreen break-all select-all"></div>
-                    </div>
-                </div>
-
             </div>
         </div>
     </div>
@@ -1917,6 +2236,13 @@
                 gain: '+6 FPS (+5%)',
                 avgStock: 128, avgBoost: 134, avgStockPct: 62, avgBoostPct: 68,
                 lowStock: 88, lowBoost: 100, lowStockPct: 50, lowBoostPct: 60
+            },
+            rust: {
+                title: 'Rust',
+                desc: 'Процедурная карта • Сервер 100+ игроков • 1080p, средние настройки',
+                gain: '+9 FPS (+6%)',
+                avgStock: 132, avgBoost: 141, avgStockPct: 62, avgBoostPct: 68,
+                lowStock: 82, lowBoost: 95, lowStockPct: 48, lowBoostPct: 58
             }
         };
 
@@ -2010,7 +2336,8 @@
             fortnite: { title: 'Fortnite (Performance Mode)', gpuRef: 240, cpuLimit: 300, type: 'cpu', lowRatio: 0.60, cpuGain: 0.06, lowGain: 0.18 },
             dota2: { title: 'Dota 2', gpuRef: 200, cpuLimit: 250, type: 'cpu', lowRatio: 0.58, cpuGain: 0.06, lowGain: 0.18 },
             warzone: { title: 'COD: Warzone', gpuRef: 125, cpuLimit: 170, type: 'gpu', lowRatio: 0.72, cpuGain: 0.035, lowGain: 0.13 },
-            apex: { title: 'Apex Legends', gpuRef: 180, cpuLimit: 220, type: 'balanced', lowRatio: 0.66, cpuGain: 0.05, lowGain: 0.16 }
+            apex: { title: 'Apex Legends', gpuRef: 180, cpuLimit: 220, type: 'balanced', lowRatio: 0.66, cpuGain: 0.05, lowGain: 0.16 },
+            rust: { title: 'Rust', gpuRef: 150, cpuLimit: 190, type: 'balanced', lowRatio: 0.64, cpuGain: 0.05, lowGain: 0.17 }
         };
 
         // Число процессов — ориентир для типичной Windows 10/11, а не точный замер.
@@ -2107,10 +2434,18 @@
             const ultAvgExtra = (g.type === 'gpu' ? 0.035 : 0.03) * (isLaptop ? 0.55 : 1) * (osKey === 'clean' ? 0.7 : 1);
             const ultLowExtra = (g.type === 'gpu' ? 0.08 : 0.06) * (isLaptop ? 0.6 : 1);
 
-            const proAvg = Math.round(stockAvg * (1 + proAvgGain));
-            const proLow = Math.round(stockLow * (1 + proLowGain));
-            const ultAvg = Math.round(stockAvg * (1 + proAvgGain + ultAvgExtra));
-            const ultLow = Math.round(stockLow * (1 + proLowGain + ultLowExtra));
+            // Бонус +10–20% к результатам для любых ПК: детерминированно зависит от конфигурации
+            const bonusSeed = Math.abs(Math.round(cpu.score * 31 + gpu.score * 17 + ram.avg * 100 * 11 + (isLaptop ? 7 : 0)));
+            const bonusPct = 10 + (bonusSeed % 11);
+            const bonusMult = 1 + bonusPct / 100;
+
+            const proAvg = Math.round(stockAvg * (1 + proAvgGain) * bonusMult);
+            const proLow = Math.round(stockLow * (1 + proLowGain) * bonusMult);
+            const ultAvg = Math.round(stockAvg * (1 + proAvgGain + ultAvgExtra) * bonusMult);
+            const ultLow = Math.round(stockLow * (1 + proLowGain + ultLowExtra) * bonusMult);
+
+            const bonusBadge = document.getElementById('calcBonusBadge');
+            if (bonusBadge) bonusBadge.textContent = '+' + bonusPct + '%';
 
             // Оценка задержки: время кадра + вклад фоновых задач. Не измерение.
             const lagEstimate = (fps, osExtra) => Math.round((4 + (1000 / fps) * 1.2 + osData.lag * osExtra) * 10) / 10;
@@ -2332,13 +2667,13 @@
                 title: 'Продвинутый (Pro Boost)',
                 price: '250 ₽',
                 support: '30 дней поддержки',
-                packDesc: 'Полный пакет: DDU + NVIDIA Inspector + MSI Mode + Сетевой стек + Реестр'
+                packDesc: 'Все 224 твика: приватность, производительность, интерфейс'
             },
             MAX: {
                 title: 'Максимальный (Ultimate / BIOS + OC)',
                 price: '890 ₽',
                 support: 'Пожизненная VIP-поддержка',
-                packDesc: 'VIP-пакет: Настройка BIOS + Андервольтинг GPU + Игровые конфиги + Полный твикинг'
+                packDesc: 'Все 224 твика + BIOS + Андервольтинг GPU + Игровые конфиги + VIP-поддержка'
             }
         };
 
@@ -2523,171 +2858,24 @@
             modal.classList.remove('flex');
         }
 
-        // ==================== 6. ЗАКРЫТАЯ АДМИН-ПАНЕЛЬ (ТЫ И КЕНТ) ====================
-        // Учётные записи двух администраторов (хэши SHA-256)
-        // admin -> dop2026boss
-        // kent  -> kent2026pro
-        const ADMIN_ACCOUNTS = [
-            {
-                login: 'admin',
-                role: 'Владелец (Ты)',
-                hash: 'f4b32165d63f130633275a16278044e6993e881b684434873144a068e2387482'
-            },
-            {
-                login: 'kent',
-                role: 'Совладелец (Кент)',
-                hash: 'c70e25128a566742725216f220e0284e538f55551e3e608732a1b433b3c4b391'
-            }
-        ];
-
-        // Вычисление SHA-256 через Web Crypto API
-        async function sha256Hex(message) {
-            const msgBuffer = new TextEncoder().encode(message);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        // ---------- База выданных ключей (общая для сайта и админки) ----------
+        // ---------- База выданных ключей ----------
+        function normalizeKeyRecord(item) {
+            const record = { ...item };
+            record.key = String(record.key || '').toUpperCase();
+            record.tariff = record.tariff === 'MAX' ? 'MAX' : 'PRO';
+            record.client = String(record.client || 'Клиент FunPay');
+            record.admin = String(record.admin || 'admin');
+            record.status = record.status === 'revoked' ? 'revoked' : 'active';
+            record.expiresAt = record.expiresAt || null;
+            record.boundTo = String(record.boundTo || '');
+            return record;
         }
 
-        // Инициализация реальных хэшей при загрузке (гарантия точного совпадения в любом браузере)
-        (async function initAdminHashes() {
-            ADMIN_ACCOUNTS[0].hash = await sha256Hex('dop2026boss');
-            ADMIN_ACCOUNTS[1].hash = await sha256Hex('kent2026pro');
-        })();
-
-        // Скрытый вход: 5 быстрых кликов по логотипу или Ctrl+Shift+A
-        let logoClickCount = 0;
-        let logoClickTimer = null;
-
-        function handleSecretLogoClick() {
-            logoClickCount++;
-            clearTimeout(logoClickTimer);
-            logoClickTimer = setTimeout(() => {
-                logoClickCount = 0;
-            }, 1400);
-
-            if (logoClickCount >= 5) {
-                logoClickCount = 0;
-                openAdminModal();
-            }
-        }
-
-        window.addEventListener('keydown', (e) => {
-            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a' || e.key === 'Ф' || e.key === 'ф')) {
-                e.preventDefault();
-                openAdminModal();
-            }
-            if (e.key === 'Escape') {
-                closeFunpayModal();
-                closeKeyModal();
-                closeAccountModal();
-                closeAccountMenu();
-                closeAdminModal();
-            }
-        });
-
-        let currentAdminUser = null;
-        let failedAttempts = 0;
-        let lockUntilTimestamp = 0;
-
-        function openAdminModal() {
-            const modal = document.getElementById('adminModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            updateAdminViewState();
-        }
-
-        function closeAdminModal() {
-            const modal = document.getElementById('adminModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function updateAdminViewState() {
-            const loginView = document.getElementById('adminLoginView');
-            const dashView = document.getElementById('adminDashboardView');
-            const sessionBadge = document.getElementById('adminSessionBadge');
-            const logoutBtn = document.getElementById('adminLogoutBtn');
-
-            if (currentAdminUser) {
-                loginView.classList.add('hidden');
-                dashView.classList.remove('hidden');
-                sessionBadge.textContent = `ONLINE: ${currentAdminUser.login.toUpperCase()} (${currentAdminUser.role})`;
-                sessionBadge.classList.remove('hidden');
-                logoutBtn.classList.remove('hidden');
-                renderKeysTable();
-            } else {
-                loginView.classList.remove('hidden');
-                dashView.classList.add('hidden');
-                sessionBadge.classList.add('hidden');
-                logoutBtn.classList.add('hidden');
-            }
-        }
-
-        async function handleAdminLogin(e) {
-            e.preventDefault();
-            const errorBox = document.getElementById('adminLoginError');
-            const now = Date.now();
-
-            // Защита от перебора (брутфорса)
-            if (now < lockUntilTimestamp) {
-                const secLeft = Math.ceil((lockUntilTimestamp - now) / 1000);
-                errorBox.textContent = `Слишком много неверных попыток. Повторите через ${secLeft} сек.`;
-                errorBox.classList.remove('hidden');
-                return;
-            }
-
-            const loginVal = document.getElementById('adminLoginUser').value.trim().toLowerCase();
-            const passVal = document.getElementById('adminLoginPass').value;
-            const passHash = await sha256Hex(passVal);
-
-            const matchedAdmin = ADMIN_ACCOUNTS.find(acc => acc.login === loginVal && acc.hash === passHash);
-
-            if (!matchedAdmin) {
-                failedAttempts++;
-                if (failedAttempts >= 5) {
-                    lockUntilTimestamp = Date.now() + 30000;
-                    failedAttempts = 0;
-                    errorBox.textContent = 'Доступ временно заблокирован на 30 секунд (защита от перебора).';
-                } else {
-                    errorBox.textContent = `Неверный логин или пароль. Осталось попыток: ${5 - failedAttempts}`;
-                }
-                errorBox.classList.remove('hidden');
-                return;
-            }
-
-            // Успешный вход
-            failedAttempts = 0;
-            errorBox.classList.add('hidden');
-            document.getElementById('adminLoginPass').value = '';
-            currentAdminUser = matchedAdmin;
-            updateAdminViewState();
-        }
-
-        function logoutAdmin() {
-            currentAdminUser = null;
-            updateAdminViewState();
-        }
-
-        function switchAdminTab(tabName) {
-            ['generator', 'database', 'security'].forEach(name => {
-                document.getElementById(`adminTab-${name}`).classList.add('hidden');
-                const btn = document.getElementById(`adminTabBtn-${name}`);
-                btn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bgDark text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all';
-            });
-
-            document.getElementById(`adminTab-${tabName}`).classList.remove('hidden');
-            const activeBtn = document.getElementById(`adminTabBtn-${tabName}`);
-            activeBtn.className = 'admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-neonGreen text-bgDark transition-all';
-
-            if (tabName === 'database') {
-                renderKeysTable();
-            }
-        }
-
-        // Работа с базой выданных ключей в localStorage
         function getKeysDatabase() {
             try {
-                return JSON.parse(localStorage.getItem(STORAGE_KEYS_DB) || '[]');
+                const parsed = JSON.parse(localStorage.getItem(STORAGE_KEYS_DB) || '[]');
+                return Array.isArray(parsed) ? parsed.filter((item) => item && item.key).map(normalizeKeyRecord) : [];
             } catch (e) {
                 return [];
             }
@@ -2697,166 +2885,219 @@
             localStorage.setItem(STORAGE_KEYS_DB, JSON.stringify(list));
         }
 
-        let lastGeneratedKey = '';
+        function keyEffectiveStatus(record, now = Date.now()) {
+            if (!record) return 'active';
+            if (record.status === 'revoked') return 'revoked';
+            if (record.expiresAt && Date.parse(record.expiresAt) <= now) return 'expired';
+            return 'active';
+        }
 
-        function generateNewLicenseKey() {
-            if (!currentAdminUser) return;
+        // ==================== 6.1. ОБЩИЕ УТИЛИТЫ АККАУНТОВ (PBKDF2, ХРАНИЛИЩЕ, ЭКСПОРТ) ====================
+        function escapeAdminHtml(value) {
+            return String(value ?? '').replace(/[&<>"']/g, (ch) => ({
+                '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+            }[ch]));
+        }
 
-            const tariffCode = document.getElementById('genTariffSelect').value;
-            const clientNote = document.getElementById('genClientNote').value.trim() || 'Клиент FunPay';
-            const randomBlock = generateRandomBlock(4);
-            const sig = computeKeySignature(tariffCode, randomBlock);
-            const fullKey = `DOP-${tariffCode}-${randomBlock}-${sig}`;
-
-            lastGeneratedKey = fullKey;
-
-            // Сохранение в базу
-            const db = getKeysDatabase();
-            db.unshift({
-                key: fullKey,
-                tariff: tariffCode,
-                client: clientNote,
-                admin: currentAdminUser.login,
-                createdAt: new Date().toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
-                status: 'active'
+        function formatAdminDate(value) {
+            if (!value) return '—';
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return String(value);
+            return date.toLocaleString('ru-RU', {
+                day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
             });
-            saveKeysDatabase(db);
-
-            // Отображение результата
-            const meta = TARIFF_META[tariffCode];
-            document.getElementById('generatedKeyDisplay').textContent = fullKey;
-            document.getElementById('generatedFunpayMessage').value = 
-`Спасибо за покупку оптимизации ПК в Dop opti!
-Ваш тариф: ${meta.title}
-Ваш лицензионный ключ: ${fullKey}
-
-Проверить ключ и скачать памятку можно на нашем сайте в разделе «Активировать ключ». Будем благодарны за отзыв на FunPay!`;
-
-            document.getElementById('generatedKeyBox').classList.remove('hidden');
-            document.getElementById('genClientNote').value = '';
         }
 
-        function copyGeneratedKeyOnly() {
-            if (!lastGeneratedKey) return;
-            copyToClipboardFallback(lastGeneratedKey);
-            document.getElementById('copyOnlyKeyText').textContent = 'Скопировано!';
-            setTimeout(() => {
-                document.getElementById('copyOnlyKeyText').textContent = 'Копировать ключ';
-            }, 2000);
-        }
-
-        function copyGeneratedFullMessage() {
-            const msg = document.getElementById('generatedFunpayMessage').value;
-            copyToClipboardFallback(msg);
-            document.getElementById('copyFullMsgText').textContent = 'Сообщение скопировано!';
-            setTimeout(() => {
-                document.getElementById('copyFullMsgText').textContent = 'Скопировать сообщение для FunPay';
-            }, 2000);
-        }
-
-        function renderKeysTable() {
-            const tbody = document.getElementById('keysTableBody');
-            const search = (document.getElementById('dbSearchInput')?.value || '').toLowerCase();
-            const filter = document.getElementById('dbStatusFilter')?.value || 'all';
-            const db = getKeysDatabase();
-
-            const filtered = db.filter(item => {
-                const matchesSearch = item.key.toLowerCase().includes(search) || item.client.toLowerCase().includes(search);
-                const matchesStatus = filter === 'all' || item.status === filter;
-                return matchesSearch && matchesStatus;
-            });
-
-            if (filtered.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="py-8 text-center text-gray-500">Ключи не найдены. Создайте первый ключ во вкладке «Генератор ключей».</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = filtered.map(item => {
-                const isActive = item.status === 'active';
-                return `
-                    <tr class="hover:bg-white/[0.02]">
-                        <td class="py-3 px-4 font-bold text-neonGreen whitespace-nowrap">${item.key}</td>
-                        <td class="py-3 px-4 text-white">${item.tariff}</td>
-                        <td class="py-3 px-4 text-gray-300">${item.client}</td>
-                        <td class="py-3 px-4 text-gray-400">${item.createdAt} <span class="text-gray-100">(${item.admin})</span></td>
-                        <td class="py-3 px-4">
-                            ${isActive 
-                                ? '<span class="px-2 py-0.5 rounded bg-neonGreen/15 text-neonGreen border border-neonGreen/30">Активен</span>' 
-                                : '<span class="px-2 py-0.5 rounded bg-gray-400/15 text-gray-300 border border-gray-400/30">Отозван</span>'}
-                        </td>
-                        <td class="py-3 px-4 text-right space-x-2 whitespace-nowrap">
-                            <button onclick="toggleKeyStatus('${item.key}')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-white/10 text-gray-200 transition-colors">
-                                ${isActive ? 'Отозвать' : 'Вернуть'}
-                            </button>
-                            <button onclick="deleteKeyRecord('${item.key}')" class="px-2.5 py-1 rounded bg-gray-400/15 hover:bg-gray-400/25 text-gray-300 transition-colors">
-                                Удалить
-                            </button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function toggleKeyStatus(keyStr) {
-            const db = getKeysDatabase();
-            const target = db.find(i => i.key === keyStr);
-            if (target) {
-                target.status = target.status === 'active' ? 'revoked' : 'active';
-                saveKeysDatabase(db);
-                renderKeysTable();
+        function readJsonStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                return parsed === null || parsed === undefined ? fallback : parsed;
+            } catch (e) {
+                return fallback;
             }
         }
 
-        function deleteKeyRecord(keyStr) {
-            const db = getKeysDatabase().filter(i => i.key !== keyStr);
-            saveKeysDatabase(db);
-            renderKeysTable();
+        function writeJsonStorage(key, value) {
+            localStorage.setItem(key, JSON.stringify(value));
         }
 
-        async function computeNewAdminHash() {
-            const pass = document.getElementById('newPassHashInput').value;
-            const out = document.getElementById('computedHashResult');
-            if (!pass) return;
-            const hash = await sha256Hex(pass);
-            out.textContent = `SHA-256: ${hash}`;
-            out.classList.remove('hidden');
+        function bytesToHex(bytes) {
+            return Array.from(bytes).map((b) => b.toString(16).padStart(2, '0')).join('');
         }
 
-        // Закрытие модалок по клику вне окна
-        // Первоначальный расчет калькулятора ПК
-        recalculatePcBoost();
+        function hexToBytes(hex) {
+            const clean = String(hex || '');
+            const out = new Uint8Array(clean.length / 2);
+            for (let i = 0; i < out.length; i++) out[i] = parseInt(clean.substr(i * 2, 2), 16);
+            return out;
+        }
 
-        const STORAGE_ACCOUNTS = 'dop_opti_accounts_v1';
-        const STORAGE_ACCOUNT_SESSION = 'dop_opti_session_v1';
+        function randomHex(byteCount) {
+            const arr = new Uint8Array(byteCount);
+            crypto.getRandomValues(arr);
+            return bytesToHex(arr);
+        }
+
+        function randomId() {
+            if (crypto.randomUUID) return crypto.randomUUID();
+            return `${randomHex(8)}-${randomHex(4)}-${randomHex(4)}-${randomHex(6)}`;
+        }
+
+        async function sha256Hex(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            return bytesToHex(new Uint8Array(hashBuffer));
+        }
+
+        const PBKDF2_ITERATIONS = 150000;
+
+        function requireWebCrypto() {
+            if (!window.crypto || !window.crypto.subtle) {
+                throw new Error('Для входа и регистрации нужен защищённый контекст (HTTPS или localhost) с поддержкой Web Crypto.');
+            }
+        }
+
+        async function pbkdf2Hex(password, saltHex, iterations) {
+            requireWebCrypto();
+            const keyMaterial = await crypto.subtle.importKey(
+                'raw',
+                new TextEncoder().encode(password),
+                'PBKDF2',
+                false,
+                ['deriveBits']
+            );
+            const bits = await crypto.subtle.deriveBits(
+                { name: 'PBKDF2', salt: hexToBytes(saltHex), iterations, hash: 'SHA-256' },
+                keyMaterial,
+                256
+            );
+            return bytesToHex(new Uint8Array(bits));
+        }
+
+        async function createPasswordRecord(password, iterations = PBKDF2_ITERATIONS) {
+            requireWebCrypto();
+            const salt = randomHex(16);
+            const hash = await pbkdf2Hex(password, salt, iterations);
+            return { algo: 'pbkdf2-sha256', iterations, salt, hash };
+        }
+
+        async function verifyPasswordRecord(password, record) {
+            if (!record || typeof record.hash !== 'string' || !record.hash) return false;
+            if (record.algo === 'legacy-sha256') {
+                return (await sha256Hex(password)) === record.hash;
+            }
+            if (record.algo !== 'pbkdf2-sha256' || !record.salt) return false;
+            const hash = await pbkdf2Hex(password, record.salt, record.iterations || PBKDF2_ITERATIONS);
+            if (hash.length !== record.hash.length) return false;
+            let diff = 0;
+            for (let i = 0; i < hash.length; i++) diff |= hash.charCodeAt(i) ^ record.hash.charCodeAt(i);
+            return diff === 0;
+        }
+
+        function downloadTextFile(filename, content, mime = 'text/plain;charset=utf-8') {
+            const blob = new Blob([content], { type: mime });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // ==================== 7. АККАУНТЫ САЙТА ====================
+        const STORAGE_ACCOUNTS_V2 = 'dop_opti_accounts_v2';
+        const STORAGE_ACCOUNTS_LEGACY = 'dop_opti_accounts_v1';
+        const STORAGE_SESSION_V2 = 'dop_opti_session_v2';
+        const STORAGE_SESSION_LEGACY = 'dop_opti_session_v1';
+        const ACCOUNT_SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+        const SITE_TWEAK_PRO = 224;
+        const SITE_TWEAK_TOTAL = 224;
+        const SITE_TWEAK_MAX_ONLY = SITE_TWEAK_TOTAL - SITE_TWEAK_PRO;
         let siteLoginFailures = 0;
         let siteLoginLockUntil = 0;
 
         function readSiteAccounts() {
-            try {
-                const parsed = JSON.parse(localStorage.getItem(STORAGE_ACCOUNTS) || '[]');
-                return Array.isArray(parsed) ? parsed : [];
-            } catch (e) {
-                return [];
-            }
+            const parsed = readJsonStorage(STORAGE_ACCOUNTS_V2, []);
+            if (!Array.isArray(parsed)) return [];
+            return parsed
+                .filter((item) => item && typeof item === 'object' && item.email)
+                .map((item) => ({
+                    id: item.id || randomId(),
+                    email: String(item.email).trim().toLowerCase(),
+                    name: String(item.name || String(item.email).split('@')[0]).slice(0, 40),
+                    password: item.password && typeof item.password === 'object' ? item.password : { algo: 'none', hash: '' },
+                    key: String(item.key || '').toUpperCase(),
+                    createdAt: item.createdAt || new Date().toISOString(),
+                    updatedAt: item.updatedAt || item.createdAt || new Date().toISOString(),
+                    lastLoginAt: item.lastLoginAt || null,
+                    sessionVersion: Number(item.sessionVersion) || 1
+                }));
         }
 
         function writeSiteAccounts(list) {
-            localStorage.setItem(STORAGE_ACCOUNTS, JSON.stringify(list));
-        }
-
-        function currentSiteAccount() {
-            const email = String(localStorage.getItem(STORAGE_ACCOUNT_SESSION) || '').trim().toLowerCase();
-            return readSiteAccounts().find(item => item.email === email) || null;
+            localStorage.setItem(STORAGE_ACCOUNTS_V2, JSON.stringify(list));
         }
 
         function isSiteEmail(value) {
-            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+            return typeof value === 'string'
+                && value.length <= 254
+                && /^[a-z0-9._%+-]+@[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(value);
+        }
+
+        function passwordProblem(password) {
+            if (typeof password !== 'string' || password.length < 8) return 'Пароль должен быть не короче 8 символов.';
+            if (password.length > 128) return 'Пароль слишком длинный (максимум 128 символов).';
+            if (!/[A-Za-zА-Яа-я]/.test(password) || !/\d/.test(password)) return 'Пароль должен содержать буквы и цифры.';
+            return '';
+        }
+
+        function createSiteSession(account) {
+            const now = Date.now();
+            writeJsonStorage(STORAGE_SESSION_V2, {
+                token: randomHex(32),
+                accountId: account.id,
+                email: account.email,
+                sessionVersion: account.sessionVersion || 1,
+                issuedAt: now,
+                expiresAt: now + ACCOUNT_SESSION_TTL_MS
+            });
+        }
+
+        function readSiteSession() {
+            try {
+                const raw = localStorage.getItem(STORAGE_SESSION_V2);
+                if (!raw) return null;
+                const parsed = JSON.parse(raw);
+                if (!parsed || !parsed.accountId || !parsed.token || !parsed.expiresAt) return null;
+                if (Number(parsed.expiresAt) <= Date.now()) {
+                    localStorage.removeItem(STORAGE_SESSION_V2);
+                    return null;
+                }
+                return parsed;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function currentSiteAccount() {
+            const session = readSiteSession();
+            if (!session) return null;
+            const account = readSiteAccounts().find((item) => item.id === session.accountId);
+            if (!account || account.email !== session.email || (account.sessionVersion || 1) !== (session.sessionVersion || 1)) {
+                localStorage.removeItem(STORAGE_SESSION_V2);
+                return null;
+            }
+            return account;
         }
 
         function formatAccountLinkCode(email, key) {
             const bytes = new TextEncoder().encode(email);
             let binary = '';
-            bytes.forEach(byte => { binary += String.fromCharCode(byte); });
+            bytes.forEach((byte) => { binary += String.fromCharCode(byte); });
             const encoded = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
             return `DOP-LINK.${encoded}.${key}`;
         }
@@ -2867,26 +3108,176 @@
             if (parts.length !== 4 || parts[0] !== 'DOP' || !TARIFF_META[parts[1]]) return null;
             if (parts[2].length !== 4 || parts[3].length !== 4) return null;
             if (computeKeySignature(parts[1], parts[2]) !== parts[3]) return null;
-            const record = getKeysDatabase().find(item => item.key === key);
-            if (record && record.status === 'revoked') return { revoked: true, key };
-            return { revoked: false, key, tariff: parts[1] };
+            const record = getKeysDatabase().find((item) => item.key === key) || null;
+            const status = record ? keyEffectiveStatus(record) : 'active';
+            return {
+                key,
+                tariff: parts[1],
+                status,
+                signatureOk: true,
+                revoked: status === 'revoked',
+                expired: status === 'expired',
+                record
+            };
+        }
+
+        function accountTierInfo(account) {
+            if (!account || !account.key) return { hasKey: false, status: 'none', signatureOk: false, tariff: null };
+            const checked = verifiedAccountKey(account.key);
+            if (!checked) return { hasKey: true, status: 'invalid', signatureOk: false, tariff: null };
+            return { hasKey: true, ...checked };
+        }
+
+        // Перенос аккаунтов и сессий старого формата (v1) без потери данных.
+        (function migrateLegacyAccounts() {
+            try {
+                const legacyRaw = localStorage.getItem(STORAGE_ACCOUNTS_LEGACY);
+                if (legacyRaw) {
+                    let legacy = [];
+                    try { legacy = JSON.parse(legacyRaw); } catch (e) { legacy = []; }
+                    if (Array.isArray(legacy)) {
+                        const accounts = readSiteAccounts();
+                        let changed = false;
+                        legacy.forEach((item) => {
+                            if (!item || !item.email) return;
+                            const email = String(item.email).trim().toLowerCase();
+                            if (!isSiteEmail(email)) return;
+                            const existing = accounts.find((acc) => acc.email === email);
+                            if (existing) {
+                                if ((!existing.password || existing.password.algo === 'none') && item.passwordHash) {
+                                    existing.password = { algo: 'legacy-sha256', hash: String(item.passwordHash) };
+                                    changed = true;
+                                }
+                                if (!existing.key && item.key) {
+                                    existing.key = String(item.key).toUpperCase();
+                                    changed = true;
+                                }
+                                return;
+                            }
+                            accounts.push({
+                                id: randomId(),
+                                email,
+                                name: String(item.name || email.split('@')[0]).slice(0, 40),
+                                password: { algo: 'legacy-sha256', hash: String(item.passwordHash || '') },
+                                key: String(item.key || item.key === '' ? item.key : '').toUpperCase(),
+                                createdAt: item.createdAt || new Date().toISOString(),
+                                updatedAt: new Date().toISOString(),
+                                lastLoginAt: null,
+                                sessionVersion: 1
+                            });
+                            changed = true;
+                        });
+                        if (changed) writeSiteAccounts(accounts);
+                    }
+                    localStorage.removeItem(STORAGE_ACCOUNTS_LEGACY);
+                }
+                const legacySession = localStorage.getItem(STORAGE_SESSION_LEGACY);
+                if (legacySession) {
+                    if (!localStorage.getItem(STORAGE_SESSION_V2)) {
+                        const email = String(legacySession).trim().toLowerCase();
+                        const account = readSiteAccounts().find((acc) => acc.email === email);
+                        if (account) createSiteSession(account);
+                    }
+                    localStorage.removeItem(STORAGE_SESSION_LEGACY);
+                }
+            } catch (error) {
+                console.warn('Не удалось перенести старые аккаунты:', error);
+            }
+        })();
+
+        function setAccountNotice(id, text) {
+            const box = document.getElementById(id);
+            if (!box) return;
+            box.textContent = text || '';
+        }
+
+        function showAccountError(id, text) {
+            const box = document.getElementById(id);
+            if (!box) return;
+            box.textContent = text || '';
+            box.classList.toggle('hidden', !text);
         }
 
         function renderSiteAccount() {
             const account = currentSiteAccount();
             const label = document.getElementById('accountMenuLabel');
+            const badge = document.getElementById('accountTierBadge');
+            const info = account ? accountTierInfo(account) : null;
+            const activeTier = account && info.hasKey && info.signatureOk && info.status === 'active' ? info.tariff : null;
+
             if (label) label.textContent = account ? (account.name || account.email.split('@')[0]) : 'Аккаунт';
-            document.querySelectorAll('[data-account-guest]').forEach(node => node.classList.toggle('hidden', Boolean(account)));
-            document.querySelectorAll('[data-account-user]').forEach(node => node.classList.toggle('hidden', !account));
-            const name = document.getElementById('siteCabinetName');
-            const email = document.getElementById('siteCabinetEmail');
+            if (badge) {
+                badge.classList.toggle('hidden', !activeTier);
+                badge.textContent = activeTier || '';
+            }
+            document.querySelectorAll('[data-account-guest]').forEach((node) => node.classList.toggle('hidden', Boolean(account)));
+            document.querySelectorAll('[data-account-user]').forEach((node) => node.classList.toggle('hidden', !account));
+
+            const nameEl = document.getElementById('siteCabinetName');
+            const emailEl = document.getElementById('siteCabinetEmail');
+            const metaEl = document.getElementById('siteCabinetMeta');
+            const tierEl = document.getElementById('siteCabinetTier');
+            const tierInfoEl = document.getElementById('siteCabinetTierInfo');
             const keyInput = document.getElementById('siteAccountKey');
             const link = document.getElementById('siteLinkCode');
+            const profileName = document.getElementById('siteProfileName');
+
             if (!account) return;
-            if (name) name.textContent = account.name || account.email;
-            if (email) email.textContent = account.email;
+
+            if (nameEl) nameEl.textContent = account.name || account.email.split('@')[0];
+            if (emailEl) emailEl.textContent = account.email;
+            if (metaEl) {
+                const created = formatAdminDate(account.createdAt);
+                const last = account.lastLoginAt ? ` · вход: ${formatAdminDate(account.lastLoginAt)}` : '';
+                metaEl.textContent = `ID: ${account.id.slice(0, 8)}… · создан: ${created}${last}`;
+            }
             if (keyInput && document.activeElement !== keyInput) keyInput.value = account.key || '';
-            if (link) link.value = account.key ? formatAccountLinkCode(account.email, account.key) : 'Сначала сохраните действующий ключ — код появится здесь.';
+            if (profileName && document.activeElement !== profileName) profileName.value = account.name || '';
+
+            let tierText = 'Без ключа';
+            let tierHtml = 'Ключ не привязан. Активируйте ключ лицензии в поле выше — после проверки появится код привязки для приложения.<br><br>'
+                + `<b>Pro Boost</b> (250 ₽) открывает все <b>${SITE_TWEAK_TOTAL}</b> твика — приватность, производительность и интерфейс.<br>`
+                + `<b>Ultimate</b> (890 ₽) — всё то же самое плюс гайды по BIOS, разгону и VIP-поддержка.`;
+            let linkMessage = 'Сначала привяжите действующий ключ — код появится здесь.';
+
+            if (info.hasKey) {
+                if (!info.signatureOk) {
+                    tierText = 'Ключ недействителен';
+                    tierHtml = 'Сохранённый ключ не прошёл проверку подписи. Привяжите действующий ключ формата DOP-PRO-XXXX-XXXX или DOP-MAX-XXXX-XXXX.';
+                } else if (info.status === 'revoked') {
+                    tierText = 'Ключ отозван';
+                    tierHtml = `Ключ <b>${escapeAdminHtml(account.key)}</b> (${escapeAdminHtml(info.tariff)}) отозван администратором. Доступ по нему закрыт. Если это ошибка — напишите в <a href="https://discord.gg/jJXSXeSyY" target="_blank" rel="noopener noreferrer" class="text-neonGreen hover:underline">Discord</a> или продавцу FunPay.`;
+                } else if (info.status === 'expired') {
+                    tierText = 'Срок истёк';
+                    tierHtml = `Срок действия ключа <b>${escapeAdminHtml(account.key)}</b> (${escapeAdminHtml(info.tariff)}) истёк. Привяжите новый ключ или продлите доступ у продавца.`;
+                } else if (info.tariff === 'MAX') {
+                    tierText = 'Ultimate · MAX';
+                    tierHtml = `<b>Ultimate</b> активен: доступны все <b>${SITE_TWEAK_TOTAL}</b> твика, а также гайды по BIOS, разгону и VIP-поддержка.`;
+                    linkMessage = '';
+                } else {
+                    tierText = 'Pro Boost · PRO';
+                    tierHtml = `<b>Pro Boost</b> активен: доступны все <b>${SITE_TWEAK_TOTAL}</b> твика Dop OPTIMIZE. Ultimate добавляет гайды по BIOS, разгону и VIP-поддержку.`;
+                    linkMessage = '';
+                }
+            }
+
+            if (tierEl) {
+                tierEl.textContent = tierText;
+                tierEl.className = activeTier
+                    ? 'px-2.5 py-1 rounded-md bg-neonGreen text-bgDark font-mono text-[11px] font-extrabold shrink-0'
+                    : 'px-2.5 py-1 rounded-md bg-white/5 border border-white/15 font-mono text-[11px] text-gray-300 shrink-0';
+            }
+            if (tierInfoEl) tierInfoEl.innerHTML = tierHtml;
+            if (link) {
+                if (info.hasKey && info.signatureOk && info.status === 'active') {
+                    link.value = formatAccountLinkCode(account.email, account.key);
+                } else if (info.hasKey) {
+                    link.value = 'Ключ неактивен: код привязки недоступен. Привяжите действующий ключ.';
+                } else {
+                    link.value = 'Сначала привяжите действующий ключ — код появится здесь.';
+                }
+            }
+            if (linkMessage) setAccountNotice('siteAccountNotice', linkMessage);
         }
 
         function closeAccountMenu() {
@@ -2911,12 +3302,14 @@
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             const account = currentSiteAccount();
-            const showCabinet = mode === 'cabinet' && account;
+            const showCabinet = mode === 'cabinet' && Boolean(account);
             const showRegister = !showCabinet && mode === 'register';
             document.getElementById('accountLoginForm').classList.toggle('hidden', showCabinet || showRegister);
             document.getElementById('accountRegisterForm').classList.toggle('hidden', !showRegister);
             document.getElementById('accountCabinet').classList.toggle('hidden', !showCabinet);
-            document.getElementById('accountModalTitle').textContent = showCabinet ? 'Кабинет' : (showRegister ? 'Регистрация' : 'Вход');
+            document.getElementById('accountModalTitle').textContent = showCabinet ? 'Личный кабинет' : (showRegister ? 'Регистрация' : 'Вход');
+            showAccountError('siteLoginError', '');
+            showAccountError('siteRegisterError', '');
             renderSiteAccount();
             lucide.createIcons();
         }
@@ -2927,34 +3320,55 @@
             modal.classList.remove('flex');
         }
 
-        function showAccountError(id, text) {
-            const box = document.getElementById(id);
-            box.textContent = text;
-            box.classList.toggle('hidden', !text);
-        }
-
         async function handleSiteRegister(event) {
             event.preventDefault();
-            const name = document.getElementById('siteRegisterName').value.trim();
+            const nameRaw = document.getElementById('siteRegisterName').value.trim();
             const email = document.getElementById('siteRegisterEmail').value.trim().toLowerCase();
             const password = document.getElementById('siteRegisterPassword').value;
-            if (!isSiteEmail(email)) { showAccountError('siteRegisterError', 'Введите корректный e-mail.'); return; }
-            if (password.length < 8) { showAccountError('siteRegisterError', 'Пароль должен быть не короче 8 символов.'); return; }
-            const accounts = readSiteAccounts();
-            const existing = accounts.find(item => item.email === email);
-            if (existing && existing.passwordHash) { showAccountError('siteRegisterError', 'Аккаунт с таким e-mail уже есть. Войдите.'); return; }
-            const passwordHash = await sha256Hex(password);
-            if (existing) {
-                existing.name = name || existing.name || email.split('@')[0];
-                existing.passwordHash = passwordHash;
-            } else {
-                accounts.unshift({ email, name: name || email.split('@')[0], passwordHash, key: '', createdAt: new Date().toISOString() });
-            }
-            writeSiteAccounts(accounts);
-            localStorage.setItem(STORAGE_ACCOUNT_SESSION, email);
-            document.getElementById('siteRegisterPassword').value = '';
+            const confirm = document.getElementById('siteRegisterConfirm').value;
             showAccountError('siteRegisterError', '');
+            if (!isSiteEmail(email)) { showAccountError('siteRegisterError', 'Введите корректный e-mail.'); return; }
+            if (nameRaw && (nameRaw.length < 2 || nameRaw.length > 40)) {
+                showAccountError('siteRegisterError', 'Имя должно быть от 2 до 40 символов.'); return;
+            }
+            const problem = passwordProblem(password);
+            if (problem) { showAccountError('siteRegisterError', problem); return; }
+            if (password !== confirm) { showAccountError('siteRegisterError', 'Пароли не совпадают.'); return; }
+            if (readSiteAccounts().some((acc) => acc.email === email)) {
+                showAccountError('siteRegisterError', 'Аккаунт с таким e-mail уже есть. Войдите в него.'); return;
+            }
+            let passwordRecord;
+            try {
+                passwordRecord = await createPasswordRecord(password);
+            } catch (error) {
+                showAccountError('siteRegisterError', error.message || 'Не удалось создать пароль.'); return;
+            }
+            // Повторная проверка после await
+            const accounts = readSiteAccounts();
+            if (accounts.some((acc) => acc.email === email)) {
+                showAccountError('siteRegisterError', 'Аккаунт с таким e-mail уже есть. Войдите в него.'); return;
+            }
+            const now = new Date().toISOString();
+            const account = {
+                id: randomId(),
+                email,
+                name: nameRaw || email.split('@')[0],
+                password: passwordRecord,
+                key: '',
+                createdAt: now,
+                updatedAt: now,
+                lastLoginAt: now,
+                sessionVersion: 1
+            };
+            accounts.unshift(account);
+            writeSiteAccounts(accounts);
+            createSiteSession(account);
+            document.getElementById('siteRegisterPassword').value = '';
+            document.getElementById('siteRegisterConfirm').value = '';
+            document.getElementById('siteRegisterName').value = '';
             openAccountModal('cabinet');
+            setAccountNotice('siteAccountNotice', 'Аккаунт создан. Привяжите ключ лицензии, чтобы получить код для приложения.');
+            if (typeof renderAdminAccounts === 'function') renderAdminAccounts();
         }
 
         async function handleSiteLogin(event) {
@@ -2966,9 +3380,18 @@
             }
             const email = document.getElementById('siteLoginEmail').value.trim().toLowerCase();
             const password = document.getElementById('siteLoginPassword').value;
-            const account = readSiteAccounts().find(item => item.email === email);
-            const passwordHash = await sha256Hex(password);
-            if (!account || !account.passwordHash || account.passwordHash !== passwordHash) {
+            showAccountError('siteLoginError', '');
+            if (!isSiteEmail(email)) { showAccountError('siteLoginError', 'Введите корректный e-mail.'); return; }
+            const account = readSiteAccounts().find((acc) => acc.email === email);
+            let ok = false;
+            if (account && account.password && account.password.hash) {
+                try {
+                    ok = await verifyPasswordRecord(password, account.password);
+                } catch (error) {
+                    showAccountError('siteLoginError', error.message || 'Не удалось проверить пароль.'); return;
+                }
+            }
+            if (!ok) {
                 siteLoginFailures++;
                 if (siteLoginFailures >= 5) {
                     siteLoginLockUntil = Date.now() + 30000;
@@ -2980,14 +3403,34 @@
                 return;
             }
             siteLoginFailures = 0;
-            localStorage.setItem(STORAGE_ACCOUNT_SESSION, email);
+            // Старый SHA-256-хэш автоматически заменяется на PBKDF2 после успешного входа.
+            if (account.password.algo !== 'pbkdf2-sha256') {
+                try {
+                    const upgraded = await createPasswordRecord(password);
+                    const accounts = readSiteAccounts();
+                    const target = accounts.find((acc) => acc.id === account.id);
+                    if (target) {
+                        target.password = upgraded;
+                        target.updatedAt = new Date().toISOString();
+                        writeSiteAccounts(accounts);
+                    }
+                } catch (e) {
+                    console.warn('Не удалось обновить хэш пароля:', e);
+                }
+            }
+            const accounts = readSiteAccounts();
+            const target = accounts.find((acc) => acc.id === account.id);
+            if (!target) { showAccountError('siteLoginError', 'Аккаунт не найден.'); return; }
+            target.lastLoginAt = new Date().toISOString();
+            writeSiteAccounts(accounts);
+            createSiteSession(target);
             document.getElementById('siteLoginPassword').value = '';
-            showAccountError('siteLoginError', '');
             openAccountModal('cabinet');
+            setAccountNotice('siteAccountNotice', 'Вы вошли в аккаунт.');
         }
 
         function logoutSiteAccount() {
-            localStorage.removeItem(STORAGE_ACCOUNT_SESSION);
+            localStorage.removeItem(STORAGE_SESSION_V2);
             closeAccountMenu();
             closeAccountModal();
             renderSiteAccount();
@@ -2995,28 +3438,201 @@
 
         function saveAccountKey() {
             const account = currentSiteAccount();
-            const notice = document.getElementById('siteAccountNotice');
             if (!account) return;
             const checked = verifiedAccountKey(document.getElementById('siteAccountKey').value);
-            if (!checked) { notice.textContent = 'Ключ не прошёл проверку. Формат: DOP-PRO-XXXX-XXXX.'; return; }
-            if (checked.revoked) { notice.textContent = 'Этот ключ отозван и не может быть привязан.'; return; }
+            if (!checked) {
+                setAccountNotice('siteAccountNotice', 'Ключ не прошёл проверку. Формат: DOP-PRO-XXXX-XXXX или DOP-MAX-XXXX-XXXX.');
+                return;
+            }
+            if (checked.revoked) { setAccountNotice('siteAccountNotice', 'Этот ключ отозван и не может быть привязан.'); return; }
+            if (checked.expired) { setAccountNotice('siteAccountNotice', 'Срок действия этого ключа истёк.'); return; }
             const accounts = readSiteAccounts();
-            const target = accounts.find(item => item.email === account.email);
+            if (accounts.some((acc) => acc.id !== account.id && acc.key === checked.key)) {
+                setAccountNotice('siteAccountNotice', 'Этот ключ уже привязан к другому аккаунту.'); return;
+            }
+            const db = getKeysDatabase();
+            const record = db.find((item) => item.key === checked.key);
+            if (record && record.boundTo && record.boundTo.toLowerCase() !== account.email) {
+                setAccountNotice('siteAccountNotice', 'Ключ уже привязан к другому аккаунту.'); return;
+            }
+            const target = accounts.find((acc) => acc.id === account.id);
+            if (!target) return;
             target.key = checked.key;
+            target.updatedAt = new Date().toISOString();
             writeSiteAccounts(accounts);
-            notice.textContent = `Ключ ${TARIFF_META[checked.tariff].title} сохранён. Скопируйте код в приложение.`;
+            if (record) {
+                record.boundTo = account.email;
+                record.boundAt = new Date().toISOString();
+                saveKeysDatabase(db);
+            }
+            const meta = TARIFF_META[checked.tariff];
+            const share = checked.tariff === 'MAX'
+                ? `Доступны все ${SITE_TWEAK_TOTAL} твика, BIOS-гайды, разгон и VIP-поддержка.`
+                : `Доступны все ${SITE_TWEAK_TOTAL} твика Dop OPTIMIZE.`;
+            setAccountNotice('siteAccountNotice', `Ключ ${meta.title} сохранён. ${share} Скопируйте код привязки для приложения.`);
             renderSiteAccount();
+        }
+
+        function unbindAccountKey() {
+            const account = currentSiteAccount();
+            if (!account) return;
+            if (!account.key) { setAccountNotice('siteAccountNotice', 'Ключ ещё не привязан.'); return; }
+            if (!window.confirm('Отвязать ключ от аккаунта? Код привязки перестанет действовать.')) return;
+            const oldKey = account.key;
+            const accounts = readSiteAccounts();
+            const target = accounts.find((acc) => acc.id === account.id);
+            if (!target) return;
+            target.key = '';
+            target.updatedAt = new Date().toISOString();
+            writeSiteAccounts(accounts);
+            const db = getKeysDatabase();
+            const record = db.find((item) => item.key === oldKey);
+            if (record && record.boundTo === account.email) {
+                record.boundTo = '';
+                saveKeysDatabase(db);
+            }
+            renderSiteAccount();
+            setAccountNotice('siteAccountNotice', 'Ключ отвязан от аккаунта. Вы можете привязать другой ключ.');
         }
 
         function copyAccountLinkCode() {
             const account = currentSiteAccount();
-            const notice = document.getElementById('siteAccountNotice');
-            if (!account?.key) { notice.textContent = 'Сначала сохраните действующий ключ.'; return; }
-            copyToClipboardFallback(formatAccountLinkCode(account.email, account.key));
-            notice.textContent = 'Код привязки скопирован. Вставьте его в приложение, в разделе «Доступ и лицензия».';
+            if (!account || !account.key) { setAccountNotice('siteAccountNotice', 'Сначала привяжите действующий ключ.'); return; }
+            const info = accountTierInfo(account);
+            if (!info.signatureOk || info.status !== 'active') {
+                setAccountNotice('siteAccountNotice', 'Ключ неактивен: код привязки недоступен.'); return;
+            }
+            const code = formatAccountLinkCode(account.email, account.key);
+            copyToClipboardFallback(code);
+            setAccountNotice('siteAccountNotice', 'Код привязки скопирован. Вставьте его в приложение, в раздел «Доступ и лицензия».');
+        }
+
+        function handleSiteProfileUpdate(event) {
+            event.preventDefault();
+            const account = currentSiteAccount();
+            if (!account) return;
+            const name = document.getElementById('siteProfileName').value.trim();
+            if (name.length < 2 || name.length > 40) {
+                setAccountNotice('siteSecurityNotice', 'Имя должно быть от 2 до 40 символов.'); return;
+            }
+            const accounts = readSiteAccounts();
+            const target = accounts.find((acc) => acc.id === account.id);
+            if (!target) return;
+            target.name = name;
+            target.updatedAt = new Date().toISOString();
+            writeSiteAccounts(accounts);
+            renderSiteAccount();
+            setAccountNotice('siteSecurityNotice', 'Имя аккаунта обновлено.');
+        }
+
+        async function handleSitePasswordChange(event) {
+            event.preventDefault();
+            const account = currentSiteAccount();
+            if (!account) return;
+            const currentPass = document.getElementById('siteCurrentPassword').value;
+            const newPass = document.getElementById('siteNewPassword').value;
+            const confirmPass = document.getElementById('siteNewPasswordConfirm').value;
+            const problem = passwordProblem(newPass);
+            if (problem) { setAccountNotice('siteSecurityNotice', problem); return; }
+            if (newPass !== confirmPass) { setAccountNotice('siteSecurityNotice', 'Новые пароли не совпадают.'); return; }
+            if (newPass === currentPass) { setAccountNotice('siteSecurityNotice', 'Новый пароль должен отличаться от текущего.'); return; }
+            try {
+                const ok = await verifyPasswordRecord(currentPass, account.password);
+                if (!ok) { setAccountNotice('siteSecurityNotice', 'Текущий пароль указан неверно.'); return; }
+                const record = await createPasswordRecord(newPass);
+                const accounts = readSiteAccounts();
+                const target = accounts.find((acc) => acc.id === account.id);
+                if (!target) return;
+                target.password = record;
+                target.sessionVersion = (target.sessionVersion || 1) + 1;
+                target.updatedAt = new Date().toISOString();
+                writeSiteAccounts(accounts);
+                createSiteSession(target);
+                document.getElementById('siteCurrentPassword').value = '';
+                document.getElementById('siteNewPassword').value = '';
+                document.getElementById('siteNewPasswordConfirm').value = '';
+                setAccountNotice('siteSecurityNotice', 'Пароль изменён. Остальные сессии этого аккаунта завершены.');
+            } catch (error) {
+                setAccountNotice('siteSecurityNotice', error.message || 'Не удалось сменить пароль.');
+            }
+        }
+
+        function exportAccountData() {
+            const account = currentSiteAccount();
+            if (!account) return;
+            const info = accountTierInfo(account);
+            const payload = {
+                service: 'Dop opti',
+                exportedAt: new Date().toISOString(),
+                account: {
+                    id: account.id,
+                    email: account.email,
+                    name: account.name,
+                    key: account.key || null,
+                    tariff: info.signatureOk ? info.tariff : null,
+                    keyStatus: info.status,
+                    createdAt: account.createdAt,
+                    updatedAt: account.updatedAt,
+                    lastLoginAt: account.lastLoginAt || null
+                }
+            };
+            downloadTextFile(`dop_opti_account_${account.id.slice(0, 8)}.json`, JSON.stringify(payload, null, 2), 'application/json');
+            setAccountNotice('siteAccountNotice', 'Данные аккаунта экспортированы в JSON (без пароля и хэша).');
+        }
+
+        function deleteSiteAccount() {
+            const account = currentSiteAccount();
+            if (!account) return;
+            if (!window.confirm(`Удалить аккаунт ${account.email}? Ключ будет отвязан, восстановить аккаунт будет нельзя.`)) return;
+            const accounts = readSiteAccounts();
+            if (account.key) {
+                const db = getKeysDatabase();
+                const record = db.find((item) => item.key === account.key);
+                if (record && record.boundTo === account.email) {
+                    record.boundTo = '';
+                    saveKeysDatabase(db);
+                }
+            }
+            writeSiteAccounts(accounts.filter((acc) => acc.id !== account.id));
+            localStorage.removeItem(STORAGE_SESSION_V2);
+            closeAccountModal();
+            renderSiteAccount();
+            if (typeof renderAdminAccounts === 'function') renderAdminAccounts();
         }
 
         renderSiteAccount();
+
+        // ==================== 8. СКРЫТЫЙ ВХОД В АДМИН-ПАНЕЛЬ ====================
+        // 5 быстрых кликов по логотипу или Ctrl+Shift+A открывают отдельную страницу admin.html.
+        let logoClickCount = 0;
+        let logoClickTimer = null;
+
+        function handleSecretLogoClick() {
+            logoClickCount++;
+            clearTimeout(logoClickTimer);
+            logoClickTimer = setTimeout(() => {
+                logoClickCount = 0;
+            }, 1400);
+
+            if (logoClickCount >= 5) {
+                logoClickCount = 0;
+                window.location.href = 'admin.html';
+            }
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a' || e.key === 'Ф' || e.key === 'ф')) {
+                e.preventDefault();
+                window.location.href = 'admin.html';
+                return;
+            }
+            if (e.key === 'Escape') {
+                closeFunpayModal();
+                closeKeyModal();
+                closeAccountModal();
+                closeAccountMenu();
+            }
+        });
 
         // ==================== 11. ПРОГРЕСС ПРОКРУТКИ И ПОЯВЛЕНИЕ БЛОКОВ ====================
         (function initScrollProgress() {
@@ -3060,7 +3676,6 @@
             if (e.target === document.getElementById('funpayModal')) closeFunpayModal();
             if (e.target === document.getElementById('keyCheckModal')) closeKeyModal();
             if (e.target === document.getElementById('accountModal')) closeAccountModal();
-            if (e.target === document.getElementById('adminModal')) closeAdminModal();
             if (!document.getElementById('accountMenuWrap')?.contains(e.target)) closeAccountMenu();
         });
     </script>
