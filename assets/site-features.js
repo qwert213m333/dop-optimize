@@ -535,6 +535,23 @@
             } catch (error) { /* file:// или ограниченный history — не критично */ }
         };
 
+        var mixPercentEl = document.getElementById('simMixPercent');
+        var mixButtons = Array.prototype.slice.call(section.querySelectorAll('[data-sim-mix]'));
+        var syncMixUi = function () {
+            var pct = Math.max(0, Math.min(100, Math.round(state.mix)));
+            if (slider.value !== String(pct)) slider.value = String(pct);
+            slider.style.setProperty('--sim-fill', pct + '%');
+            var label = pct >= 100 ? 'После 100%' : (pct <= 0 ? 'Сток 0%' : 'После ' + pct + '%');
+            slider.setAttribute('aria-valuetext', pct + '% буста — ' + label);
+            if (mixPercentEl) mixPercentEl.textContent = pct + '%';
+            mixButtons.forEach(function (btn) {
+                var active = Number(btn.getAttribute('data-sim-mix')) === pct;
+                btn.classList.toggle('active', active);
+                btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+            });
+            return label;
+        };
+
         var updateTexts = function () {
             var set = function (id, text) {
                 var el = document.getElementById(id);
@@ -555,7 +572,7 @@
             set('simBonus', '+' + result.bonusPct + '%');
             set('simGameStat', result.gameTitle);
             var currentPct = Math.round(result.mix * 100);
-            set('simMixLabel', result.mix >= 0.999 ? 'После 100%' : (result.mix <= 0.001 ? 'Сток 0%' : 'После ' + currentPct + '%'));
+            set('simMixLabel', syncMixUi());
             var subtitle = document.getElementById('simGraphSubtitle');
             if (subtitle) {
                 if (result.mix <= 0.001) subtitle.textContent = 'Сток: пики и микрофризы';
@@ -770,6 +787,16 @@
         slider.addEventListener('input', function () {
             state.mix = Math.max(0, Math.min(100, Number(slider.value) || 0));
             refresh(true);
+        });
+        slider.addEventListener('change', function () {
+            state.mix = Math.max(0, Math.min(100, Number(slider.value) || 0));
+            refresh(true);
+        });
+        mixButtons.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                state.mix = Math.max(0, Math.min(100, Number(btn.getAttribute('data-sim-mix')) || 0));
+                refresh(true);
+            });
         });
 
         // Копирование конфига

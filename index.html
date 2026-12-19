@@ -1745,15 +1745,28 @@
                             </label>
                         </div>
 
-                        <div class="sim-slider-box">
-                            <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-gray-400 mb-2">
-                                <span>До оптимизации</span>
-                                <span id="simMixLabel" class="text-neonGreen font-bold">После 100%</span>
+                        <div class="sim-slider-box" id="simMixBox">
+                            <div class="sim-slider-head">
+                                <div class="sim-slider-title">
+                                    <i data-lucide="move-horizontal" class="w-4 h-4"></i>
+                                    <span>Ползунок «До → После»</span>
+                                </div>
+                                <span id="simMixPercent" class="sim-mix-percent">100%</span>
                             </div>
-                            <input type="range" id="simMixSlider" class="sim-range" min="0" max="100" step="1" value="100" aria-label="Сдвиг от стокового состояния к бусту">
-                            <div class="flex justify-between text-[10px] font-mono text-gray-500 mt-1.5">
-                                <span>Сток</span>
-                                <span>Dop opti</span>
+                            <div class="sim-slider-ends" aria-hidden="true">
+                                <span class="sim-end sim-end-before">ДО<small>сток</small></span>
+                                <span class="sim-end sim-end-after">ПОСЛЕ<small>Dop opti</small></span>
+                            </div>
+                            <div class="sim-range-wrap">
+                                <input type="range" id="simMixSlider" class="sim-range" min="0" max="100" step="1" value="100" aria-label="Ползунок до и после оптимизации: двигай вправо, чтобы увидеть эффект буста">
+                            </div>
+                            <div class="sim-slider-foot">
+                                <div class="sim-mix-presets" role="group" aria-label="Быстрый выбор положения ползунка">
+                                    <button type="button" class="sim-mix-btn" data-sim-mix="0">Сток 0%</button>
+                                    <button type="button" class="sim-mix-btn" data-sim-mix="50">50%</button>
+                                    <button type="button" class="sim-mix-btn active" data-sim-mix="100">После 100%</button>
+                                </div>
+                                <span id="simMixLabel" class="sim-mix-state">После 100%</span>
                             </div>
                         </div>
 

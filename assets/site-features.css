@@ -45,42 +45,164 @@
 }
 .sim-field select:focus { border-color: #f2f2f2; box-shadow: 0 0 0 3px rgba(232, 232, 232, 0.12); }
 .sim-slider-box {
-    padding: 14px;
-    border-radius: 14px;
-    background: rgba(5, 5, 5, 0.8);
-    border: 1px solid rgba(232, 232, 232, 0.14);
+    padding: 16px;
+    border-radius: 16px;
+    background:
+        radial-gradient(ellipse at 100% 0%, rgba(242, 242, 242, 0.10), transparent 62%),
+        #0a0a0a;
+    border: 1px solid rgba(242, 242, 242, 0.34);
+    box-shadow: 0 0 34px -18px rgba(242, 242, 242, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
+.sim-slider-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+.sim-slider-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #f2f2f2;
+}
+.sim-slider-title svg { color: #f2f2f2; }
+.sim-mix-percent {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 800;
+    color: #0a0a0a;
+    background: #f2f2f2;
+    padding: 3px 10px;
+    border-radius: 999px;
+    min-width: 58px;
+    text-align: center;
+    box-shadow: 0 0 18px rgba(242, 242, 242, 0.35);
+}
+.sim-slider-ends {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+.sim-end {
+    display: flex;
+    flex-direction: column;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+}
+.sim-end small {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #8a8a8a;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+.sim-end-before { color: #a3a3a3; }
+.sim-end-after { color: #ffffff; text-align: right; align-items: flex-end; }
+.sim-range-wrap { padding: 0 2px; }
 .sim-range {
     -webkit-appearance: none;
     appearance: none;
+    display: block;
     width: 100%;
-    height: 6px;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #3a3a3a 0%, #f2f2f2 100%);
+    height: 32px;
+    margin: 0;
+    background: transparent;
     outline: none;
-    cursor: pointer;
+    cursor: grab;
+}
+.sim-range:active { cursor: grabbing; }
+.sim-range::-webkit-slider-runnable-track {
+    height: 12px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #f2f2f2 0%, #f2f2f2 var(--sim-fill, 100%), #2b2b2b var(--sim-fill, 100%), #2b2b2b 100%);
+    border: 1px solid rgba(242, 242, 242, 0.28);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.75), 0 0 22px -8px rgba(242, 242, 242, 0.5);
 }
 .sim-range::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 22px;
-    height: 22px;
+    width: 32px;
+    height: 32px;
+    margin-top: -10px;
     border-radius: 50%;
-    background: #f2f2f2;
+    background: #f2f2f2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6l-5 6 5 6'/%3E%3Cpath d='M16 6l5 6-5 6'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
     border: 3px solid #0a0a0a;
-    box-shadow: 0 0 0 1px #f2f2f2, 0 0 18px rgba(242, 242, 242, 0.55);
+    box-shadow: 0 0 0 2px #f2f2f2, 0 0 26px rgba(242, 242, 242, 0.7);
     cursor: grab;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.sim-range::-webkit-slider-thumb:hover { transform: scale(1.08); }
+.sim-range:focus-visible { outline: none; }
+.sim-range:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 2px #f2f2f2, 0 0 0 6px rgba(242, 242, 242, 0.3), 0 0 26px rgba(242, 242, 242, 0.7);
+}
+.sim-range::-moz-range-track {
+    height: 12px;
+    border-radius: 999px;
+    background: #2b2b2b;
+    border: 1px solid rgba(242, 242, 242, 0.28);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.75);
+}
+.sim-range::-moz-range-progress {
+    height: 12px;
+    border-radius: 999px;
+    background: #f2f2f2;
+    box-shadow: 0 0 22px -8px rgba(242, 242, 242, 0.5);
 }
 .sim-range::-moz-range-thumb {
-    width: 18px;
-    height: 18px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
-    background: #f2f2f2;
+    background: #f2f2f2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a0a0a' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6l-5 6 5 6'/%3E%3Cpath d='M16 6l5 6-5 6'/%3E%3C/svg%3E") center / 18px 18px no-repeat;
     border: 3px solid #0a0a0a;
-    box-shadow: 0 0 0 1px #f2f2f2, 0 0 18px rgba(242, 242, 242, 0.55);
+    box-shadow: 0 0 0 2px #f2f2f2, 0 0 26px rgba(242, 242, 242, 0.7);
     cursor: grab;
 }
-.sim-range:focus-visible { box-shadow: 0 0 0 3px rgba(232, 232, 232, 0.22); }
+.sim-range:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 2px #f2f2f2, 0 0 0 6px rgba(242, 242, 242, 0.3), 0 0 26px rgba(242, 242, 242, 0.7);
+}
+.sim-slider-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 8px;
+}
+.sim-mix-presets { display: inline-flex; flex-wrap: wrap; gap: 5px; }
+.sim-mix-btn {
+    padding: 6px 9px;
+    border-radius: 9px;
+    border: 1px solid rgba(242, 242, 242, 0.22);
+    background: rgba(255, 255, 255, 0.04);
+    color: #b5b5b5;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.sim-mix-btn:hover { color: #ffffff; border-color: rgba(242, 242, 242, 0.55); }
+.sim-mix-btn.active { background: #f2f2f2; color: #0a0a0a; border-color: #f2f2f2; }
+.sim-mix-state {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #f2f2f2;
+    white-space: nowrap;
+}
 .sim-kpi {
     padding: 12px;
     border-radius: 14px;
