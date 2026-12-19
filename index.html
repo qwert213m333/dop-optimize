@@ -4,6 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dop opti — Профессиональная оптимизация и разгон ПК</title>
+    <meta name="description" content="Dop opti — честная оптимизация Windows 10/11 для игр: 224 твика, таймер 0,5 мс, отключение Core Parking, быстрый буст и полный откат в один клик. Тарифы Pro Boost — 250 ₽ и Ultimate — 890 ₽.">
+    <meta name="theme-color" content="#050505">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+    <!-- Open Graph / Twitter -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Dop opti">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="Dop opti — больше FPS, меньше задержки">
+    <meta property="og:description" content="224 твика, таймер 0,5 мс, Core Parking, быстрый буст и полный откат в один клик. Pro Boost — 250 ₽, Ultimate — 890 ₽.">
+    <meta property="og:url" content="https://qwert213m333.github.io/dop-optimize/">
+    <meta property="og:image" content="https://qwert213m333.github.io/dop-optimize/assets/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Dop opti — оптимизация Windows для игр: 224 твика, таймер 0,5 мс, Core Parking">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dop opti — больше FPS, меньше задержки">
+    <meta name="twitter:description" content="224 твика, таймер 0,5 мс, Core Parking, быстрый буст и полный откат в один клик.">
+    <meta name="twitter:image" content="https://qwert213m333.github.io/dop-optimize/assets/og-image.png">
     
     <!-- Шрифты Inter и JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -743,6 +762,7 @@
             }
         }
     </style>
+    <link rel="stylesheet" href="assets/site-features.css">
 </head>
 <body class="cyber-grid selection:bg-neonGreen selection:text-bgDark">
 
@@ -852,6 +872,11 @@
             <a href="#pc-calculator" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-neonGreen hover:bg-neonGreen/10">Калькулятор прироста ПК</a>
             <a href="#tariffs" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Тарифы и цены</a>
             <a href="#key-activation" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Проверка ключа</a>
+            <a href="#boost-simulator" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Симулятор буста</a>
+            <a href="#app-tour" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Тур по приложению</a>
+            <a href="#tweaks" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Каталог 224 твиков</a>
+            <a href="#fps-quiz" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Сколько FPS ты теряешь?</a>
+            <a href="#updates" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Что нового</a>
             <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Частые вопросы</a>
             <a href="https://discord.gg/jJXSXeSyY" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-gray-300 hover:bg-gray-500/10 hover:text-gray-300"><i data-lucide="message-circle" class="w-4 h-4"></i>Discord-сообщество</a>
             <button type="button" data-account-guest onclick="openAccountModal('login'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm text-neonGreen hover:bg-neonGreen/10">Войти</button>
@@ -1084,6 +1109,9 @@
                 </button>
                 <button onclick="selectGameBench('rust')" id="tab-rust" class="game-tab px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold bg-bgCard text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">
                     Rust
+                </button>
+                <button onclick="selectGameBench('dota2')" id="tab-dota2" class="game-tab px-5 py-2.5 rounded-xl font-mono text-xs sm:text-sm font-bold bg-bgCard text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">
+                    Dota 2
                 </button>
             </div>
 
@@ -1662,6 +1690,139 @@
         </div>
     </section>
 
+    <!-- ==================== ИНТЕРАКТИВНЫЙ СИМУЛЯТОР БУСТА ==================== -->
+    <section id="boost-simulator" class="py-16 sm:py-24 border-t border-neonGreen/10 relative overflow-hidden">
+        <div class="absolute top-1/3 -right-48 w-96 h-96 bg-neonGreen/5 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neonGreen/10 border border-neonGreen/25 text-neonGreen font-mono text-xs uppercase tracking-wider mb-3">
+                    <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
+                    <span>Интерактивный симулятор буста</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+                    Посмотри, <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-gray-400">что даст буст</span> твоей сборке
+                </h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base leading-relaxed">
+                    Выбери игру, процессор, видеокарту, память и разрешение, затем потяни ползунок «до → после». График фреймтайма, FPS и 1% Low пересчитываются в реальном времени. Это ориентировочная оценка, а не замер.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 sm:p-7 border border-neonGreen/25">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                    <div class="sim-game-tabs" role="group" aria-label="Выбор игры">
+                        <button type="button" class="sim-game-tab active" data-sim-game="cs2" aria-pressed="true">Counter-Strike 2</button>
+                        <button type="button" class="sim-game-tab" data-sim-game="rust" aria-pressed="false">Rust</button>
+                        <button type="button" class="sim-game-tab" data-sim-game="dota2" aria-pressed="false">Dota 2</button>
+                        <button type="button" class="sim-game-tab" data-sim-game="valorant" aria-pressed="false">Valorant</button>
+                    </div>
+                    <div class="font-mono text-[11px] text-gray-500">Конкурентные настройки графики · симуляция</div>
+                </div>
+
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
+                    <!-- Управление -->
+                    <div class="xl:col-span-4 space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-3">
+                            <label class="sim-field">
+                                <span>Процессор</span>
+                                <select id="simCpu" aria-label="Процессор"></select>
+                            </label>
+                            <label class="sim-field">
+                                <span>Видеокарта</span>
+                                <select id="simGpu" aria-label="Видеокарта"></select>
+                            </label>
+                            <label class="sim-field">
+                                <span>Оперативная память</span>
+                                <select id="simRam" aria-label="Оперативная память"></select>
+                            </label>
+                            <label class="sim-field">
+                                <span>Разрешение</span>
+                                <select id="simRes" aria-label="Разрешение">
+                                    <option value="720p">1280×720</option>
+                                    <option value="1080p" selected>1920×1080 (Full HD)</option>
+                                    <option value="1440p">2560×1440 (2K)</option>
+                                    <option value="2160p">3840×2160 (4K)</option>
+                                </select>
+                            </label>
+                        </div>
+
+                        <div class="sim-slider-box">
+                            <div class="flex items-center justify-between text-[11px] font-mono uppercase tracking-wider text-gray-400 mb-2">
+                                <span>До оптимизации</span>
+                                <span id="simMixLabel" class="text-neonGreen font-bold">После 100%</span>
+                            </div>
+                            <input type="range" id="simMixSlider" class="sim-range" min="0" max="100" step="1" value="100" aria-label="Сдвиг от стокового состояния к бусту">
+                            <div class="flex justify-between text-[10px] font-mono text-gray-500 mt-1.5">
+                                <span>Сток</span>
+                                <span>Dop opti</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="sim-kpi">
+                                <div class="sim-kpi-label">Средний FPS</div>
+                                <div class="sim-kpi-value"><span id="simCurrentFps">—</span></div>
+                                <div class="sim-kpi-sub text-neonGreen"><span id="simGainFps">—</span></div>
+                            </div>
+                            <div class="sim-kpi">
+                                <div class="sim-kpi-label">1% Low</div>
+                                <div class="sim-kpi-value"><span id="simCurrentLow">—</span></div>
+                                <div class="sim-kpi-sub text-gray-300"><span id="simLowGain">—</span></div>
+                            </div>
+                            <div class="sim-kpi">
+                                <div class="sim-kpi-label">Джиттер кадров</div>
+                                <div class="sim-kpi-value"><span id="simJitter">—</span></div>
+                                <div class="sim-kpi-sub text-gray-400">пример</div>
+                            </div>
+                            <div class="sim-kpi">
+                                <div class="sim-kpi-label">Задержка вывода</div>
+                                <div class="sim-kpi-value"><span id="simLag">—</span></div>
+                                <div class="sim-kpi-sub text-gray-400">оценка</div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row xl:flex-col gap-2.5">
+                            <button type="button" id="simCopyConfig" class="btn-funpay w-full py-3 px-4 rounded-xl font-bold text-xs inline-flex items-center justify-center gap-2">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                                <span id="simCopyConfigText">Скопировать конфиг</span>
+                            </button>
+                            <button type="button" id="simDownloadPng" class="btn-cyber w-full py-3 px-4 rounded-xl font-extrabold text-xs inline-flex items-center justify-center gap-2">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                                <span>Скачать картинку</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- График и статистика -->
+                    <div class="xl:col-span-8 flex flex-col">
+                        <div class="sim-graph-head">
+                            <div>
+                                <div class="font-mono text-xs uppercase tracking-wider text-gray-400 font-bold">Frametime: до и после</div>
+                                <div id="simGraphSubtitle" class="text-xs text-gray-500 mt-0.5">Сток: пики и микрофризы</div>
+                            </div>
+                            <div class="flex items-center gap-4 text-[11px] font-mono">
+                                <span class="inline-flex items-center gap-1.5 text-gray-400"><span class="sim-legend-dot sim-legend-stock"></span>До</span>
+                                <span class="inline-flex items-center gap-1.5 text-neonGreen"><span class="sim-legend-dot sim-legend-boost"></span>Сейчас</span>
+                            </div>
+                        </div>
+                        <div class="sim-canvas-wrap">
+                            <canvas id="simFrametimeCanvas" role="img" aria-label="График времени кадра до и после оптимизации"></canvas>
+                        </div>
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3">
+                            <div class="sim-stat"><span>Игра</span><b id="simGameStat">—</b></div>
+                            <div class="sim-stat"><span>Сток</span><b id="simStockFps">—</b></div>
+                            <div class="sim-stat"><span>После</span><b id="simBoostFps">—</b></div>
+                            <div class="sim-stat"><span>Поправка</span><b id="simBonus">—</b></div>
+                        </div>
+                    </div>
+                </div>
+
+                <p class="mt-5 text-[11px] text-gray-500 leading-relaxed">
+                    Симулятор использует модель калькулятора выше: ориентир для выбранного разрешения и конкурентных настроек графики с детерминированной поправкой конфигурации +10–20%. Реальный FPS зависит от игры, драйверов, охлаждения и настроек; цифры не являются замером или гарантией. Параметры сохраняются в ссылке — кнопка «Скопировать конфиг» копирует её вместе с расчётом.
+                </p>
+            </div>
+        </div>
+    </section>
+
     <!-- ==================== ТАРИФЫ (2 ПАКЕТА + FUNPAY) ==================== -->
     <section id="tariffs" class="py-16 sm:py-24 border-t border-neonGreen/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1826,6 +1987,342 @@
 
                 <!-- Блок результата проверки -->
                 <div id="inlineKeyResult" class="hidden mt-6"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ТУР ПО ПРИЛОЖЕНИЮ ==================== -->
+    <section id="app-tour" class="py-16 sm:py-24 border-t border-neonGreen/10 relative overflow-hidden">
+        <div class="absolute top-1/4 -left-48 w-96 h-96 bg-neonGreen/5 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neonGreen/10 border border-neonGreen/25 text-neonGreen font-mono text-xs uppercase tracking-wider mb-3">
+                    <i data-lucide="app-window" class="w-3.5 h-3.5"></i>
+                    <span>Тур по приложению Dop OPTIMIZE</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+                    Всё под контролем — <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-gray-400">в одном окне</span>
+                </h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base leading-relaxed">
+                    Переключай вкладки демо-окна: быстрый буст, генератор графики Rust и полный откат. Это интерактивный макет интерфейса — изменения на твоём ПК не выполняются.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="glass-card rounded-2xl p-5 sm:p-6 border border-neonGreen/20">
+                        <h3 class="text-base font-extrabold text-white mb-3">Что внутри приложения</h3>
+                        <ul class="space-y-3 text-sm text-gray-300">
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="zap" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span><strong class="text-white">Быстрый буст</strong> — снимок реестра и служб, профиль Maximum, таймер 0,500 мс и отключение парковки ядер.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="file-cog" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span><strong class="text-white">Графика Rust и других игр</strong> — автогенератор конфигов создаёт только новые файлы и не перезаписывает чужие.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i>
+                                <span><strong class="text-white">Полный откат</strong> — одна кнопка «Откатить всё как было» возвращает реестр, службы, питание и парковку ядер.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="glass-card rounded-2xl p-5 sm:p-6 border border-neonGreen/20">
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-neonGreen font-bold mb-2">Почему это честно</div>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Перед изменениями приложение сохраняет снимок реестра и служб, а также умеет создать точку восстановления Windows. Твики из каталога ниже — это реальные операции из манифеста, а не декоративный список.
+                        </p>
+                        <a href="#tweaks" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-bold text-neonGreen hover:text-white transition-colors">
+                            <span>Смотреть все 224 твика</span>
+                            <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div class="tour-window" id="tourWindow">
+                        <div class="tour-titlebar">
+                            <div class="tour-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                            <div class="tour-title">Dop OPTIMIZE — демо интерфейса</div>
+                            <div class="tour-demo-badge">ДЕМО</div>
+                        </div>
+                        <div class="tour-tabs" role="tablist" aria-label="Разделы приложения">
+                            <button type="button" class="tour-tab active" data-tour-tab="boost" role="tab" aria-selected="true">Быстрый буст</button>
+                            <button type="button" class="tour-tab" data-tour-tab="rust" role="tab" aria-selected="false">Графика Rust</button>
+                            <button type="button" class="tour-tab" data-tour-tab="revert" role="tab" aria-selected="false">Полный откат</button>
+                        </div>
+                        <div class="tour-body">
+                            <!-- Панель 1: Быстрый буст -->
+                            <div class="tour-panel" data-tour-panel="boost" role="tabpanel">
+                                <div class="tour-rows">
+                                    <div class="tour-row">
+                                        <div><strong class="text-white">Снимок реестра и служб</strong><small>Автоматически перед любыми изменениями</small></div>
+                                        <span class="tour-pill">авто</span>
+                                    </div>
+                                    <div class="tour-row">
+                                        <div><strong class="text-white">Профиль Maximum</strong><small>Готовый набор из 224 твиков и 42 действий движка</small></div>
+                                        <span class="tour-pill">5 профилей</span>
+                                    </div>
+                                    <div class="tour-row">
+                                        <div><strong class="text-white">Таймер 0,500 мс</strong><small>Фоновое удержание через NtSetTimerResolution</small></div>
+                                        <span class="tour-pill">0,5 мс</span>
+                                    </div>
+                                    <div class="tour-row">
+                                        <div><strong class="text-white">Парковка ядер</strong><small>Core Parking + бэкап текущей схемы питания</small></div>
+                                        <span class="tour-pill">Core Parking</span>
+                                    </div>
+                                    <div class="tour-row">
+                                        <div><strong class="text-white">Аудит системы</strong><small>Показывает, что реально изменилось после буста</small></div>
+                                        <span class="tour-pill muted">до / после</span>
+                                    </div>
+                                </div>
+                                <button type="button" id="tourBoostRun" class="btn-cyber w-full py-3 px-4 rounded-xl font-extrabold text-xs inline-flex items-center justify-center gap-2">
+                                    <i data-lucide="play" class="w-4 h-4"></i>
+                                    <span>Запустить демо-буст</span>
+                                </button>
+                                <div class="tour-progress"><div id="tourBoostBar"></div></div>
+                                <div id="tourBoostLog" class="tour-log" aria-live="polite">Нажми «Запустить демо-буст», чтобы увидеть последовательность шагов приложения.</div>
+                            </div>
+
+                            <!-- Панель 2: Графика Rust -->
+                            <div class="tour-panel hidden" data-tour-panel="rust" role="tabpanel">
+                                <div class="tour-rows">
+                                    <div class="tour-row">
+                                        <div><strong class="text-white">dop-optimize.txt</strong><small>Основной файл настроек графики</small></div>
+                                        <span class="tour-pill">новый файл</span>
+                                    </div>
+                                    <div class="tour-row">
+                                        <div><strong class="text-white">dop_optimize.cfg</strong><small>Конфиг для подключения в игре</small></div>
+                                        <span class="tour-pill">новый файл</span>
+                                    </div>
+                                    <div class="tour-row">
+                                        <div><strong class="text-white">Только новые файлы</strong><small>Существующие конфиги и чужие настройки не перезаписываются</small></div>
+                                        <span class="tour-pill muted">безопасно</span>
+                                    </div>
+                                </div>
+                                <div class="tour-code"><span class="dim"># Dop OPTIMIZE — Rust (демо-пример)</span>
+# Файлы создаются только если их ещё нет
+graphics.quality 1
+graphics.shadowmode 0
+graphics.shadowdistance 0
+graphics.antialiasing 0
+graphics.anisotropicfiltering 1
+client.censor.0.gorepref 1</div>
+                                <button type="button" id="tourRustCopy" class="btn-funpay w-full py-3 px-4 rounded-xl font-bold text-xs inline-flex items-center justify-center gap-2">
+                                    <i data-lucide="copy" class="w-4 h-4"></i>
+                                    <span>Скопировать пример конфига</span>
+                                </button>
+                                <div id="tourRustStatus" class="tour-status" aria-live="polite"></div>
+                            </div>
+
+                            <!-- Панель 3: Полный откат -->
+                            <div class="tour-panel hidden" data-tour-panel="revert" role="tabpanel">
+                                <div class="tour-rows">
+                                    <div class="tour-row">
+                                        <div><strong class="text-white">Снимок реестра и служб</strong><small>Хранится в папке состояния приложения</small></div>
+                                        <span class="tour-pill">снимок</span>
+                                    </div>
+                                    <div class="tour-row">
+                                        <div><strong class="text-white">Точка восстановления Windows</strong><small>Создаётся отдельной кнопкой перед бустом</small></div>
+                                        <span class="tour-pill muted">Windows</span>
+                                    </div>
+                                    <div class="tour-row">
+                                        <div><strong class="text-white">Схема питания и Core Parking</strong><small>Бэкап AC/DC значений и парковки ядер</small></div>
+                                        <span class="tour-pill muted">бэкап</span>
+                                    </div>
+                                </div>
+                                <button type="button" id="tourRevertRun" class="btn-funpay w-full py-3 px-4 rounded-xl font-bold text-xs inline-flex items-center justify-center gap-2">
+                                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                    <span>Откатить всё как было (демо)</span>
+                                </button>
+                                <div class="tour-progress"><div id="tourRevertBar"></div></div>
+                                <div id="tourRevertLog" class="tour-log" aria-live="polite">В приложении одна кнопка возвращает систему к состоянию до буста.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== КАТАЛОГ 224 ТВИКОВ ==================== -->
+    <section id="tweaks" class="py-16 sm:py-24 border-t border-neonGreen/10 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-8">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neonGreen/10 border border-neonGreen/25 text-neonGreen font-mono text-xs uppercase tracking-wider mb-3">
+                    <i data-lucide="list-checks" class="w-3.5 h-3.5"></i>
+                    <span>Каталог твиков из манифеста приложения</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+                    224 твика — <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-gray-400">всё открыто</span>
+                </h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base leading-relaxed">
+                    И Pro Boost (250 ₽), и Ultimate (890 ₽) открывают все 224 твика. Ищи по названию или описанию, фильтруй по категории, риску и правам администратора — в карточках указано, что делает твик и зачем он нужен.
+                </p>
+            </div>
+
+            <div id="catalogStats" class="flex flex-wrap justify-center gap-2 mb-6" aria-label="Статистика каталога"></div>
+
+            <div class="glass-card rounded-2xl p-4 sm:p-6 border border-neonGreen/20">
+                <div class="flex flex-col lg:flex-row gap-3 mb-4">
+                    <div class="relative flex-1">
+                        <i data-lucide="search" class="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                        <input type="search" id="tweakSearch" autocomplete="off" placeholder="Поиск: название, описание, зачем, id твика…" aria-label="Поиск по каталогу твиков" class="w-full pl-10 pr-4 py-3 rounded-xl bg-bgDark border border-neonGreen/20 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-neonGreen transition-all">
+                    </div>
+                    <div class="cat-chip-group" id="tweakCategory" role="group" aria-label="Категория твиков">
+                        <button type="button" class="cat-chip active" data-cat="all">Все</button>
+                        <button type="button" class="cat-chip" data-cat="privacy">Приватность</button>
+                        <button type="button" class="cat-chip" data-cat="performance">Производительность</button>
+                        <button type="button" class="cat-chip" data-cat="interface">Интерфейс</button>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
+                    <div class="cat-chip-group" id="tweakRisk" role="group" aria-label="Риск твиков">
+                        <button type="button" class="cat-chip active" data-risk="all">Любой риск</button>
+                        <button type="button" class="cat-chip" data-risk="safe">Безопасные</button>
+                        <button type="button" class="cat-chip" data-risk="moderate">Умеренный риск</button>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <label class="cat-check">
+                            <input type="checkbox" id="tweakNoAdmin">
+                            <span>Без прав администратора</span>
+                        </label>
+                        <button type="button" id="tweakReset" class="text-xs font-mono text-gray-400 hover:text-white underline decoration-dotted">Сбросить фильтры</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 text-xs font-mono text-gray-400 mb-4">
+                    <span id="tweakCount" aria-live="polite">Загрузка каталога…</span>
+                    <span class="hidden sm:inline text-gray-500">Источник: manifest.json приложения</span>
+                </div>
+
+                <div id="tweakList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+                <div id="tweakEmpty" class="hidden text-center text-sm text-gray-400 py-10">
+                    Ничего не найдено. Попробуй изменить запрос или сбросить фильтры.
+                </div>
+                <div class="mt-6 flex justify-center">
+                    <button type="button" id="tweakLoadMore" class="btn-funpay hidden px-6 py-3 rounded-xl text-xs font-bold">Показать ещё 24</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== КВИЗ: СКОЛЬКО FPS ТЫ ТЕРЯЕШЬ? ==================== -->
+    <section id="fps-quiz" class="py-16 sm:py-24 border-t border-neonGreen/10 relative overflow-hidden">
+        <div class="absolute bottom-1/4 -right-48 w-96 h-96 bg-neonGreen/5 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neonGreen/10 border border-neonGreen/25 text-neonGreen font-mono text-xs uppercase tracking-wider mb-3">
+                    <i data-lucide="gauge" class="w-3.5 h-3.5"></i>
+                    <span>Тест за 60 секунд</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+                    Сколько FPS ты <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-gray-400">теряешь?</span>
+                </h2>
+                <p class="text-gray-400 mt-3 text-sm sm:text-base leading-relaxed">
+                    7 честных вопросов о настройках Windows, питания, монитора и драйверов. Без регистрации: получишь индекс скрытых потерь, список того, что именно съедает FPS, и персональный план.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 sm:p-8 border border-neonGreen/25">
+                <div id="fpsQuiz" aria-live="polite">
+                    <noscript>Включи JavaScript, чтобы пройти тест.</noscript>
+                </div>
+            </div>
+            <p class="mt-4 text-[11px] text-gray-500 text-center leading-relaxed">
+                Тест даёт ориентировочную оценку по вашим ответам, а не замер FPS. Реальный прирост зависит от железа, игр и драйверов.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== ОБНОВЛЕНИЯ И DISCORD-СООБЩЕСТВО ==================== -->
+    <section id="updates" class="py-16 sm:py-24 border-t border-neonGreen/10 bg-bgCard/40 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neonGreen/10 border border-neonGreen/25 text-neonGreen font-mono text-xs uppercase tracking-wider mb-3">
+                    <i data-lucide="bell" class="w-3.5 h-3.5"></i>
+                    <span>Обновления и сообщество</span>
+                </div>
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
+                    Что нового и <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-gray-400">где мы есть</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Discord -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="glass-card rounded-2xl p-6 sm:p-7 border border-neonGreen/25" id="discordCommunityCard">
+                        <div class="flex items-center gap-2.5 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-neonGreen/15 border border-neonGreen/35 flex items-center justify-center text-neonGreen">
+                                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <div class="font-mono text-[10px] uppercase tracking-wider text-gray-400 font-bold">Сообщество</div>
+                                <h3 class="text-lg font-extrabold text-white leading-tight">Discord Dop opti</h3>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-400 leading-relaxed mb-4">
+                            Помощь по установке, анонсы обновлений и общение игроков. Счётчик участников подтягивается из Discord API, когда он доступен.
+                        </p>
+                        <div id="discordCounter" class="discord-counter" data-state="loading" role="status" aria-live="polite">
+                            <span class="discord-live-dot" aria-hidden="true"></span>
+                            <div id="discordCounterText" class="text-sm font-semibold text-gray-200">Загружаем данные Discord…</div>
+                        </div>
+                        <p id="discordCounterNote" class="text-[11px] font-mono text-gray-500 mt-2">Живые данные подгружаются с Discord API, без выдуманных чисел.</p>
+                        <a href="https://discord.gg/jJXSXeSyY" target="_blank" rel="noopener noreferrer" class="btn-cyber mt-5 w-full py-3.5 px-4 rounded-xl font-extrabold text-xs inline-flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>Вступить в Discord-сообщество</span>
+                        </a>
+                        <p class="text-[11px] text-gray-500 mt-3 leading-relaxed">
+                            Отзывы и обсуждения — в самом сообществе и на FunPay. Мы не публикуем здесь придуманные отзывы или скриншоты.
+                        </p>
+                    </div>
+
+                    <div class="glass-card rounded-2xl p-6 border border-neonGreen/20">
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-neonGreen font-bold mb-2">Гарантия и поддержка</div>
+                        <ul class="space-y-2 text-xs text-gray-400">
+                            <li class="flex items-start gap-2"><i data-lucide="shield-check" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i><span>Оплата через гаранта FunPay — подтверждаешь заказ после проверки FPS.</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="rotate-ccw" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i><span>Перед бустом создаётся снимок, доступен полный откат в один клик.</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="key-round" class="w-4 h-4 text-neonGreen shrink-0 mt-0.5"></i><span>Ключ активируется в приложении, тарифы: Pro Boost 250 ₽ и Ultimate 890 ₽.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Что нового -->
+                <div class="lg:col-span-7">
+                    <div class="glass-card rounded-2xl p-6 sm:p-7 border border-neonGreen/25" id="whatsNew">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <div>
+                                <div class="font-mono text-[10px] uppercase tracking-wider text-gray-400 font-bold">Что нового</div>
+                                <h3 class="text-xl font-extrabold text-white">Обновления Dop OPTIMIZE</h3>
+                            </div>
+                            <div class="updates-release-meta">
+                                <span>Версия <b id="releaseVersion">—</b></span>
+                                <span id="releaseDate">—</span>
+                                <span id="releaseSize">—</span>
+                            </div>
+                        </div>
+
+                        <div class="updates-sha mb-5">
+                            <span class="updates-sha-label">SHA-256 установщика</span>
+                            <code id="releaseSha">—</code>
+                            <button type="button" id="copySetupSha" class="px-3 py-2 rounded-lg bg-neonGreen/15 hover:bg-neonGreen/25 border border-neonGreen/30 text-[11px] font-mono font-bold text-neonGreen transition-all shrink-0">Скопировать</button>
+                        </div>
+
+                        <div id="whatsNewList" class="space-y-4 mb-6">
+                            <div class="text-sm text-gray-400">Загружаем список обновлений…</div>
+                        </div>
+
+                        <a href="downloads/Dop-OPTIMIZE-Setup.exe" download class="btn-cyber w-full sm:w-auto px-6 py-3.5 rounded-xl font-extrabold text-xs inline-flex items-center justify-center gap-2">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span>Скачать установщик для Windows</span>
+                        </a>
+                        <p class="mt-3 text-[11px] text-gray-500 leading-relaxed">
+                            SHA-256 считается по актуальному установщику автоматически при сборке сайта и приложения. Сверь хэш после скачивания, если хочешь убедиться в целостности файла.
+                        </p>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
@@ -2232,6 +2729,13 @@
                 gain: '+9 FPS (+6%)',
                 avgStock: 132, avgBoost: 141, avgStockPct: 62, avgBoostPct: 68,
                 lowStock: 82, lowBoost: 95, lowStockPct: 48, lowBoostPct: 58
+            },
+            dota2: {
+                title: 'Dota 2',
+                desc: 'Командный файт 5x5 • 1080p, конкурентные настройки',
+                gain: '+18 FPS (+8%)',
+                avgStock: 220, avgBoost: 238, avgStockPct: 66, avgBoostPct: 74,
+                lowStock: 128, lowBoost: 152, lowStockPct: 52, lowBoostPct: 62
             }
         };
 
@@ -3668,5 +4172,7 @@
             if (!document.getElementById('accountMenuWrap')?.contains(e.target)) closeAccountMenu();
         });
     </script>
+    <script src="assets/site-data.js"></script>
+    <script src="assets/site-features.js"></script>
 </body>
 </html>
