@@ -582,21 +582,36 @@
             canvas.setAttribute('aria-label', 'График времени кадра: сток ' + result.stockAvg + ' FPS, после ' + result.boostAvg + ' FPS, сейчас ' + result.currentAvg + ' FPS');
         };
 
+        // Статичная часть графика кэшируется в offscreen-canvas: каждый кадр
+        // перерисовываются только «игла» и пульс пика, а не сетка, текст и линии.
+        var baseCanvas = document.createElement('canvas');
+        var baseCtx = baseCanvas.getContext ? baseCanvas.getContext('2d') : null;
+        var baseReady = false;
+        var currentLine = null;
+        var maxIdx = 0;
+        var lastW = 0;
+        var lastH = 0;
+        var lastDpr = 0;
+
+        var invalidateBase = function () { baseReady = false; };
+
         var drawGraph = function (time) {
-            if (!ctx || !series || !result) return;
+            if (!ctx || !series || !result || !baseCtx) return;
             var rect = canvas.getBoundingClientRect();
             if (rect.width < 10 || rect.height < 10) return;
-            var dpr = Math.min(window.devicePixelRatio || 1, 2);
+            var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
             var pixelW = Math.max(1, Math.round(rect.width * dpr));
             var pixelH = Math.max(1, Math.round(rect.height * dpr));
-            if (canvas.width !== pixelW || canvas.height !== pixelH) {
-                canvas.width = pixelW;
-                canvas.height = pixelH;
-            }
-            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
             var w = rect.width;
             var h = rect.height;
-            ctx.clearRect(0, 0, w, h);
+            if (lastW !== w || lastH !== h || lastDpr !== dpr) {
+                lastW = w;
+                lastH = h;
+                lastDpr = dpr;
+                canvas.width = pixelW;
+                canvas.height = pixelH;
+                baseReady = false;
+            }
 
             var padL = 16;
             var padR = 16;
@@ -610,127 +625,142 @@
             var xOf = function (index) { return padL + plotW * (index / (count - 1)); };
             var yOf = function (ms) { return padT + plotH * (1 - Math.min(1, Math.max(0, ms / maxMs))); };
 
-            // Сетка
-            ctx.lineWidth = 1;
-            ctx.strokeStyle = 'rgba(232,232,232,0.07)';
-            for (var g = 1; g <= 4; g++) {
-                var gy = padT + (plotH * g) / 5;
-                ctx.beginPath();
-                ctx.moveTo(padL, gy);
-                ctx.lineTo(w - padR, gy);
-                ctx.stroke();
+            if (!baseReady) {
+                baseCanvas.width = pixelW;
+                baseCanvas.height = pixelH;
+                var b = baseCtx;
+                b.setTransform(dpr, 0, 0, dpr, 0, 0);
+                b.clearRect(0, 0, w, h);
+
+                // Сетка
+                b.lineWidth = 1;
+                b.strokeStyle = 'rgba(232,232,232,0.07)';
+                for (var g = 1; g <= 4; g++) {
+                    var gy = padT + (plotH * g) / 5;
+                    b.beginPath();
+                    b.moveTo(padL, gy);
+                    b.lineTo(w - padR, gy);
+                    b.stroke();
+                }
+                for (var v = 1; v <= 7; v++) {
+                    var gx = padL + (plotW * v) / 8;
+                    b.beginPath();
+                    b.moveTo(gx, padT);
+                    b.lineTo(gx, padT + plotH);
+                    b.stroke();
+                }
+
+                // График «До» — приглушённый серый
+                b.beginPath();
+                for (var i = 0; i < count; i++) {
+                    var sx = xOf(i);
+                    var sy = yOf(series.stock[i]);
+                    if (i === 0) b.moveTo(sx, sy); else b.lineTo(sx, sy);
+                }
+                b.strokeStyle = 'rgba(150,150,150,0.42)';
+                b.lineWidth = 1.4;
+                b.lineJoin = 'round';
+                b.stroke();
+
+                // Текущая линия (смесь стока и буста по ползунку)
+                currentLine = new Array(count);
+                maxIdx = 0;
+                var maxValue = 0;
+                for (var k = 0; k < count; k++) {
+                    var value = series.stock[k] * (1 - mix) + series.boost[k] * mix;
+                    currentLine[k] = value;
+                    if (value > maxValue) { maxValue = value; maxIdx = k; }
+                }
+                b.beginPath();
+                b.moveTo(xOf(0), yOf(currentLine[0]));
+                for (var j = 1; j < count; j++) b.lineTo(xOf(j), yOf(currentLine[j]));
+                b.lineTo(xOf(count - 1), padT + plotH);
+                b.lineTo(xOf(0), padT + plotH);
+                b.closePath();
+                var fill = b.createLinearGradient(0, padT, 0, padT + plotH);
+                fill.addColorStop(0, 'rgba(242,242,242,0.24)');
+                fill.addColorStop(1, 'rgba(242,242,242,0)');
+                b.fillStyle = fill;
+                b.fill();
+
+                b.beginPath();
+                b.moveTo(xOf(0), yOf(currentLine[0]));
+                for (var m = 1; m < count; m++) b.lineTo(xOf(m), yOf(currentLine[m]));
+                b.lineJoin = 'round';
+                b.lineCap = 'round';
+                // Свечение двумя обводками вместо медленного shadowBlur
+                b.strokeStyle = 'rgba(242,242,242,0.16)';
+                b.lineWidth = 6;
+                b.stroke();
+                b.strokeStyle = '#f2f2f2';
+                b.lineWidth = 2.3;
+                b.stroke();
+
+                // Линия 1% Low
+                var lowMs = 1000 / result.currentLow;
+                var lowY = yOf(lowMs);
+                b.setLineDash([5, 5]);
+                b.beginPath();
+                b.moveTo(padL, lowY);
+                b.lineTo(w - padR, lowY);
+                b.strokeStyle = 'rgba(242,242,242,0.38)';
+                b.lineWidth = 1;
+                b.stroke();
+                b.setLineDash([]);
+
+                // Подписи на графике
+                b.font = '10px "JetBrains Mono", Consolas, monospace';
+                b.fillStyle = 'rgba(175,175,175,0.8)';
+                b.textBaseline = 'middle';
+                b.fillText('1% Low: ' + result.currentLow + ' FPS', padL + 6, Math.max(padT + 8, lowY - 8));
+                b.fillStyle = 'rgba(130,130,130,0.75)';
+                b.fillText('время кадра, мс', padL, 13);
+                b.textAlign = 'right';
+                b.fillText(maxMs.toFixed(1) + ' мс', w - padR, 13);
+                b.textAlign = 'left';
+                b.fillText('0 мс', padL, h - 11);
+                b.textAlign = 'right';
+                b.fillText('время →', w - padR, h - 11);
+                b.textAlign = 'left';
+
+                baseReady = true;
             }
-            for (var v = 1; v <= 7; v++) {
-                var gx = padL + (plotW * v) / 8;
-                ctx.beginPath();
-                ctx.moveTo(gx, padT);
-                ctx.lineTo(gx, padT + plotH);
-                ctx.stroke();
-            }
 
-            // График «До» — приглушённый серый
-            ctx.beginPath();
-            for (var i = 0; i < count; i++) {
-                var sx = xOf(i);
-                var sy = yOf(series.stock[i]);
-                if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
-            }
-            ctx.strokeStyle = 'rgba(150,150,150,0.42)';
-            ctx.lineWidth = 1.4;
-            ctx.lineJoin = 'round';
-            ctx.stroke();
-
-            // Текущая линия (смесь стока и буста по ползунку)
-            var current = [];
-            var maxIndex = 0;
-            var maxValue = 0;
-            for (var k = 0; k < count; k++) {
-                var value = series.stock[k] * (1 - mix) + series.boost[k] * mix;
-                current.push(value);
-                if (value > maxValue) { maxValue = value; maxIndex = k; }
-            }
-            ctx.beginPath();
-            ctx.moveTo(xOf(0), yOf(current[0]));
-            for (var j = 1; j < count; j++) ctx.lineTo(xOf(j), yOf(current[j]));
-            ctx.lineTo(xOf(count - 1), padT + plotH);
-            ctx.lineTo(xOf(0), padT + plotH);
-            ctx.closePath();
-            var fill = ctx.createLinearGradient(0, padT, 0, padT + plotH);
-            fill.addColorStop(0, 'rgba(242,242,242,0.24)');
-            fill.addColorStop(1, 'rgba(242,242,242,0)');
-            ctx.fillStyle = fill;
-            ctx.fill();
-
-            ctx.beginPath();
-            ctx.moveTo(xOf(0), yOf(current[0]));
-            for (var m = 1; m < count; m++) ctx.lineTo(xOf(m), yOf(current[m]));
-            ctx.strokeStyle = '#f2f2f2';
-            ctx.lineWidth = 2.3;
-            ctx.lineJoin = 'round';
-            ctx.lineCap = 'round';
-            ctx.shadowColor = 'rgba(242,242,242,0.65)';
-            ctx.shadowBlur = 9;
-            ctx.stroke();
-            ctx.shadowBlur = 0;
-
-            // Линия 1% Low
-            var lowMs = 1000 / result.currentLow;
-            var lowY = yOf(lowMs);
-            ctx.setLineDash([5, 5]);
-            ctx.beginPath();
-            ctx.moveTo(padL, lowY);
-            ctx.lineTo(w - padR, lowY);
-            ctx.strokeStyle = 'rgba(242,242,242,0.38)';
-            ctx.lineWidth = 1;
-            ctx.stroke();
-            ctx.setLineDash([]);
-
-            // Подписи на графике
-            ctx.font = '10px "JetBrains Mono", Consolas, monospace';
-            ctx.fillStyle = 'rgba(175,175,175,0.8)';
-            ctx.textBaseline = 'middle';
-            ctx.fillText('1% Low: ' + result.currentLow + ' FPS', padL + 6, Math.max(padT + 8, lowY - 8));
-            ctx.fillStyle = 'rgba(130,130,130,0.75)';
-            ctx.fillText('время кадра, мс', padL, 13);
-            ctx.textAlign = 'right';
-            ctx.fillText(maxMs.toFixed(1) + ' мс', w - padR, 13);
-            ctx.textAlign = 'left';
-            ctx.fillText('0 мс', padL, h - 11);
-            ctx.textAlign = 'right';
-            ctx.fillText('время →', w - padR, h - 11);
-            ctx.textAlign = 'left';
+            // Быстрый блит статичного слоя
+            ctx.setTransform(1, 0, 0, 1, 0, 0);
+            ctx.clearRect(0, 0, pixelW, pixelH);
+            ctx.drawImage(baseCanvas, 0, 0);
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
             // Анимированная «игла» сканирования и пульс на самом высоком пике
-            if (!reduceMotion && typeof time === 'number') {
+            if (!reduceMotion && typeof time === 'number' && currentLine) {
                 var progress = (time % 4600) / 4600;
                 var idx = Math.min(count - 1, Math.max(0, progress * (count - 1)));
                 var left = Math.floor(idx);
                 var right = Math.min(count - 1, left + 1);
                 var frac = idx - left;
-                var needleMs = current[left] * (1 - frac) + current[right] * frac;
+                var needleMs = currentLine[left] * (1 - frac) + currentLine[right] * frac;
                 var nx = padL + plotW * progress;
                 var ny = yOf(needleMs);
-                var needle = ctx.createLinearGradient(0, padT, 0, padT + plotH);
-                needle.addColorStop(0, 'rgba(242,242,242,0.28)');
-                needle.addColorStop(1, 'rgba(242,242,242,0.02)');
-                ctx.strokeStyle = needle;
+                ctx.strokeStyle = 'rgba(242,242,242,0.2)';
                 ctx.lineWidth = 1;
                 ctx.beginPath();
                 ctx.moveTo(nx, padT);
                 ctx.lineTo(nx, padT + plotH);
                 ctx.stroke();
                 ctx.beginPath();
-                ctx.arc(nx, ny, 4.2, 0, Math.PI * 2);
-                ctx.fillStyle = '#f2f2f2';
-                ctx.shadowColor = 'rgba(242,242,242,0.9)';
-                ctx.shadowBlur = 12;
+                ctx.arc(nx, ny, 6, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(242,242,242,0.2)';
                 ctx.fill();
-                ctx.shadowBlur = 0;
+                ctx.beginPath();
+                ctx.arc(nx, ny, 3.6, 0, Math.PI * 2);
+                ctx.fillStyle = '#f2f2f2';
+                ctx.fill();
 
                 // Пульс на пике
                 var pulse = (Math.sin(time / 260) + 1) / 2;
-                var px = xOf(maxIndex);
-                var py = yOf(current[maxIndex]);
+                var px = xOf(maxIdx);
+                var py = yOf(currentLine[maxIdx]);
                 ctx.beginPath();
                 ctx.arc(px, py, 4 + pulse * 7, 0, Math.PI * 2);
                 ctx.strokeStyle = 'rgba(242,242,242,' + (0.35 - pulse * 0.25).toFixed(3) + ')';
@@ -739,8 +769,13 @@
             }
         };
 
+        var lastFrame = 0;
         var tick = function (time) {
-            drawGraph(time);
+            // Ограничиваем анимацию графика 30 fps — этого достаточно для иглы и пульса
+            if (!lastFrame || time - lastFrame >= 30) {
+                lastFrame = time;
+                drawGraph(time);
+            }
             if (!reduceMotion && sectionVisible) {
                 rafId = window.requestAnimationFrame(tick);
             } else {
@@ -766,6 +801,8 @@
             if (!result) return;
             series = buildFrametimeSeries(result);
             updateTexts();
+            lastFrame = 0;
+            invalidateBase();
             if (reduceMotion) drawGraph(0); else startAnimation();
             if (updateUrl) writeUrl();
         };
@@ -848,8 +885,15 @@
             observer.observe(section);
         }
         window.addEventListener('resize', function () {
+            invalidateBase();
             if (reduceMotion) drawGraph(0);
         });
+        if (document.fonts && document.fonts.ready && typeof document.fonts.ready.then === 'function') {
+            document.fonts.ready.then(function () {
+                invalidateBase();
+                if (reduceMotion) drawGraph(0);
+            }).catch(function () {});
+        }
 
         refresh(false);
     }

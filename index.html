@@ -74,13 +74,11 @@
             background-size: 44px 44px;
         }
 
-        /* Карточки с эффектом матового стекла */
+        /* Карточки с эффектом матового стекла (без backdrop-filter — он сильно нагружает GPU) */
         .glass-card {
-            background: rgba(19, 19, 19, 0.78);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            background: rgba(15, 15, 15, 0.92);
             border: 1px solid rgba(232, 232, 232, 0.14);
-            transition: all 0.25s ease;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s var(--ease-out);
         }
 
         .glass-card:hover {
@@ -127,26 +125,20 @@
             color: #f2f2f2;
         }
 
-        /* Фон Rust (Steam CDN) в меню сайта — монохромный, плавно дрейфует */
+        /* Фон Rust (Steam CDN) в меню сайта — монохромный, статичный (без перерисовки на каждый кадр) */
         header.site-header::before {
             content: "";
             position: absolute;
             inset: 0;
             background:
-                linear-gradient(90deg, rgba(5, 5, 5, 0.94) 0%, rgba(5, 5, 5, 0.72) 45%, rgba(5, 5, 5, 0.92) 100%),
-                url("https://cdn.cloudflare.steamstatic.com/steam/apps/252490/library_hero.jpg") no-repeat;
+                linear-gradient(90deg, rgba(5, 5, 5, 0.94) 0%, rgba(5, 5, 5, 0.76) 45%, rgba(5, 5, 5, 0.92) 100%),
+                url("https://cdn.cloudflare.steamstatic.com/steam/apps/252490/capsule_616x353.jpg") no-repeat;
             background-size: 100% 100%, 135% 135%;
             background-position: 0 0, 50% 42%;
             filter: grayscale(1) contrast(1.12) brightness(0.62);
             opacity: 0.55;
             pointer-events: none;
             z-index: 0;
-            animation: rustHeaderPan 24s ease-in-out infinite alternate;
-            will-change: background-position;
-        }
-        @keyframes rustHeaderPan {
-            from { background-position: 0 0, 36% 30%; }
-            to { background-position: 0 0, 64% 62%; }
         }
         header.site-header > * {
             position: relative;
@@ -170,12 +162,6 @@
             opacity: 0.5;
             pointer-events: none;
             z-index: -1;
-            animation: rustMenuPan 20s ease-in-out infinite alternate;
-            will-change: background-position;
-        }
-        @keyframes rustMenuPan {
-            from { background-position: 0 0, 35% 20%; }
-            to { background-position: 0 0, 65% 70%; }
         }
         #accountDropdown {
             background-image:
@@ -184,9 +170,6 @@
             background-size: cover;
             background-position: center;
             filter: none;
-        }
-        #accountDropdown > button {
-            backdrop-filter: grayscale(1) brightness(0.85);
         }
         @media (prefers-reduced-motion: reduce) {
             header.site-header::before,
@@ -215,8 +198,7 @@
         }
 
         .modal-backdrop {
-            background: rgba(6, 6, 6, 0.86);
-            backdrop-filter: blur(8px);
+            background: rgba(6, 6, 6, 0.93);
         }
 
         /* Кастомный скроллбар */
@@ -249,7 +231,6 @@
                 linear-gradient(to right, rgba(232, 232, 232, 0.045) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(232, 232, 232, 0.045) 1px, transparent 1px);
             background-size: auto, auto, 44px 44px, 44px 44px;
-            background-attachment: fixed;
         }
 
         /* Шапка */
@@ -292,7 +273,7 @@
         .glass-card {
             background:
                 linear-gradient(165deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0) 42%),
-                rgba(19, 19, 19, 0.8);
+                rgba(15, 15, 15, 0.92);
             box-shadow: 0 22px 54px -36px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.045);
             transition:
                 transform 0.35s var(--ease-out),
@@ -425,14 +406,6 @@
                 radial-gradient(ellipse 80% 60% at 16% 10%, rgba(242, 242, 242, 0.06), transparent 62%),
                 radial-gradient(ellipse 70% 55% at 88% 82%, rgba(242, 242, 242, 0.05), transparent 64%);
         }
-        .dota-ambient::before {
-            content: '';
-            position: absolute;
-            inset: -25%;
-            z-index: 3;
-            background: conic-gradient(from 0deg at 50% 50%, transparent 0 70%, rgba(242, 242, 242, 0.05) 82%, transparent 93%);
-            animation: dotaScan 30s linear infinite;
-        }
         .dota-ambient::after {
             content: '';
             position: absolute;
@@ -442,13 +415,11 @@
                 radial-gradient(ellipse at 50% 30%, transparent 0 26%, rgba(5, 5, 5, 0.46) 74%, #050505 100%),
                 linear-gradient(180deg, rgba(5, 5, 5, 0.46) 0%, transparent 22%, transparent 76%, rgba(5, 5, 5, 0.6) 100%);
         }
-
-        /* Вайбовые кадры Rust (Steam CDN): дрейфуют в глубине фона */
+        /* Вайбовые кадры Rust (Steam CDN): статично дрейфуют в глубине фона */
         .ambient-rust-layer {
             position: absolute;
             inset: 0;
             z-index: 1;
-            filter: grayscale(1) contrast(1.12) brightness(0.95);
         }
         .rust-frame {
             position: absolute;
@@ -466,16 +437,14 @@
             -webkit-mask-image: radial-gradient(ellipse at 50% 50%, #000 46%, rgba(0, 0, 0, 0.55) 72%, transparent 98%);
             animation: var(--anim, ambientDriftA) var(--dur, 26s) ease-in-out infinite;
             animation-delay: var(--delay, 0s);
-            will-change: transform;
         }
         .rust-frame::after {
             content: '';
             position: absolute;
             inset: 0;
             background:
-                repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 3px),
-                linear-gradient(160deg, rgba(5, 5, 5, 0.02), rgba(5, 5, 5, 0.36));
-            mix-blend-mode: multiply;
+                repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
+                linear-gradient(160deg, rgba(5, 5, 5, 0.02), rgba(5, 5, 5, 0.42));
         }
         .rust-frame img {
             display: block;
@@ -483,8 +452,6 @@
             height: 100%;
             object-fit: cover;
             filter: grayscale(1) contrast(1.16) brightness(0.95);
-            animation: rustFramePan var(--pan, 18s) ease-in-out infinite alternate;
-            will-change: transform;
         }
         .rust-frame-1 { top: 3%; left: -5%; --w: 440px; --op: 0.4; --anim: ambientDriftA; --dur: 27s; --pan: 19s; }
         .rust-frame-2 { top: 20%; right: -6%; --w: 470px; --op: 0.36; --anim: ambientDriftB; --dur: 31s; --delay: -9s; --pan: 21s; }
@@ -492,6 +459,12 @@
         .rust-frame-4 { bottom: -6%; right: 4%; --w: 450px; --op: 0.34; --anim: ambientDriftD; --dur: 33s; --delay: -5s; --pan: 22s; }
         .rust-frame-5 { top: 44%; left: 30%; --w: 340px; --op: 0.24; --anim: ambientDriftB; --dur: 35s; --delay: -20s; --pan: 16s; }
         .rust-frame-6 { top: 56%; right: 23%; --w: 330px; --op: 0.22; --anim: ambientDriftA; --dur: 32s; --delay: -12s; --pan: 20s; }
+        /* Анимируем только 3 ключевых кадра — остальные остаются статичным фоном (меньше слоёв GPU) */
+        .rust-frame-3,
+        .rust-frame-5,
+        .rust-frame-6 {
+            animation: none;
+        }
 
         /* Герои Dota 2 — парят в анимированном фоне */
         .ambient-hero-layer {
@@ -508,7 +481,6 @@
             background-size: contain;
             filter: grayscale(1) contrast(1.25) brightness(1.02);
             opacity: var(--op, 0.16);
-            will-change: transform;
             animation: var(--anim, dotaFloatA) var(--dur, 22s) ease-in-out infinite;
             animation-delay: var(--delay, 0s);
             mask-image: radial-gradient(circle at 50% 48%, #000 32%, transparent 72%);
@@ -546,6 +518,13 @@
             bottom: 8%; right: 22%; --size: 330px; --op: 0.14; --anim: dotaFloatB; --dur: 30s; --delay: -9s;
             background-image: url('https://cdn.cloudflare.steamstatic.com/apps/dota2/images/dota_react/heroes/queenofpain.png');
         }
+        /* Анимируем 4 главных героя — остальные статичны, чтобы не плодить десятки слоёв */
+        .dota-sigil[data-hero="rubick"],
+        .dota-sigil[data-hero="phantom-assassin"],
+        .dota-sigil[data-hero="pudge"],
+        .dota-sigil[data-hero="queenofpain"] {
+            animation: none;
+        }
 
         /* Плавающие искры */
         .ember {
@@ -563,9 +542,6 @@
             animation-delay: var(--delay, 0s);
         }
 
-        @keyframes dotaScan {
-            to { transform: rotate(360deg); }
-        }
         @keyframes dotaFloatA {
             0%, 100% { transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
             50% { transform: translate3d(-18px, -26px, 0) scale(1.04) rotate(-1.5deg); }
@@ -594,10 +570,6 @@
             0%, 100% { transform: translate3d(0, 0, 0) rotate(1.2deg) scale(1.02); }
             50% { transform: translate3d(-28px, -34px, 0) rotate(-1.4deg) scale(1.07); }
         }
-        @keyframes rustFramePan {
-            from { transform: scale(1.03) translate3d(0, 0, 0); }
-            to { transform: scale(1.14) translate3d(-3%, 2%, 0); }
-        }
         @keyframes emberRise {
             0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
             12% { opacity: 0.7; }
@@ -623,11 +595,6 @@
         }
         .glass-card:hover::after {
             opacity: 1;
-            animation: cardSheen 2.2s var(--ease-out) infinite;
-        }
-        @keyframes cardSheen {
-            0% { background-position: 140% 0; }
-            100% { background-position: -60% 0; }
         }
 
         .popular-card::before {
@@ -637,11 +604,7 @@
             border-radius: inherit;
             border: 1px solid rgba(242, 242, 242, 0.36);
             pointer-events: none;
-            animation: crownRing 4.2s ease-in-out infinite;
-        }
-        @keyframes crownRing {
-            0%, 100% { opacity: 0.3; transform: scale(1); }
-            50% { opacity: 0.9; transform: scale(1.012); }
+            opacity: 0.7;
         }
 
         .heading-anim {
@@ -650,19 +613,16 @@
         .heading-anim::after {
             content: '';
             display: block;
-            width: 72px;
+            width: 112px;
             height: 2px;
             margin: 14px auto 0;
             border-radius: 2px;
             background: linear-gradient(90deg, transparent, #f2f2f2, transparent);
-            animation: linePulse 3.8s ease-in-out infinite;
+            transform-origin: center;
         }
         .heading-anim.heading-left::after {
             margin-left: 0;
-        }
-        @keyframes linePulse {
-            0%, 100% { width: 52px; opacity: 0.45; }
-            50% { width: 112px; opacity: 1; }
+            transform-origin: left center;
         }
 
         #benefits .glass-card > div:first-child {
@@ -690,44 +650,26 @@
             transform: translateX(4px);
         }
 
-        .calc-preset-btn.active-preset {
-            animation: presetGlow 3.2s ease-in-out infinite;
-        }
-        @keyframes presetGlow {
-            0%, 100% { box-shadow: 0 0 20px -3px rgba(242, 242, 242, 0.28); }
-            50% { box-shadow: 0 0 30px -2px rgba(242, 242, 242, 0.5); }
-        }
-
-        .telemetry-panel {
-            animation: softFloat 7s ease-in-out infinite;
-        }
-        @keyframes softFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-6px); }
-        }
-
-        /* Появление блоков при прокрутке: отдельные варианты для блоков */
+        /* Появление блоков при прокрутке: только opacity/translate/scale — без тяжёлого blur */
         html.motion-ready .reveal {
             opacity: 0;
             transition:
-                opacity 0.85s var(--ease-out),
-                translate 0.85s var(--ease-out),
-                scale 0.85s var(--ease-out),
-                filter 0.85s var(--ease-out),
-                rotate 0.85s var(--ease-out);
+                opacity 0.7s var(--ease-out),
+                translate 0.7s var(--ease-out),
+                scale 0.7s var(--ease-out),
+                rotate 0.7s var(--ease-out);
             transition-delay: var(--reveal-delay, 0ms);
         }
-        html.motion-ready .reveal-up { translate: 0 28px; }
-        html.motion-ready .reveal-left { translate: -40px 0; }
-        html.motion-ready .reveal-right { translate: 40px 0; }
-        html.motion-ready .reveal-zoom { scale: 0.92; translate: 0 12px; }
-        html.motion-ready .reveal-blur { filter: blur(10px); translate: 0 16px; }
-        html.motion-ready .reveal-flip { rotate: -1.4deg; scale: 0.96; translate: 0 24px; }
+        html.motion-ready .reveal-up { translate: 0 24px; }
+        html.motion-ready .reveal-left { translate: -32px 0; }
+        html.motion-ready .reveal-right { translate: 32px 0; }
+        html.motion-ready .reveal-zoom { scale: 0.94; translate: 0 12px; }
+        html.motion-ready .reveal-blur { translate: 0 16px; }
+        html.motion-ready .reveal-flip { rotate: -1.4deg; translate: 0 20px; }
         html.motion-ready .reveal.in {
             opacity: 1;
             translate: 0 0;
             scale: 1;
-            filter: blur(0);
             rotate: 0deg;
         }
 
@@ -772,22 +714,22 @@
         <!-- Вайбовые кадры Rust (Steam CDN) -->
         <div class="ambient-rust-layer">
             <figure class="rust-frame rust-frame-1">
-                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_271feae67943bdc141c1249aba116349397e9ba9.1920x1080.jpg?t=1781536981" alt="" loading="eager" decoding="async">
+                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_271feae67943bdc141c1249aba116349397e9ba9.600x338.jpg?t=1781536981" alt="" loading="eager" decoding="async">
             </figure>
             <figure class="rust-frame rust-frame-2">
-                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_e825b087b95e51c3534383cfd75ad6e8038147c3.1920x1080.jpg?t=1781536981" alt="" loading="lazy" decoding="async">
+                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_e825b087b95e51c3534383cfd75ad6e8038147c3.600x338.jpg?t=1781536981" alt="" loading="lazy" decoding="async">
             </figure>
             <figure class="rust-frame rust-frame-3">
-                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_1c2d0d1eefee54f0c67626c74eb21699bbb0ef52.1920x1080.jpg?t=1781536981" alt="" loading="lazy" decoding="async">
+                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_1c2d0d1eefee54f0c67626c74eb21699bbb0ef52.600x338.jpg?t=1781536981" alt="" loading="lazy" decoding="async">
             </figure>
             <figure class="rust-frame rust-frame-4">
-                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_0e646f1a70e5cb8eed00efef8adb9579d40d5b2e.1920x1080.jpg?t=1781536981" alt="" loading="lazy" decoding="async">
+                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_0e646f1a70e5cb8eed00efef8adb9579d40d5b2e.600x338.jpg?t=1781536981" alt="" loading="lazy" decoding="async">
             </figure>
             <figure class="rust-frame rust-frame-5">
-                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_d0fdacaeef5a28a7cee525fd73376adfe083c964.1920x1080.jpg?t=1781536981" alt="" loading="lazy" decoding="async">
+                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_d0fdacaeef5a28a7cee525fd73376adfe083c964.600x338.jpg?t=1781536981" alt="" loading="lazy" decoding="async">
             </figure>
             <figure class="rust-frame rust-frame-6">
-                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_bbf6c96e490326ec877ae548cb148e53516b5f83.1920x1080.jpg?t=1781536981" alt="" loading="lazy" decoding="async">
+                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252490/ss_bbf6c96e490326ec877ae548cb148e53516b5f83.600x338.jpg?t=1781536981" alt="" loading="lazy" decoding="async">
             </figure>
         </div>
         <!-- Герои Dota 2 -->
@@ -813,20 +755,17 @@
         <span class="ember" style="--x: 94%; --dur: 27s; --delay: -21s; --drift: -24px"></span>
     </div>
 
-    <!-- ==================== FX-СЛОЙ: АВРОРА, СВЕТОВОЙ ЛУЧ, ЧАСТИЦЫ, КУРСОР-ПРОЖЕКТОР ==================== -->
+    <!-- ==================== FX-СЛОЙ: АВРОРА, ЧАСТИЦЫ, КУРСОР-ПРОЖЕКТОР ==================== -->
     <div class="fx-aurora" aria-hidden="true">
         <span class="fx-blob fx-blob-1"></span>
         <span class="fx-blob fx-blob-2"></span>
         <span class="fx-blob fx-blob-3"></span>
-        <span class="fx-blob fx-blob-4"></span>
-        <span class="fx-beam"></span>
     </div>
     <canvas class="fx-particles" id="fxParticles" aria-hidden="true"></canvas>
-    <div class="fx-noise" aria-hidden="true"></div>
     <div class="fx-spotlight" id="fxSpotlight" aria-hidden="true"></div>
 
     <!-- ==================== ШАПКА САЙТА ==================== -->
-    <header class="site-header sticky top-0 z-40 border-b border-neonGreen/15 bg-bgDark/85 backdrop-blur-md">
+    <header class="site-header sticky top-0 z-40 border-b border-neonGreen/15 bg-bgDark/95">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
             
             <!-- Логотип (5 быстрых кликов открывают закрытую админ-панель) -->
@@ -906,8 +845,8 @@
         <div class="fx-hero-orb" aria-hidden="true"></div>
         <div class="fx-hero-floor" aria-hidden="true"></div>
         <div class="fx-hero-scan" aria-hidden="true"></div>
-        <!-- Фоновое неоновое свечение -->
-        <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[560px] h-[320px] bg-neonGreen/10 blur-[130px] rounded-full pointer-events-none"></div>
+        <!-- Фоновое неоновое свечение (лёгкий радиальный градиент вместо blur-фильтра) -->
+        <div class="fx-glow absolute top-10 left-1/2 -translate-x-1/2 w-[560px] h-[320px] pointer-events-none" aria-hidden="true"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -1237,8 +1176,8 @@
     <!-- ==================== КАЛЬКУЛЯТОР ПРИРОСТА ДЛЯ ВАШЕГО ПК ==================== -->
     <section id="pc-calculator" class="py-16 sm:py-24 border-t border-neonGreen/10 relative overflow-hidden">
         <!-- Неоновые фоновые градиенты -->
-        <div class="absolute top-1/4 -left-48 w-96 h-96 bg-neonGreen/5 blur-[120px] rounded-full pointer-events-none"></div>
-        <div class="absolute bottom-1/4 -right-48 w-96 h-96 bg-gray-300/5 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="fx-glow absolute top-1/4 -left-48 w-96 h-96 pointer-events-none" aria-hidden="true"></div>
+        <div class="fx-glow absolute bottom-1/4 -right-48 w-96 h-96 pointer-events-none" aria-hidden="true"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <!-- Заголовок секции -->
@@ -1744,7 +1683,7 @@
 
     <!-- ==================== ИНТЕРАКТИВНЫЙ СИМУЛЯТОР БУСТА ==================== -->
     <section id="boost-simulator" class="py-16 sm:py-24 border-t border-neonGreen/10 relative overflow-hidden">
-        <div class="absolute top-1/3 -right-48 w-96 h-96 bg-neonGreen/5 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="fx-glow absolute top-1/3 -right-48 w-96 h-96 pointer-events-none" aria-hidden="true"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-10">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neonGreen/10 border border-neonGreen/25 text-neonGreen font-mono text-xs uppercase tracking-wider mb-3">
@@ -2019,7 +1958,7 @@
     <section id="key-activation" class="py-16 sm:py-24 border-t border-neonGreen/10 bg-bgCard/50">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="glass-card rounded-2xl p-6 sm:p-10 border border-neonGreen/30 relative overflow-hidden">
-                <div class="absolute -right-16 -top-16 w-48 h-48 bg-neonGreen/10 blur-3xl rounded-full pointer-events-none"></div>
+                <div class="fx-glow absolute -right-16 -top-16 w-48 h-48 pointer-events-none" aria-hidden="true"></div>
 
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
                     <div>
@@ -2058,7 +1997,7 @@
 
     <!-- ==================== ТУР ПО ПРИЛОЖЕНИЮ ==================== -->
     <section id="app-tour" class="py-16 sm:py-24 border-t border-neonGreen/10 relative overflow-hidden">
-        <div class="absolute top-1/4 -left-48 w-96 h-96 bg-neonGreen/5 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="fx-glow absolute top-1/4 -left-48 w-96 h-96 pointer-events-none" aria-hidden="true"></div>
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-10">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neonGreen/10 border border-neonGreen/25 text-neonGreen font-mono text-xs uppercase tracking-wider mb-3">
@@ -2275,7 +2214,7 @@ client.censor.0.gorepref 1</div>
 
     <!-- ==================== КВИЗ: СКОЛЬКО FPS ТЫ ТЕРЯЕШЬ? ==================== -->
     <section id="fps-quiz" class="py-16 sm:py-24 border-t border-neonGreen/10 relative overflow-hidden">
-        <div class="absolute bottom-1/4 -right-48 w-96 h-96 bg-neonGreen/5 blur-[120px] rounded-full pointer-events-none"></div>
+        <div class="fx-glow absolute bottom-1/4 -right-48 w-96 h-96 pointer-events-none" aria-hidden="true"></div>
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="text-center max-w-3xl mx-auto mb-10">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-neonGreen/10 border border-neonGreen/25 text-neonGreen font-mono text-xs uppercase tracking-wider mb-3">
@@ -4196,13 +4135,25 @@ client.censor.0.gorepref 1</div>
         (function initScrollProgress() {
             const bar = document.getElementById('scrollProgress');
             if (!bar) return;
-            const update = () => {
-                const max = document.documentElement.scrollHeight - window.innerHeight;
-                const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+            let max = 1;
+            let ticking = false;
+            const measure = () => {
+                max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+            };
+            const paint = () => {
+                ticking = false;
+                const ratio = Math.min(1, Math.max(0, window.scrollY / max));
                 bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
             };
+            const update = () => {
+                if (ticking) return;
+                ticking = true;
+                window.requestAnimationFrame(paint);
+            };
+            measure();
             window.addEventListener('scroll', update, { passive: true });
-            window.addEventListener('resize', update);
+            window.addEventListener('resize', () => { measure(); update(); }, { passive: true });
+            window.addEventListener('load', () => { measure(); update(); });
             update();
         })();
 

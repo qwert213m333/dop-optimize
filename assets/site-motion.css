@@ -1,14 +1,11 @@
 /* ============================================================================
-   Dop opti — Motion v4
-   Живые фоны, аврора, частицы, бегущая строка, свечение курсора,
-   микроанимации карточек и 3D-отклик. Монохром, уважение prefers-reduced-motion.
+   Dop opti — Motion v4.1 (performance edition)
+   Лёгкие живые фоны: аврора без blur/mix-blend, частицы на canvas (30 fps),
+   бегущая строка, аккуратные появления и 3D-отклик карточек.
+   Только композитные свойства (transform/opacity), без backdrop-filter,
+   без постоянных перерисовок box-shadow/background-position.
+   Монохром, уважение prefers-reduced-motion.
    ========================================================================== */
-
-@property --fx-angle {
-    syntax: '<angle>';
-    inherits: false;
-    initial-value: 0deg;
-}
 
 :root {
     --fx-ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -25,7 +22,7 @@ body {
     background-color: #050505;
 }
 
-/* Расширенный фон с мягкими световыми пятнами и постоянной сеткой */
+/* Расширенный фон с мягкими световыми пятнами и постоянной сеткой (без fixed — не перерисовывается при скролле) */
 body.cyber-grid {
     background-color: #050505;
     background-image:
@@ -35,7 +32,6 @@ body.cyber-grid {
         linear-gradient(to right, rgba(232, 232, 232, 0.042) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(232, 232, 232, 0.042) 1px, transparent 1px);
     background-size: auto, auto, auto, 44px 44px, 44px 44px;
-    background-attachment: fixed;
 }
 
 ::selection {
@@ -59,6 +55,12 @@ body.cyber-grid {
     background: linear-gradient(180deg, #777777, #383838);
 }
 
+/* Мягкое свечение-пятно вместо тяжёлого filter: blur(...) */
+.fx-glow {
+    background: radial-gradient(closest-side, rgba(242, 242, 242, 0.13), rgba(242, 242, 242, 0.04) 46%, transparent 72%);
+    pointer-events: none;
+}
+
 /* ==================== СЛОЙ ФОНОВЫХ ЭФФЕКТОВ ==================== */
 
 .fx-aurora {
@@ -69,13 +71,11 @@ body.cyber-grid {
     pointer-events: none;
 }
 
+/* Радиальные градиенты уже мягкие — filter: blur и mix-blend-mode не нужны */
 .fx-blob {
     position: absolute;
     border-radius: 50%;
-    filter: blur(84px);
     opacity: 0.9;
-    mix-blend-mode: screen;
-    will-change: transform;
 }
 
 .fx-blob-1 {
@@ -86,7 +86,7 @@ body.cyber-grid {
     min-width: 420px;
     min-height: 420px;
     background: radial-gradient(circle at 40% 40%, rgba(242, 242, 242, 0.13), rgba(242, 242, 242, 0.035) 52%, transparent 70%);
-    animation: fxAurora1 26s ease-in-out infinite alternate;
+    animation: fxAurora1 34s ease-in-out infinite alternate;
 }
 
 .fx-blob-2 {
@@ -97,7 +97,7 @@ body.cyber-grid {
     min-width: 380px;
     min-height: 380px;
     background: radial-gradient(circle at 60% 40%, rgba(242, 242, 242, 0.105), rgba(242, 242, 242, 0.025) 54%, transparent 70%);
-    animation: fxAurora2 34s ease-in-out infinite alternate;
+    animation: fxAurora2 42s ease-in-out infinite alternate;
 }
 
 .fx-blob-3 {
@@ -108,68 +108,23 @@ body.cyber-grid {
     min-width: 280px;
     min-height: 280px;
     background: radial-gradient(circle at 50% 50%, rgba(242, 242, 242, 0.07), rgba(242, 242, 242, 0.02) 50%, transparent 68%);
-    filter: blur(110px);
-    animation: fxAurora3 40s ease-in-out infinite alternate-reverse;
-}
-
-.fx-blob-4 {
-    top: 6%;
-    left: 4%;
-    width: 30vw;
-    height: 30vw;
-    min-width: 240px;
-    min-height: 240px;
-    background: radial-gradient(circle at 50% 50%, rgba(242, 242, 242, 0.08), transparent 66%);
-    filter: blur(96px);
-    animation: fxAurora4 30s ease-in-out infinite alternate;
+    animation: fxAurora3 48s ease-in-out infinite alternate-reverse;
 }
 
 @keyframes fxAurora1 {
-    from { transform: translate3d(-6%, -4%, 0) scale(1) rotate(0deg); }
-    to { transform: translate3d(9%, 11%, 0) scale(1.18) rotate(28deg); }
+    from { transform: translate3d(-6%, -4%, 0) scale(1); }
+    to { transform: translate3d(9%, 11%, 0) scale(1.14); }
 }
 @keyframes fxAurora2 {
-    from { transform: translate3d(0, 0, 0) scale(1.05) rotate(0deg); }
-    to { transform: translate3d(10%, -9%, 0) scale(0.92) rotate(-24deg); }
+    from { transform: translate3d(0, 0, 0) scale(1.04); }
+    to { transform: translate3d(10%, -9%, 0) scale(0.94); }
 }
 @keyframes fxAurora3 {
-    from { transform: translate3d(-10%, 4%, 0) scale(0.95); }
-    to { transform: translate3d(12%, -10%, 0) scale(1.22); }
-}
-@keyframes fxAurora4 {
-    from { transform: translate3d(0, 0, 0) scale(1); }
-    to { transform: translate3d(14%, 12%, 0) scale(1.26); }
+    from { transform: translate3d(-8%, 4%, 0) scale(0.96); }
+    to { transform: translate3d(10%, -8%, 0) scale(1.16); }
 }
 
-/* Вращающийся световой луч */
-.fx-beam {
-    position: absolute;
-    inset: -70%;
-    z-index: 0;
-    pointer-events: none;
-    background: conic-gradient(
-        from 0deg at 50% 50%,
-        transparent 0deg,
-        rgba(242, 242, 242, 0.055) 22deg,
-        transparent 48deg,
-        transparent 128deg,
-        rgba(242, 242, 242, 0.04) 150deg,
-        transparent 178deg,
-        transparent 266deg,
-        rgba(242, 242, 242, 0.05) 298deg,
-        transparent 330deg,
-        transparent 360deg
-    );
-    opacity: 0.9;
-    animation: fxSpin 46s linear infinite;
-    will-change: transform;
-}
-
-@keyframes fxSpin {
-    to { transform: rotate(360deg); }
-}
-
-/* Частицы (рисуются в canvas) */
+/* Частицы (рисуются в canvas с пониженным DPR и 30 fps) */
 .fx-particles {
     position: fixed;
     inset: 0;
@@ -177,21 +132,10 @@ body.cyber-grid {
     width: 100%;
     height: 100%;
     pointer-events: none;
+    contain: strict;
 }
 
-/* Плёночное зерно */
-.fx-noise {
-    position: fixed;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
-    opacity: 0.055;
-    mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 180px 180px;
-}
-
-/* Прожектор, следующий за курсором */
+/* Прожектор, следующий за курсором (обычный градиент, без mix-blend-mode) */
 .fx-spotlight {
     position: fixed;
     left: 0;
@@ -202,10 +146,9 @@ body.cyber-grid {
     margin: -340px 0 0 -340px;
     border-radius: 50%;
     pointer-events: none;
-    background: radial-gradient(circle, rgba(242, 242, 242, 0.09) 0%, rgba(242, 242, 242, 0.035) 32%, transparent 66%);
-    mix-blend-mode: screen;
+    background: radial-gradient(circle, rgba(242, 242, 242, 0.075) 0%, rgba(242, 242, 242, 0.03) 32%, transparent 66%);
     opacity: 0;
-    transition: opacity 0.55s ease;
+    transition: opacity 0.4s ease;
     will-change: transform;
     transform: translate3d(-9999px, -9999px, 0);
 }
@@ -214,22 +157,22 @@ body.cyber-grid {
 }
 
 @media (hover: none), (pointer: coarse) {
-    .fx-spotlight {
+    .fx-spotlight,
+    .fx-particles {
         display: none;
     }
 }
 
 /* ==================== ШАПКА ==================== */
 
+/* Без backdrop-filter: при скролле не размываем содержимое под шапкой каждый кадр */
 .site-header {
-    transition: background-color 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 .site-header.is-scrolled {
-    background-color: rgba(5, 5, 5, 0.9);
+    background-color: rgba(5, 5, 5, 0.97);
     border-bottom-color: rgba(242, 242, 242, 0.15);
     box-shadow: 0 24px 60px -34px rgba(0, 0, 0, 1), inset 0 -1px 0 rgba(242, 242, 242, 0.05);
-    -webkit-backdrop-filter: blur(22px) saturate(1.2);
-    backdrop-filter: blur(22px) saturate(1.2);
 }
 
 #scrollProgress {
@@ -304,6 +247,7 @@ header.site-header nav > a::after {
     isolation: isolate;
 }
 
+/* Статичное мягкое свечение вместо вращающегося blur-орба */
 .fx-hero-orb {
     position: absolute;
     top: -160px;
@@ -314,25 +258,11 @@ header.site-header nav > a::after {
     margin-left: -300px;
     border-radius: 50%;
     pointer-events: none;
-    background: conic-gradient(
-        from 0deg,
-        rgba(242, 242, 242, 0) 0deg,
-        rgba(242, 242, 242, 0.17) 84deg,
-        rgba(242, 242, 242, 0) 178deg,
-        rgba(242, 242, 242, 0.12) 268deg,
-        rgba(242, 242, 242, 0) 360deg
-    );
-    filter: blur(58px);
-    opacity: 0.85;
-    animation: fxOrbSpin 24s linear infinite;
-    will-change: transform;
+    background: radial-gradient(circle at 50% 50%, rgba(242, 242, 242, 0.16), rgba(242, 242, 242, 0.055) 42%, transparent 68%);
+    opacity: 0.9;
 }
 
-@keyframes fxOrbSpin {
-    to { transform: rotate(360deg); }
-}
-
-/* Перспективная сетка-пол внизу hero */
+/* Перспективная сетка-пол внизу hero: один композитный transform-слой */
 .fx-hero-floor {
     position: absolute;
     right: -22%;
@@ -349,8 +279,8 @@ header.site-header nav > a::after {
     transform-origin: 50% 100%;
     -webkit-mask-image: radial-gradient(ellipse 58% 76% at 50% 46%, #000 8%, rgba(0, 0, 0, 0.6) 46%, transparent 78%);
     mask-image: radial-gradient(ellipse 58% 76% at 50% 46%, #000 8%, rgba(0, 0, 0, 0.6) 46%, transparent 78%);
-    opacity: 0.62;
-    animation: fxFloorMove 7.5s linear infinite;
+    opacity: 0.58;
+    animation: fxFloorMove 8.5s linear infinite;
     will-change: transform;
 }
 
@@ -359,7 +289,7 @@ header.site-header nav > a::after {
     to { transform: perspective(560px) rotateX(64deg) translateY(68px); }
 }
 
-/* Световой скан, проходящий по hero */
+/* Мягкий световой скан, проходящий по hero (без mix-blend-mode) */
 .fx-hero-scan {
     position: absolute;
     top: 0;
@@ -368,11 +298,10 @@ header.site-header nav > a::after {
     z-index: 0;
     height: 190px;
     pointer-events: none;
-    background: linear-gradient(180deg, transparent 0%, rgba(242, 242, 242, 0.05) 34%, rgba(242, 242, 242, 0.13) 50%, rgba(242, 242, 242, 0.05) 66%, transparent 100%);
-    mix-blend-mode: screen;
+    background: linear-gradient(180deg, transparent 0%, rgba(242, 242, 242, 0.035) 34%, rgba(242, 242, 242, 0.08) 50%, rgba(242, 242, 242, 0.035) 66%, transparent 100%);
     opacity: 0;
     transform: translateY(-220px);
-    animation: fxHeroScan 8.5s linear infinite;
+    animation: fxHeroScan 9.5s linear infinite;
     will-change: transform;
 }
 
@@ -383,28 +312,28 @@ header.site-header nav > a::after {
     100% { transform: translateY(100vh); opacity: 0; }
 }
 
-/* Заголовок hero: каскадное появление и переливающийся градиент */
+/* Заголовок hero: каскадное появление (без filter: blur) и статичный градиент */
 .fx-hero-title {
-    animation: fxHeroRise 0.95s var(--fx-ease) 0.18s backwards;
+    animation: fxHeroRise 0.85s var(--fx-ease) 0.18s backwards;
     text-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
 }
 
 #hero .grid > div:first-child > * {
-    animation: fxHeroRise 0.9s var(--fx-ease) backwards;
+    animation: fxHeroRise 0.8s var(--fx-ease) backwards;
 }
 #hero .grid > div:first-child > *:nth-child(1) { animation-delay: 0.06s; }
-#hero .grid > div:first-child > *:nth-child(2) { animation-delay: 0.16s; }
-#hero .grid > div:first-child > *:nth-child(3) { animation-delay: 0.26s; }
-#hero .grid > div:first-child > *:nth-child(4) { animation-delay: 0.36s; }
-#hero .grid > div:first-child > *:nth-child(5) { animation-delay: 0.46s; }
+#hero .grid > div:first-child > *:nth-child(2) { animation-delay: 0.14s; }
+#hero .grid > div:first-child > *:nth-child(3) { animation-delay: 0.22s; }
+#hero .grid > div:first-child > *:nth-child(4) { animation-delay: 0.3s; }
+#hero .grid > div:first-child > *:nth-child(5) { animation-delay: 0.38s; }
 
 #hero .telemetry-panel {
     animation:
-        fxHeroRise 0.95s var(--fx-ease) 0.3s backwards,
-        fxPanelFloat 7s ease-in-out 1.4s infinite;
+        fxHeroRise 0.85s var(--fx-ease) 0.3s backwards,
+        fxPanelFloat 8s ease-in-out 1.4s infinite;
 }
 
-/* Тонкий вращающийся световой кант вокруг телеметрии */
+/* Тонкий световой кант вокруг телеметрии (статичный conic-градиент, без перерисовки каждый кадр) */
 .telemetry-panel::before {
     content: '';
     position: absolute;
@@ -414,7 +343,7 @@ header.site-header nav > a::after {
     border-radius: inherit;
     pointer-events: none;
     background: conic-gradient(
-        from var(--fx-angle),
+        from 140deg,
         transparent 0deg,
         rgba(255, 255, 255, 0.9) 34deg,
         rgba(242, 242, 242, 0.2) 82deg,
@@ -429,12 +358,11 @@ header.site-header nav > a::after {
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     opacity: 0.55;
-    animation: fxCrownAngle 9s linear infinite;
 }
 
 @keyframes fxHeroRise {
-    from { opacity: 0; translate: 0 28px; filter: blur(7px); }
-    to { opacity: 1; translate: 0 0; filter: blur(0); }
+    from { opacity: 0; translate: 0 22px; }
+    to { opacity: 1; translate: 0 0; }
 }
 @keyframes fxPanelFloat {
     0%, 100% { transform: translateY(0); }
@@ -442,30 +370,24 @@ header.site-header nav > a::after {
 }
 
 .fx-shimmer-text {
-    background-image: linear-gradient(100deg, #bdbdbd 0%, #ffffff 22%, #8f8f8f 42%, #ffffff 60%, #cfcfcf 80%, #ffffff 100%);
-    background-size: 230% 100%;
+    background-image: linear-gradient(100deg, #bdbdbd 0%, #ffffff 24%, #9a9a9a 46%, #ffffff 66%, #d2d2d2 84%, #ffffff 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
     -webkit-text-fill-color: transparent;
-    animation: fxShimmer 5.5s linear infinite;
 }
 
-@keyframes fxShimmer {
-    to { background-position: -230% 0; }
-}
-
-/* Основная CTA-кнопка в hero: автоматический блик */
+/* Основная CTA-кнопка в hero: автоматический блик (только transform) */
 #hero .btn-cyber::after {
-    animation: fxBtnSweep 5.4s var(--fx-ease) infinite;
+    animation: fxBtnSweep 5.8s var(--fx-ease) infinite;
 }
 #hero .btn-cyber:hover::after {
     animation: none;
     left: 130%;
 }
 @keyframes fxBtnSweep {
-    0%, 70% { left: -65%; }
-    100% { left: 130%; }
+    0%, 68% { transform: translateX(0) skewX(-18deg); }
+    100% { transform: translateX(540%) skewX(-18deg); }
 }
 
 /* Подсказка «листай вниз» */
@@ -509,6 +431,13 @@ header.site-header nav > a::after {
     }
 }
 
+/* Пауза декоративных анимаций hero, когда секция вне экрана */
+#hero.fx-paused .fx-hero-floor,
+#hero.fx-paused .fx-hero-scan,
+#hero.fx-paused .telemetry-panel {
+    animation-play-state: paused !important;
+}
+
 /* ==================== БЕГУЩАЯ СТРОКА ==================== */
 
 .fx-marquee {
@@ -537,7 +466,8 @@ header.site-header nav > a::after {
     animation: fxMarquee 46s linear infinite;
     will-change: transform;
 }
-.fx-marquee:hover .fx-marquee-track {
+.fx-marquee:hover .fx-marquee-track,
+.fx-marquee.is-paused .fx-marquee-track {
     animation-play-state: paused;
 }
 .fx-marquee-group {
@@ -588,7 +518,7 @@ body > section[id] {
     scroll-margin-top: 86px;
 }
 
-/* Анимированная световая линия по верхней границе секций */
+/* Статичная световая линия по верхней границе секций (без перерисовки background-position) */
 body > section[id]::before {
     content: '';
     position: absolute;
@@ -598,15 +528,8 @@ body > section[id]::before {
     z-index: 11;
     height: 1px;
     pointer-events: none;
-    background: linear-gradient(90deg, transparent 0%, rgba(242, 242, 242, 0.5) 38%, #ffffff 50%, rgba(242, 242, 242, 0.5) 62%, transparent 100%);
-    background-size: 220% 100%;
-    opacity: 0.55;
-    animation: fxTopLine 9s linear infinite;
-}
-
-@keyframes fxTopLine {
-    from { background-position: 220% 0; }
-    to { background-position: -220% 0; }
+    background: linear-gradient(90deg, transparent 0%, rgba(242, 242, 242, 0.35) 30%, rgba(255, 255, 255, 0.65) 50%, rgba(242, 242, 242, 0.35) 70%, transparent 100%);
+    opacity: 0.5;
 }
 
 #benefits,
@@ -652,30 +575,17 @@ body > section .font-mono.uppercase.tracking-widest {
     text-shadow: 0 0 18px rgba(242, 242, 242, 0.4);
 }
 
-/* ==================== КАРТОЧКИ: 3D-ОТКЛИК И ПОДСВЕТКА ==================== */
-
-.glass-card {
-    will-change: transform;
-}
-
-#benefits .glass-card.fx-tilt {
-    background:
-        radial-gradient(260px circle at var(--fx-mx, 50%) var(--fx-my, 50%), rgba(242, 242, 242, 0.11), transparent 68%),
-        linear-gradient(165deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0) 42%),
-        rgba(19, 19, 19, 0.82);
-}
+/* ==================== КАРТОЧКИ: 3D-ОТКЛИК ==================== */
 
 .fx-tilt {
     transition:
-        transform 0.3s var(--fx-ease),
+        transform 0.28s var(--fx-ease),
         border-color 0.3s ease,
-        box-shadow 0.35s ease,
-        background 0.3s ease;
-    transform-style: preserve-3d;
+        box-shadow 0.35s ease;
 }
 
 section .fx-tilt:hover {
-    transform: perspective(1000px) rotateX(var(--fx-rx, 0deg)) rotateY(var(--fx-ry, 0deg)) translateY(-4px) scale(1.006);
+    transform: perspective(1000px) rotateX(var(--fx-rx, 0deg)) rotateY(var(--fx-ry, 0deg)) translateY(-3px);
     border-color: rgba(242, 242, 242, 0.4);
     box-shadow:
         0 34px 74px -38px rgba(0, 0, 0, 0.98),
@@ -683,7 +593,7 @@ section .fx-tilt:hover {
         inset 0 1px 0 rgba(255, 255, 255, 0.09);
 }
 
-/* Вращающийся световой кант у популярного тарифа */
+/* Статичный conic-кант у популярного тарифа (без анимации кастомного свойства) */
 .popular-card::before {
     content: '';
     position: absolute;
@@ -693,7 +603,7 @@ section .fx-tilt:hover {
     border-radius: inherit;
     pointer-events: none;
     background: conic-gradient(
-        from var(--fx-angle),
+        from 140deg,
         transparent 0deg,
         rgba(255, 255, 255, 0.95) 38deg,
         rgba(242, 242, 242, 0.12) 92deg,
@@ -707,12 +617,8 @@ section .fx-tilt:hover {
     mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
     mask-composite: exclude;
-    opacity: 0.85;
-    animation: fxCrownAngle 7.5s linear infinite;
-}
-
-@keyframes fxCrownAngle {
-    to { --fx-angle: 360deg; }
+    opacity: 0.8;
+    animation: none;
 }
 
 /* ==================== FAQ ==================== */
@@ -720,15 +626,8 @@ section .fx-tilt:hover {
 .faq-item {
     border-radius: 16px;
 }
-.faq-item.open {
-    animation: fxFaqGlow 3.4s ease-in-out infinite;
-}
-@keyframes fxFaqGlow {
-    0%, 100% { box-shadow: 0 0 0 1px rgba(242, 242, 242, 0.08), 0 22px 48px -34px rgba(242, 242, 242, 0.35); }
-    50% { box-shadow: 0 0 0 1px rgba(242, 242, 242, 0.18), 0 26px 60px -30px rgba(242, 242, 242, 0.55); }
-}
 .faq-item > div:not(.hidden) {
-    animation: fxFaqOpen 0.35s var(--fx-ease);
+    animation: fxFaqOpen 0.32s var(--fx-ease);
 }
 @keyframes fxFaqOpen {
     from { opacity: 0; translate: 0 -7px; }
@@ -736,22 +635,6 @@ section .fx-tilt:hover {
 }
 
 /* ==================== СИМУЛЯТОР, ТУР, КАТАЛОГ, КВИЗ ==================== */
-
-.sim-slider-box {
-    animation: fxSliderPulse 4.6s ease-in-out infinite;
-}
-@keyframes fxSliderPulse {
-    0%, 100% { box-shadow: 0 0 34px -18px rgba(242, 242, 242, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.05); }
-    50% { box-shadow: 0 0 52px -14px rgba(242, 242, 242, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.09); }
-}
-
-.sim-mix-percent {
-    animation: fxBadgePulse 2.8s ease-in-out infinite;
-}
-@keyframes fxBadgePulse {
-    0%, 100% { box-shadow: 0 0 16px rgba(242, 242, 242, 0.3); }
-    50% { box-shadow: 0 0 28px rgba(242, 242, 242, 0.72); }
-}
 
 .sim-kpi {
     transition: border-color 0.25s ease, box-shadow 0.3s ease, transform 0.3s var(--fx-ease), background 0.3s ease;
@@ -763,38 +646,12 @@ section .fx-tilt:hover {
     box-shadow: 0 18px 40px -26px rgba(0, 0, 0, 0.95), 0 0 26px -12px rgba(242, 242, 242, 0.42);
 }
 
-/* Сканирующая полоса на графике фреймтайма */
-.sim-canvas-wrap::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    right: 0;
-    left: 0;
-    height: 96px;
-    pointer-events: none;
-    background: linear-gradient(180deg, transparent, rgba(242, 242, 242, 0.07) 70%, rgba(242, 242, 242, 0.3) 97%, transparent);
-    mix-blend-mode: screen;
-    opacity: 0;
-    transform: translateY(-120px);
-    animation: fxChartScan 5.6s linear infinite;
-    will-change: transform;
-}
-@keyframes fxChartScan {
-    0% { transform: translateY(-120px); opacity: 0; }
-    10% { opacity: 1; }
-    85% { opacity: 0.85; }
-    100% { transform: translateY(620px); opacity: 0; }
-}
-
 .tour-window {
     transition: border-color 0.3s ease, box-shadow 0.4s ease;
 }
 .tour-window:hover {
     border-color: rgba(242, 242, 242, 0.42);
     box-shadow: 0 36px 92px -40px rgba(0, 0, 0, 1), 0 0 72px -26px rgba(242, 242, 242, 0.48);
-}
-.tour-demo-badge {
-    animation: fxBadgePulse 3s ease-in-out infinite;
 }
 
 .cat-card {
@@ -855,7 +712,7 @@ section .sim-game-tab.active {
     box-shadow: 0 16px 36px -26px rgba(0, 0, 0, 0.95), 0 0 24px -14px rgba(242, 242, 242, 0.4);
 }
 .quiz-option.selected {
-    animation: fxQuizPick 0.45s var(--fx-ease);
+    animation: fxQuizPick 0.4s var(--fx-ease);
 }
 @keyframes fxQuizPick {
     0% { transform: scale(0.985); }
@@ -881,7 +738,7 @@ section .sim-game-tab.active {
 .discord-counter:hover {
     border-color: rgba(242, 242, 242, 0.34);
     background: rgba(9, 9, 9, 0.92);
-    box-shadow: 0 22px 46px -30px rgba(0, 0, 0, 0.95), 0 0 30px -14px rgba(242, 242, 242, 0.42);
+    box-shadow: 0 22px 46px -28px rgba(0, 0, 0, 0.95), 0 0 30px -14px rgba(242, 242, 242, 0.42);
 }
 
 .changelog-item {
@@ -897,18 +754,15 @@ section .sim-game-tab.active {
 
 html.fx-motion .fx-rise {
     opacity: 0;
-    translate: 0 22px;
-    filter: blur(6px);
+    translate: 0 18px;
     transition:
-        opacity 0.75s var(--fx-ease),
-        translate 0.75s var(--fx-ease),
-        filter 0.75s var(--fx-ease);
+        opacity 0.6s var(--fx-ease),
+        translate 0.6s var(--fx-ease);
     transition-delay: var(--fx-delay, 0ms);
 }
 html.fx-motion .fx-rise.fx-in {
     opacity: 1;
     translate: 0 0;
-    filter: blur(0);
 }
 
 /* ==================== ПОДВАЛ ==================== */
@@ -927,10 +781,8 @@ footer::before {
     left: 0;
     height: 1px;
     pointer-events: none;
-    background: linear-gradient(90deg, transparent, #f2f2f2 50%, transparent);
-    background-size: 220% 100%;
-    opacity: 0.7;
-    animation: fxTopLine 8s linear infinite;
+    background: linear-gradient(90deg, transparent, rgba(242, 242, 242, 0.85) 50%, transparent);
+    opacity: 0.65;
 }
 footer::after {
     content: 'DOP OPTI';
@@ -956,19 +808,15 @@ footer > * {
 /* ==================== АДАПТИВНОСТЬ ==================== */
 
 @media (max-width: 768px) {
-    body.cyber-grid {
-        background-attachment: scroll;
-    }
-    .fx-blob {
-        filter: blur(56px);
-    }
     .fx-blob-1,
     .fx-blob-2 {
         min-width: 280px;
         min-height: 280px;
     }
-    .fx-blob-3,
-    .fx-blob-4 {
+    .fx-blob-3 {
+        display: none;
+    }
+    .fx-hero-scan {
         display: none;
     }
     .fx-marquee {
@@ -996,6 +844,70 @@ footer > * {
     }
 }
 
+/* На тач-устройствах отключаем тяжёлые декоративные слои */
+@media (hover: none), (pointer: coarse) {
+    .fx-hero-floor,
+    .fx-hero-scan {
+        animation: none;
+    }
+    .fx-hero-floor {
+        display: none;
+    }
+    #hero .telemetry-panel {
+        animation: fxHeroRise 0.85s var(--fx-ease) 0.3s backwards;
+    }
+    .dota-ambient .rust-frame,
+    .dota-ambient .dota-sigil,
+    .dota-ambient .ember {
+        animation: none !important;
+    }
+    .dota-ambient .rust-frame:nth-child(n + 4),
+    .dota-ambient .dota-sigil:nth-child(n + 5) {
+        display: none;
+    }
+}
+
+/* ==================== ЛЁГКИЙ РЕЖИМ ДЛЯ СЛАБЫХ ПК ==================== */
+
+html.fx-lite .fx-blob,
+html.fx-lite .fx-hero-floor,
+html.fx-lite .fx-hero-scan,
+html.fx-lite .fx-hero-title,
+html.fx-lite #hero .grid > div:first-child > *,
+html.fx-lite #hero .telemetry-panel,
+html.fx-lite #hero .btn-cyber::after,
+html.fx-lite #secretLogoTrigger > div:first-child::after,
+html.fx-lite .fx-marquee-track,
+html.fx-lite .heading-anim::after,
+html.fx-lite .fx-scroll-cue span,
+html.fx-lite .dota-ambient .rust-frame,
+html.fx-lite .dota-ambient .dota-sigil,
+html.fx-lite .dota-ambient .ember {
+    animation: none !important;
+}
+html.fx-lite .fx-particles,
+html.fx-lite .fx-spotlight,
+html.fx-lite .fx-hero-scan,
+html.fx-lite .fx-scroll-cue {
+    display: none !important;
+}
+html.fx-lite .fx-tilt,
+html.fx-lite section .fx-tilt:hover {
+    transform: none !important;
+}
+html.fx-lite .fx-hero-title,
+html.fx-lite #hero .grid > div:first-child > *,
+html.fx-lite #hero .telemetry-panel,
+html.fx-lite .fx-rise {
+    opacity: 1 !important;
+    translate: none !important;
+    transition: none !important;
+}
+html.fx-lite .dota-ambient .rust-frame:nth-child(n + 4),
+html.fx-lite .dota-ambient .dota-sigil:nth-child(n + 5) {
+    display: none;
+}
+
 /* ==================== REDUCED MOTION ==================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -1003,29 +915,18 @@ footer > * {
         scroll-behavior: auto !important;
     }
     .fx-blob,
-    .fx-beam,
     .fx-marquee-track,
     .fx-hero-floor,
-    .fx-hero-orb,
     .fx-hero-scan,
     .fx-scroll-cue span,
     .fx-hero-title,
     #hero .grid > div:first-child > *,
     #hero .telemetry-panel,
     #hero .btn-cyber::after,
-    .fx-shimmer-text,
-    .sim-slider-box,
-    .sim-mix-percent,
-    .sim-canvas-wrap::after,
-    .tour-demo-badge,
     .quiz-option.selected,
-    .faq-item.open,
     .faq-item > div:not(.hidden),
-    .popular-card::before,
-    .telemetry-panel::before,
     #secretLogoTrigger > div:first-child::after,
-    body > section[id]::before,
-    footer::before {
+    #mobileMenu:not(.hidden) {
         animation: none !important;
         transition: none !important;
     }
@@ -1034,29 +935,18 @@ footer > * {
     .fx-hero-title {
         opacity: 1 !important;
         translate: none !important;
-        filter: none !important;
     }
     .fx-rise {
         opacity: 1 !important;
         translate: none !important;
-        filter: none !important;
         transition: none !important;
     }
     .fx-particles,
     .fx-spotlight {
         display: none !important;
     }
-    .fx-hero-scan {
-        display: none !important;
-    }
     .fx-tilt,
     section .fx-tilt:hover {
         transform: none !important;
-    }
-    .fx-marquee-track {
-        animation: none !important;
-    }
-    #mobileMenu:not(.hidden) {
-        animation: none !important;
     }
 }
