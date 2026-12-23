@@ -394,7 +394,7 @@
             if (risk !== 'all' && tweak.risk !== risk) return false;
             if (f.noAdmin && tweak.admin) return false;
             if (!q) return true;
-            var haystack = [tweak.title, tweak.desc, tweak.why, tweak.id, tweak.source, tweak.category].join(' ').toLowerCase();
+            var haystack = [tweak.title, tweak.desc, tweak.why, tweak.id, tweak.category].join(' ').toLowerCase();
             return haystack.indexOf(q) !== -1;
         });
     }
@@ -1211,7 +1211,6 @@
                 ];
                 if (tweak.admin) badges.push('<span class="cat-badge admin">нужны права администратора</span>');
                 else badges.push('<span class="cat-badge">без прав администратора</span>');
-                if (tweak.source) badges.push('<span class="cat-badge">' + escapeHtml(tweak.source) + '</span>');
                 return '<article class="cat-card">'
                     + '<div><h3 class="cat-card-title">' + escapeHtml(tweak.title) + '</h3>'
                     + '<div class="cat-badges">' + badges.join('') + '</div></div>'
@@ -1623,7 +1622,7 @@
             listEl.innerHTML = '<div class="text-sm text-gray-400">Список изменений пуст.</div>';
             return;
         }
-        listEl.innerHTML = changelog.map(function (entry) {
+        listEl.innerHTML = changelog.slice(0, 3).map(function (entry) {
             var items = Array.isArray(entry.items) ? entry.items : [];
             return '<article class="changelog-item">'
                 + '<div class="changelog-head"><h4 class="changelog-title">' + escapeHtml(entry.title) + '</h4>'

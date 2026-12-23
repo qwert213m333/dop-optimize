@@ -1,10 +1,10 @@
 {
-  "version": "0.1.5",
-  "notes": "Логотип и левая панель стали аккуратными\n• Логотип Dop OPTIMIZE больше не обрезается и не наезжает на меню: в свёрнутом виде он ровно по центру рейла, при наведении плавно раскрывается вместе с названием и подписью «Панель управления»\n• Секции сайдбара закреплены: логотип и нижние карточки всегда на месте, а прокручивается только список разделов на невысоких экранах\n• Убрано случайное вращение логотипа при наведении",
-  "pub_date": "2026-12-23T18:10:44.800Z",
+  "version": "0.1.6",
+  "notes": "Command Deck на сайте, страница «Что нового» и каталог без сторонних меток\n• На сайте появилась витрина Command Deck: шесть скриншотов нового интерфейса — обзор, сайдбар, твики, оценка ПК, буст и командная палитра Ctrl+K — с переключением вкладок и лайтбоксом\n• Новая страница «Что нового»: полная история версий с датами, сводкой по релизу, SHA-256 установщика и кнопкой скачивания; на главной — три последние записи и ссылка на весь журнал\n• Из каталога твиков убраны метки сторонних источников: в карточках, поиске и фильтрах остались только название, описание, категория и риск\n• В шапке, мобильном меню и футере сайта добавлены ссылки на витрину и страницу обновлений",
+  "pub_date": "2026-12-23T18:45:17.523Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUckpubjY3OU5FNU1RK3ArWlRsbmZZeXRkb0VWRXFzT1oyRE1MQmF4YlhobXZiNnpZZWIxdjRualkzZnZwSmdvVTlvUGM1RFJwdUI1WFZsNzQ3U2xsYUJ0azlwZTF1WUFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDQ5NDQ0CWZpbGU6RG9wIE9QVElNSVpFXzAuMS41X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuNQo1Wi9Vcy9CdlpyVjg1dEMvT2cxWFcrcnZaVlVRTXRldHJqNU5ySGovTlhOSGtLK3pMQXJuL1lDc3dsSm5NUFViSWRKZ1YwSVdvWmI3TS9xN2hYc25CUT09Cg==",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUckpubjY3OU5FNUpGb2s0ZXJtaksxMUVaemVVL3hrc2JVYWorMlBBK1BsRFVtajA2Rk9qaS9ubjZPelpQeFVwRG1aZm8wdmRJNG5WT0VmN3RUS3UzSVB2c3pGNTJyRVF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDUxNTE3CWZpbGU6RG9wIE9QVElNSVpFXzAuMS42X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuNgpndmlrdFlwY1FkT05ab2llZ0drbndkRHVGTDFzM2YwQWk1Q0NJZkJKMUdSZ0ducGo4UzdUdFFDbDhQVWloWERsWUpFdWh1VDN5NXZPUlB5U1JoRDlEdz09Cg==",
       "url": "https://qwert213m333.github.io/dop-optimize/downloads/Dop-OPTIMIZE-Setup.exe"
     }
   }

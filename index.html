@@ -705,6 +705,7 @@
         }
     </style>
     <link rel="stylesheet" href="assets/site-features.css">
+    <link rel="stylesheet" href="assets/site-pages.css">
     <link rel="stylesheet" href="assets/site-motion.css">
 </head>
 <body class="cyber-grid selection:bg-neonGreen selection:text-bgDark">
@@ -780,12 +781,14 @@
             </div>
 
             <!-- Десктоп навигация -->
-            <nav class="hidden xl:flex shrink-0 items-center gap-5 text-[13px] font-medium text-gray-300">
+            <nav class="hidden xl:flex shrink-0 items-center gap-4 text-[13px] font-medium text-gray-300">
                 <a href="#benefits" class="hover:text-neonGreen transition-colors">Преимущества</a>
+                <a href="#showcase" class="hover:text-neonGreen transition-colors">Витрина</a>
                 <a href="#benchmarks" class="hover:text-neonGreen transition-colors">Бенчмарки</a>
                 <a href="#pc-calculator" class="text-neonGreen font-semibold hover:text-white transition-colors flex items-center gap-1.5"><i data-lucide="calculator" class="w-3.5 h-3.5"></i>Калькулятор ПК</a>
                 <a href="#tariffs" class="hover:text-neonGreen transition-colors">Тарифы</a>
                 <a href="#key-activation" class="hover:text-neonGreen transition-colors">Проверка ключа</a>
+                <a href="changelog.html" class="hover:text-neonGreen transition-colors">Что нового</a>
                 <a href="#faq" class="hover:text-neonGreen transition-colors">FAQ</a>
                 <a href="https://discord.gg/jJXSXeSyY" target="_blank" rel="noopener noreferrer" class="hover:text-neonGreen transition-colors inline-flex items-center gap-1.5" title="Discord-сообщество Dop opti"><i data-lucide="message-circle" class="w-3.5 h-3.5"></i>Discord</a>
             </nav>
@@ -820,6 +823,7 @@
         <!-- Выпадающее мобильное меню -->
         <div id="mobileMenu" class="hidden xl:hidden border-t border-neonGreen/15 bg-bgCard px-4 py-4 space-y-2">
             <a href="#benefits" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Преимущества</a>
+            <a href="#showcase" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-neonGreen hover:bg-neonGreen/10">Витрина Command Deck</a>
             <a href="#benchmarks" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Бенчмарки FPS</a>
             <a href="#pc-calculator" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-neonGreen hover:bg-neonGreen/10">Калькулятор прироста ПК</a>
             <a href="#tariffs" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Тарифы и цены</a>
@@ -828,7 +832,7 @@
             <a href="#app-tour" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Тур по приложению</a>
             <a href="#tweaks" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Каталог 246 твиков</a>
             <a href="#fps-quiz" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Сколько FPS ты теряешь?</a>
-            <a href="#updates" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Что нового</a>
+            <a href="changelog.html" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Что нового — все версии</a>
             <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Частые вопросы</a>
             <a href="https://discord.gg/jJXSXeSyY" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-gray-300 hover:bg-gray-500/10 hover:text-gray-300"><i data-lucide="message-circle" class="w-4 h-4"></i>Discord-сообщество</a>
             <button type="button" data-account-guest onclick="openAccountModal('login'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm text-neonGreen hover:bg-neonGreen/10">Войти</button>
@@ -2149,6 +2153,105 @@ client.censor.0.gorepref 1</div>
         </div>
     </section>
 
+    <!-- ==================== ВИТРИНА COMMAND DECK ==================== -->
+    <section id="showcase" class="deck-showcase py-16 sm:py-24 border-t border-neonGreen/10">
+        <div class="deck-shell max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto">
+                <div class="deck-kicker">
+                    <span aria-hidden="true">✦</span>
+                    <span>Витрина нового дизайна</span>
+                </div>
+                <h2 class="mt-4 text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.05]">
+                    Command Deck — <span class="deck-title-accent">интерфейс без лишнего шума</span>
+                </h2>
+                <p class="mt-4 text-sm sm:text-base text-gray-400 leading-relaxed">
+                    Полностью новый облик приложения: тёмная панель управления с лаймовыми акцентами, единый сайдбар с логотипом, командная палитра <kbd class="px-1.5 py-0.5 rounded bg-white/10 text-gray-200 font-mono text-[11px]">Ctrl+K</kbd>, карточки твиков, оценка ПК и буст в одном стиле.
+                </p>
+            </div>
+
+            <div class="deck-stage" id="deckShowcase">
+                <div class="deck-windowbar">
+                    <div class="deck-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                    <div class="deck-window-title" id="deckShowcaseWindowTitle">Dop OPTIMIZE — Обзор</div>
+                    <div class="deck-window-tag">COMMAND DECK</div>
+                </div>
+                <button type="button" class="deck-shot-button" id="deckShowcaseOpen" aria-label="Открыть скриншот: Обзор">
+                    <img id="deckShowcaseImage" src="assets/showcase/deck-overview.jpg" alt="Новый интерфейс Dop OPTIMIZE Command Deck: экран «Обзор» с диагностикой компьютера" width="1440" height="900" loading="lazy" decoding="async" />
+                    <span class="deck-zoom-hint">⌕ Увеличить</span>
+                </button>
+                <div class="deck-stage-foot">
+                    <p class="deck-stage-caption" id="deckShowcaseCaption"><b>Обзор:</b> главный экран с диагностикой, оценкой системы, нагрузкой на процессор и памятью. Слева — компактный рейл с логотипом.</p>
+                    <span class="deck-stage-counter" id="deckShowcaseCounter">01 / 06</span>
+                </div>
+                <div class="deck-tabs" role="tablist" aria-label="Скриншоты Command Deck">
+                    <button type="button" class="deck-tab active" role="tab" aria-selected="true" data-deck-tab data-src="assets/showcase/deck-overview.jpg" data-title="Обзор" data-alt="Экран «Обзор» в новом интерфейсе Command Deck" data-caption="&lt;b&gt;Обзор:&lt;/b&gt; главный экран с диагностикой, оценкой системы, нагрузкой на процессор и памятью. Слева — компактный рейл с логотипом.">
+                        <span>Обзор</span><small>Диагностика</small>
+                    </button>
+                    <button type="button" class="deck-tab" role="tab" aria-selected="false" tabindex="-1" data-deck-tab data-src="assets/showcase/deck-sidebar.jpg" data-title="Логотип и сайдбар" data-alt="Раскрытый сайдбар Command Deck с логотипом Dop OPTIMIZE и подписью «Панель управления»" data-caption="&lt;b&gt;Логотип и сайдбар:&lt;/b&gt; при наведении панель плавно раскрывается, показывая «Dop OPTIMIZE» и подпись «Панель управления». Меню не наезжает на логотип и ничего не обрезается.">
+                        <span>Сайдбар</span><small>Логотип</small>
+                    </button>
+                    <button type="button" class="deck-tab" role="tab" aria-selected="false" tabindex="-1" data-deck-tab data-src="assets/showcase/deck-tweaks.jpg" data-title="Твики" data-alt="Каталог из 246 твиков в интерфейсе Command Deck" data-caption="&lt;b&gt;246 твиков:&lt;/b&gt; карточки с объяснением «Зачем», категориями, уровнем риска и статусом применения. Поиск, фильтры по приватности, производительности и интерфейсу.">
+                        <span>Твики</span><small>246 карточек</small>
+                    </button>
+                    <button type="button" class="deck-tab" role="tab" aria-selected="false" tabindex="-1" data-deck-tab data-src="assets/showcase/deck-audit.jpg" data-title="Оценка ПК" data-alt="Экран «Оценка ПК» с баллом 87 из 100" data-caption="&lt;b&gt;Оценка ПК:&lt;/b&gt; балл из 100 по десяти критериям, скрытые потери FPS, советы по BIOS и настройке видеокарты.">
+                        <span>Оценка ПК</span><small>0–100</small>
+                    </button>
+                    <button type="button" class="deck-tab" role="tab" aria-selected="false" tabindex="-1" data-deck-tab data-src="assets/showcase/deck-boost.jpg" data-title="Буст" data-alt="Экран «Буст» с таймером 0,5 мс и ползунком до и после" data-caption="&lt;b&gt;Буст:&lt;/b&gt; быстрый буст в один клик, удержание таймера 0,5 мс, отключение парковки ядер, снимок для полного отката и ползунок «до/после».">
+                        <span>Буст</span><small>0,5 мс</small>
+                    </button>
+                    <button type="button" class="deck-tab" role="tab" aria-selected="false" tabindex="-1" data-deck-tab data-src="assets/showcase/deck-palette.jpg" data-title="Командная палитра" data-alt="Командная палитра Ctrl+K с результатами поиска по твикам" data-caption="&lt;b&gt;Командная палитра Ctrl+K:&lt;/b&gt; мгновенный поиск по разделам, действиям и всем 246 твикам с подсказками по категории и риску.">
+                        <span>Палитра</span><small>Ctrl+K</small>
+                    </button>
+                </div>
+            </div>
+
+            <div class="deck-feature-row">
+                <div class="deck-feature">
+                    <span class="deck-feature-icon" aria-hidden="true">✦</span>
+                    <div>
+                        <b>Свой Command Deck</b>
+                        <span>Тёмная панель управления с лаймовым акцентом, логотипом и скруглёнными карточками.</span>
+                    </div>
+                </div>
+                <div class="deck-feature">
+                    <span class="deck-feature-icon" aria-hidden="true">⌕</span>
+                    <div>
+                        <b>Всё ищется с Ctrl+K</b>
+                        <span>Разделы, действия и 246 твиков — в одной командной палитре с клавиатурной навигацией.</span>
+                    </div>
+                </div>
+                <div class="deck-feature">
+                    <span class="deck-feature-icon" aria-hidden="true">ϟ</span>
+                    <div>
+                        <b>Буст и оценка ПК</b>
+                        <span>Наглядное сравнение «до/после», таймер 0,5 мс, парковка ядер и полный откат в один клик.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="deck-showcase-cta">
+                <a href="changelog.html" class="deck-btn-lime">Что нового — все версии <span aria-hidden="true">→</span></a>
+                <a href="downloads/Dop-OPTIMIZE-Setup.exe" download class="deck-btn-ghost">Скачать установщик для Windows</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Лайтбокс витрины -->
+    <div class="deck-lightbox" id="deckLightbox" hidden role="dialog" aria-modal="true" aria-label="Просмотр скриншота Command Deck">
+        <div class="deck-lightbox-dialog">
+            <img id="deckLightboxImage" src="assets/showcase/deck-overview.jpg" alt="" />
+            <div class="deck-lightbox-bar">
+                <div id="deckLightboxCaption"></div>
+                <div class="deck-lightbox-actions">
+                    <button type="button" class="deck-lb-btn" id="deckLightboxPrev" aria-label="Предыдущий скриншот">‹</button>
+                    <span id="deckLightboxCounter" style="font-family:var(--deck-mono);font-size:11px;color:#c9fa70;">01 / 06</span>
+                    <button type="button" class="deck-lb-btn" id="deckLightboxNext" aria-label="Следующий скриншот">›</button>
+                    <button type="button" class="deck-lb-btn" id="deckLightboxClose" aria-label="Закрыть просмотр">✕</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ==================== КАТАЛОГ 246 ТВИКОВ ==================== -->
     <section id="tweaks" class="py-16 sm:py-24 border-t border-neonGreen/10 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -2314,9 +2417,14 @@ client.censor.0.gorepref 1</div>
                             <button type="button" id="copySetupSha" class="px-3 py-2 rounded-lg bg-neonGreen/15 hover:bg-neonGreen/25 border border-neonGreen/30 text-[11px] font-mono font-bold text-neonGreen transition-all shrink-0">Скопировать</button>
                         </div>
 
-                        <div id="whatsNewList" class="space-y-4 mb-6">
+                        <div id="whatsNewList" class="space-y-4 mb-5">
                             <div class="text-sm text-gray-400">Загружаем список обновлений…</div>
                         </div>
+
+                        <a href="changelog.html" class="inline-flex items-center gap-2 mb-5 text-xs font-mono font-bold text-neonGreen hover:text-white transition-colors">
+                            <span>Вся история обновлений</span>
+                            <span aria-hidden="true">→</span>
+                        </a>
 
                         <a href="downloads/Dop-OPTIMIZE-Setup.exe" download class="btn-cyber w-full sm:w-auto px-6 py-3.5 rounded-xl font-extrabold text-xs inline-flex items-center justify-center gap-2">
                             <i data-lucide="download" class="w-4 h-4"></i>
@@ -2395,6 +2503,10 @@ client.censor.0.gorepref 1</div>
             </div>
 
             <div class="flex flex-wrap items-center justify-center gap-4">
+                <a href="changelog.html" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono text-gray-200 hover:text-white transition-colors inline-flex items-center gap-1.5">
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                    <span>Что нового</span>
+                </a>
                 <a href="https://discord.gg/jJXSXeSyY" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-gray-500/10 hover:bg-gray-500/20 border border-gray-400/30 text-xs font-mono text-gray-300 hover:text-white transition-all inline-flex items-center gap-2">
                     <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
                     <span>Discord-сообщество Dop opti</span>
@@ -4190,6 +4302,7 @@ client.censor.0.gorepref 1</div>
     </script>
     <script src="assets/site-data.js"></script>
     <script src="assets/site-features.js"></script>
+    <script src="assets/site-showcase.js"></script>
     <script src="assets/site-motion.js"></script>
 </body>
 </html>
