@@ -1,10 +1,10 @@
 {
-  "version": "0.1.4",
-  "notes": "Command Deck: радикальный редизайн интерфейса\n• Новый визуальный язык: обсидиановый фон с анимированными aurora-градиентами, кислотный лайм #c9fa70, стеклянные панели, крупная типографика Bahnschrift и моноширинные цифры Cascadia Mono\n• Узкий плавающий сайдбар-рейл: в покое только иконки, при наведении или фокусе раскрывается с подписями, промо-карточкой Pro Boost, Discord и аккаунтом\n• Командная палитра по Ctrl+K: поиск по разделам, быстрым действиям и всем 246 твикам с переходом к нужному твику\n• Живые часы в верхней панели, spotlight за курсором, кастомный скроллбар, плавные анимации появления разделов и поддержка prefers-reduced-motion\n• Переработаны все экраны: обзор, твики и липкая панель действий, буст, оценка ПК, профили, автозагрузка, очистка, программы, диагностика, инструменты, Defender, аккаунт и лицензия",
-  "pub_date": "2026-12-23T17:23:10.418Z",
+  "version": "0.1.5",
+  "notes": "Логотип и левая панель стали аккуратными\n• Логотип Dop OPTIMIZE больше не обрезается и не наезжает на меню: в свёрнутом виде он ровно по центру рейла, при наведении плавно раскрывается вместе с названием и подписью «Панель управления»\n• Секции сайдбара закреплены: логотип и нижние карточки всегда на месте, а прокручивается только список разделов на невысоких экранах\n• Убрано случайное вращение логотипа при наведении",
+  "pub_date": "2026-12-23T18:10:44.800Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUckpubjY3OU5FNUdzb2YyRlh6aFBOekUyYWRvbWIwU2RqVlFiUks1L0tqaWtveEVwVm14MDFsTXFvaW12MHlMYzU1RlJLSWZERVB3aGRTKzI1RC9adTRFeUZtT0hkdEFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDQ2NTkwCWZpbGU6RG9wIE9QVElNSVpFXzAuMS40X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuNApsYjg1Qm1GekRDOC9wUmcyVlErcmptRnY5c1JodTMrOE9BYWxvZWk4dXNiVE5HaUxkZnMvNnV4NVJqTGZNUVZBU0xrU0V1Tmp3blc0NlJqUlVKZ0dEQT09Cg==",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUckpubjY3OU5FNU1RK3ArWlRsbmZZeXRkb0VWRXFzT1oyRE1MQmF4YlhobXZiNnpZZWIxdjRualkzZnZwSmdvVTlvUGM1RFJwdUI1WFZsNzQ3U2xsYUJ0azlwZTF1WUFjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDQ5NDQ0CWZpbGU6RG9wIE9QVElNSVpFXzAuMS41X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuNQo1Wi9Vcy9CdlpyVjg1dEMvT2cxWFcrcnZaVlVRTXRldHJqNU5ySGovTlhOSGtLK3pMQXJuL1lDc3dsSm5NUFViSWRKZ1YwSVdvWmI3TS9xN2hYc25CUT09Cg==",
       "url": "https://qwert213m333.github.io/dop-optimize/downloads/Dop-OPTIMIZE-Setup.exe"
     }
   }
