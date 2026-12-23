@@ -1,10 +1,10 @@
 {
-  "version": "0.1.3",
-  "notes": "Функции из DE3NAKE: Discord, мышь, сеть и новые кэши\n• 13 новых твиков из DE3NAKE: Discord без аппаратного ускорения, скорость мыши 1:1, шлейф и тень курсора, залипание и фильтр клавиш, ToggleKeys, горячая клавиша контраста, NumLock при входе, резерв QoS, политики Chrome и спящие вкладки Edge\n• Новый тип операций json: правка settings.json приложений в профиле пользователя с бэкапом и точным откатом; тип spi: тень и шлейф курсора через SystemParametersInfo\n• Новые цели очистки: кэш Discord, Telegram Desktop, Steam и кэш шейдеров GPU (NVIDIA, AMD, Intel, DirectX)\n• Очистка показывает бейджи риска и администратора, появилась кнопка «Выбрать безопасные»; в каталоге твиков — фильтр «Только безопасные»",
-  "pub_date": "2026-12-23T16:50:30.716Z",
+  "version": "0.1.4",
+  "notes": "Command Deck: радикальный редизайн интерфейса\n• Новый визуальный язык: обсидиановый фон с анимированными aurora-градиентами, кислотный лайм #c9fa70, стеклянные панели, крупная типографика Bahnschrift и моноширинные цифры Cascadia Mono\n• Узкий плавающий сайдбар-рейл: в покое только иконки, при наведении или фокусе раскрывается с подписями, промо-карточкой Pro Boost, Discord и аккаунтом\n• Командная палитра по Ctrl+K: поиск по разделам, быстрым действиям и всем 246 твикам с переходом к нужному твику\n• Живые часы в верхней панели, spotlight за курсором, кастомный скроллбар, плавные анимации появления разделов и поддержка prefers-reduced-motion\n• Переработаны все экраны: обзор, твики и липкая панель действий, буст, оценка ПК, профили, автозагрузка, очистка, программы, диагностика, инструменты, Defender, аккаунт и лицензия",
+  "pub_date": "2026-12-23T17:23:10.418Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUckpubjY3OU5FNUw3YkZoZVJ6dG4zOHkxVURTQUlFRFZreWdmWjFkWXRCK0lROCt5MUttT3NnRmJTcXFzelFHUWFsNEpyaGtQdXY1SFl1d2JkSDhmUVhFQTh2NHFSSEFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDQ0NjMwCWZpbGU6RG9wIE9QVElNSVpFXzAuMS4zX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuMwoybm9VYlhGRkQvTUxIQ2ZTTkRndlNVTzluWkRKTWkzd0sxTHRtVUNmZEF0bTJnaTg1eEpNWG1jeDQ5K0FqZEFuS3FZdjFvUkRoUURNZm5yRUZLSldBQT09Cg==",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUckpubjY3OU5FNUdzb2YyRlh6aFBOekUyYWRvbWIwU2RqVlFiUks1L0tqaWtveEVwVm14MDFsTXFvaW12MHlMYzU1RlJLSWZERVB3aGRTKzI1RC9adTRFeUZtT0hkdEFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDQ2NTkwCWZpbGU6RG9wIE9QVElNSVpFXzAuMS40X3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuNApsYjg1Qm1GekRDOC9wUmcyVlErcmptRnY5c1JodTMrOE9BYWxvZWk4dXNiVE5HaUxkZnMvNnV4NVJqTGZNUVZBU0xrU0V1Tmp3blc0NlJqUlVKZ0dEQT09Cg==",
       "url": "https://qwert213m333.github.io/dop-optimize/downloads/Dop-OPTIMIZE-Setup.exe"
     }
   }
