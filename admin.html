@@ -140,6 +140,7 @@
                     <button type="button" onclick="switchAdminTab('generator')" id="adminTabBtn-generator" class="admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bgDark text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">Генератор ключей</button>
                     <button type="button" onclick="switchAdminTab('database')" id="adminTabBtn-database" class="admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bgDark text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">База ключей</button>
                     <button type="button" onclick="switchAdminTab('accounts')" id="adminTabBtn-accounts" class="admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bgDark text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">Аккаунты</button>
+                    <button type="button" onclick="switchAdminTab('telemetry')" id="adminTabBtn-telemetry" class="admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bgDark text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">Мониторинг</button>
                     <button type="button" onclick="switchAdminTab('security')" id="adminTabBtn-security" class="admin-tab-btn px-4 py-2.5 rounded-xl font-mono text-xs font-bold bg-bgDark text-gray-300 border border-neonGreen/20 hover:border-neonGreen/50 transition-all">Безопасность</button>
                 </div>
 
@@ -185,8 +186,8 @@
                         <div>
                             <label class="block text-xs font-mono text-gray-400 mb-2" for="genTariffSelect">1. Выберите оплаченный тариф на FunPay</label>
                             <select id="genTariffSelect" class="w-full px-4 py-3.5 rounded-xl bg-bgDark border border-neonGreen/30 focus:border-neonGreen font-mono text-sm text-white">
-                                <option value="PRO" selected>Pro Boost (Продвинутый) — 250 ₽ · все 233 твика</option>
-                                <option value="MAX">Ultimate (Максимальный / BIOS + OC) — 890 ₽ · все 233 твика + BIOS и разгон</option>
+                                <option value="PRO" selected>Pro Boost (Продвинутый) — 250 ₽ · все 246 твика</option>
+                                <option value="MAX">Ultimate (Максимальный / BIOS + OC) — 890 ₽ · все 246 твика + BIOS и разгон</option>
                             </select>
                         </div>
                         <div>
@@ -302,6 +303,45 @@
                     <div id="adminAccountsList" class="space-y-2 max-h-[55vh] overflow-y-auto"></div>
                 </div>
 
+                <!-- ВКЛАДКА: МОНИТОРИНГ ПОЛЬЗОВАТЕЛЕЙ -->
+                <div id="adminTab-telemetry" class="hidden space-y-5">
+                    <div class="p-4 rounded-xl bg-bgDark border border-neonGreen/25 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 class="font-bold text-white text-sm">Мониторинг запусков приложения</h4>
+                            <span id="telemetryUpdatedAt" class="text-[11px] font-mono text-gray-500"></span>
+                        </div>
+                        <p class="text-[11px] font-mono text-gray-400 leading-relaxed">Сайт на GitHub Pages статический и сам данные не принимает: сведения о запусках (IP, ПК, действия) хранит API из <code>apps/site/server</code>. Укажите адрес развёрнутого API и ADMIN_TOKEN из его <code>.env</code>. Приложение отправляет данные на адрес, указанный при сборке в <code>VITE_API_BASE</code>.</p>
+                        <div class="grid grid-cols-1 lg:grid-cols-[1fr_1fr_auto] gap-3">
+                            <input type="url" id="telemetryApiUrl" placeholder="https://api.dop-optimize.ru" autocomplete="off" class="px-4 py-3 rounded-xl bg-bgCard border border-neonGreen/25 focus:border-neonGreen font-mono text-xs text-white">
+                            <input type="password" id="telemetryAdminToken" placeholder="ADMIN_TOKEN" autocomplete="off" class="px-4 py-3 rounded-xl bg-bgCard border border-neonGreen/25 focus:border-neonGreen font-mono text-xs text-white">
+                            <button type="button" onclick="saveTelemetryConnection()" class="btn-cyber px-5 py-3 rounded-xl font-extrabold text-xs">Подключить и обновить</button>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="loadTelemetry(true)" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs text-gray-200">Обновить сейчас</button>
+                            <button type="button" onclick="disconnectTelemetry()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 font-mono text-xs text-gray-400">Забыть адрес и токен</button>
+                            <span class="text-[11px] font-mono text-gray-500 self-center">автообновление каждые 15 секунд, пока открыта вкладка</span>
+                        </div>
+                        <div id="telemetryNotice" class="text-[11px] font-mono text-gray-400" role="status"></div>
+                    </div>
+                    <div id="telemetryStatsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+                    <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-bgDark border border-neonGreen/25 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-bold text-white text-sm">Компьютеры и IP</h4>
+                                <span id="telemetryDevicesCount" class="text-[11px] font-mono text-gray-500"></span>
+                            </div>
+                            <div id="telemetryDevicesList" class="space-y-2 text-[11px] font-mono max-h-[60vh] overflow-y-auto"></div>
+                        </div>
+                        <div class="p-4 rounded-xl bg-bgDark border border-neonGreen/25 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-bold text-white text-sm">Журнал действий</h4>
+                                <span id="telemetryEventsCount" class="text-[11px] font-mono text-gray-500"></span>
+                            </div>
+                            <div id="telemetryEventsLog" class="space-y-2 text-[11px] font-mono max-h-[60vh] overflow-y-auto"></div>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- ВКЛАДКА: БЕЗОПАСНОСТЬ -->
                 <div id="adminTab-security" class="hidden space-y-6">
                     <div id="adminProfilesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
@@ -357,13 +397,13 @@
                 title: 'Продвинутый (Pro Boost)',
                 price: '250 ₽',
                 support: '30 дней поддержки',
-                packDesc: 'Все 233 твика: приватность, производительность, интерфейс'
+                packDesc: 'Все 246 твика: приватность, производительность, интерфейс'
             },
             MAX: {
                 title: 'Максимальный (Ultimate / BIOS + OC)',
                 price: '890 ₽',
                 support: 'Пожизненная VIP-поддержка',
-                packDesc: 'Все 233 твика + BIOS + Андервольтинг GPU + Игровые конфиги + VIP-поддержка'
+                packDesc: 'Все 246 твика + BIOS + Андервольтинг GPU + Игровые конфиги + VIP-поддержка'
             }
         };
 
@@ -730,7 +770,7 @@
         }
 
         function switchAdminTab(tabName) {
-            const tabs = ['overview', 'generator', 'database', 'accounts', 'security'];
+            const tabs = ['overview', 'generator', 'database', 'accounts', 'telemetry', 'security'];
             adminCurrentTab = tabs.includes(tabName) ? tabName : 'overview';
             tabs.forEach((name) => {
                 const panel = document.getElementById(`adminTab-${name}`);
@@ -748,6 +788,7 @@
             renderAdminProfiles();
             if (adminCurrentTab === 'database' || adminCurrentTab === 'overview') renderKeysTable();
             if (adminCurrentTab === 'accounts') renderAdminAccounts();
+            if (adminCurrentTab === 'telemetry' && typeof ensureTelemetryTab === 'function') ensureTelemetryTab();
         }
 
         function renderAdminStats() {
@@ -1370,8 +1411,8 @@ ${expiryLine}
         const STORAGE_SESSION_V2 = 'dop_opti_session_v2';
         const STORAGE_SESSION_LEGACY = 'dop_opti_session_v1';
         const ACCOUNT_SESSION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
-        const SITE_TWEAK_PRO = 233;
-        const SITE_TWEAK_TOTAL = 233;
+        const SITE_TWEAK_PRO = 246;
+        const SITE_TWEAK_TOTAL = 246;
         const SITE_TWEAK_MAX_ONLY = SITE_TWEAK_TOTAL - SITE_TWEAK_PRO;
         let siteLoginFailures = 0;
         let siteLoginLockUntil = 0;
@@ -1540,6 +1581,256 @@ ${expiryLine}
                 console.warn('Не удалось перенести старые аккаунты:', error);
             }
         })();
+
+        // ==================== МОНИТОРИНГ ПОЛЬЗОВАТЕЛЕЙ (API) ====================
+        // Статический сайт не принимает данные: мониторинг читается из API
+        // (apps/site/server) по x-admin-token. Адрес API и токен хранятся
+        // только в этом браузере (токен — до закрытия вкладки).
+        const STORAGE_TELEMETRY_API = 'dop_opti_telemetry_api_v1';
+        const SESSION_TELEMETRY_TOKEN = 'dop_opti_telemetry_token_v1';
+        let telemetryLoading = false;
+        let telemetryHasData = false;
+        let telemetryLastAutoLoad = 0;
+
+        function telemetryConnectionInputs() {
+            const urlInput = document.getElementById('telemetryApiUrl');
+            const tokenInput = document.getElementById('telemetryAdminToken');
+            return {
+                url: String(urlInput?.value || '').trim().replace(/\/+$/, ''),
+                token: String(tokenInput?.value || '').trim()
+            };
+        }
+
+        function restoreTelemetryInputs() {
+            const urlInput = document.getElementById('telemetryApiUrl');
+            const tokenInput = document.getElementById('telemetryAdminToken');
+            try {
+                if (urlInput && !urlInput.value) urlInput.value = localStorage.getItem(STORAGE_TELEMETRY_API) || '';
+                if (tokenInput && !tokenInput.value) tokenInput.value = sessionStorage.getItem(SESSION_TELEMETRY_TOKEN) || '';
+            } catch (e) {}
+        }
+
+        function setTelemetryNotice(message, tone = '') {
+            const box = document.getElementById('telemetryNotice');
+            if (!box) return;
+            box.textContent = message || '';
+            box.className = 'text-[11px] font-mono ' + (tone === 'error' ? 'text-red-300' : (tone === 'ok' ? 'text-neonGreen' : 'text-gray-400'));
+        }
+
+        function renderTelemetryEmpty(message) {
+            const devicesEl = document.getElementById('telemetryDevicesList');
+            const eventsEl = document.getElementById('telemetryEventsLog');
+            const statsEl = document.getElementById('telemetryStatsGrid');
+            const placeholder = `<div class="text-gray-500 py-2">${escapeAdminHtml(message)}</div>`;
+            if (devicesEl) devicesEl.innerHTML = placeholder;
+            if (eventsEl) eventsEl.innerHTML = placeholder;
+            if (statsEl) statsEl.innerHTML = '';
+        }
+
+        async function telemetryApiGet(base, path, headers) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 8000);
+            try {
+                const response = await fetch(`${base}${path}`, { headers, cache: 'no-store', signal: controller.signal });
+                const payload = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    throw new Error(payload.message || `API ответил кодом ${response.status}`);
+                }
+                return payload;
+            } catch (error) {
+                if (error && error.name === 'AbortError') throw new Error('API не ответил за 8 секунд');
+                throw error;
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        function saveTelemetryConnection() {
+            const { url, token } = telemetryConnectionInputs();
+            if (!/^https?:\/\/[^\s]+$/i.test(url)) {
+                setTelemetryNotice('Укажите адрес API, например https://api.dop-optimize.ru', 'error');
+                return;
+            }
+            if (!token) {
+                setTelemetryNotice('Укажите ADMIN_TOKEN из .env сервера API.', 'error');
+                return;
+            }
+            try {
+                localStorage.setItem(STORAGE_TELEMETRY_API, url);
+                sessionStorage.setItem(SESSION_TELEMETRY_TOKEN, token);
+            } catch (e) {}
+            setTelemetryNotice('Настройки сохранены. Загружаем данные…');
+            loadTelemetry(true);
+        }
+
+        function disconnectTelemetry() {
+            try {
+                localStorage.removeItem(STORAGE_TELEMETRY_API);
+                sessionStorage.removeItem(SESSION_TELEMETRY_TOKEN);
+            } catch (e) {}
+            const urlInput = document.getElementById('telemetryApiUrl');
+            const tokenInput = document.getElementById('telemetryAdminToken');
+            if (urlInput) urlInput.value = '';
+            if (tokenInput) tokenInput.value = '';
+            telemetryHasData = false;
+            renderTelemetryEmpty('Подключение к API отключено.');
+            document.getElementById('telemetryUpdatedAt').textContent = '';
+            setTelemetryNotice('Адрес API и токен удалены из этого браузера.');
+        }
+
+        async function loadTelemetry(manual = false) {
+            if (typeof document === 'undefined' || !document.getElementById('adminTab-telemetry')) return;
+            if (telemetryLoading) return;
+            const { url, token } = telemetryConnectionInputs();
+            if (!url) {
+                if (manual) setTelemetryNotice('Укажите адрес API, например https://api.dop-optimize.ru', 'error');
+                return;
+            }
+            if (!token) {
+                if (manual) setTelemetryNotice('Укажите ADMIN_TOKEN из .env сервера API.', 'error');
+                return;
+            }
+            telemetryLoading = true;
+            if (manual) setTelemetryNotice('Загружаем данные мониторинга с API…');
+            try {
+                const headers = { 'x-admin-token': token };
+                const [summary, devices, events] = await Promise.all([
+                    telemetryApiGet(url, '/api/admin/telemetry/summary', headers),
+                    telemetryApiGet(url, '/api/admin/telemetry/devices?limit=200', headers),
+                    telemetryApiGet(url, '/api/admin/telemetry/events?limit=150', headers)
+                ]);
+                telemetryHasData = true;
+                try {
+                    localStorage.setItem(STORAGE_TELEMETRY_API, url);
+                    sessionStorage.setItem(SESSION_TELEMETRY_TOKEN, token);
+                } catch (e) {}
+                renderTelemetrySummary(summary);
+                renderTelemetryDevices(devices);
+                renderTelemetryEvents(events);
+                const updated = document.getElementById('telemetryUpdatedAt');
+                if (updated) updated.textContent = `обновлено ${formatAdminDate(new Date())}`;
+                setTelemetryNotice(`API на связи: ${url}`, 'ok');
+            } catch (error) {
+                const message = error && error.message ? error.message : 'ошибка запроса';
+                const mixed = location.protocol === 'https:' && /^http:\/\//i.test(url)
+                    ? ' Страница открыта по HTTPS, поэтому браузер блокирует HTTP-запрос — нужен HTTPS-адрес API.'
+                    : '';
+                setTelemetryNotice(`Не удалось загрузить мониторинг: ${message}.${mixed} Проверьте, что API запущен и доступен, а Origin сайта разрешён в его .env.`, 'error');
+                if (!telemetryHasData) renderTelemetryEmpty('Нет связи с API.');
+            } finally {
+                telemetryLoading = false;
+            }
+        }
+
+        function ensureTelemetryTab() {
+            restoreTelemetryInputs();
+            if (!telemetryHasData) renderTelemetryEmpty('Нажмите «Подключить и обновить» или укажите адрес API и ADMIN_TOKEN.');
+            const { url, token } = telemetryConnectionInputs();
+            if (!url || !token) return;
+            const now = Date.now();
+            if (now - telemetryLastAutoLoad < 3000) return;
+            telemetryLastAutoLoad = now;
+            loadTelemetry(false);
+        }
+
+        function renderTelemetrySummary(summary) {
+            const grid = document.getElementById('telemetryStatsGrid');
+            if (!grid) return;
+            const s = summary && typeof summary === 'object' ? summary : {};
+            const top = Array.isArray(s.topActions) ? s.topActions : [];
+            const cards = [
+                { label: 'Устройств', value: s.devices ?? 0, hint: `уникальных IP: ${s.uniqueIps ?? 0}` },
+                { label: 'Онлайн (5 мин)', value: s.online ?? 0, hint: 'запускали приложение недавно' },
+                { label: 'Запусков приложения', value: s.launches ?? 0, hint: `событий всего: ${s.events ?? 0}` },
+                { label: 'Событий в журнале', value: s.storedEvents ?? 0, hint: 'хранится последних' }
+            ];
+            const topLine = top.length
+                ? `<div class="col-span-2 sm:col-span-4 p-3 rounded-xl bg-bgDark border border-neonGreen/20 text-[11px] font-mono text-gray-400 break-words"><span class="text-gray-500">Топ действий:</span> ${top.map((item) => `<span class="text-neonGreen">${escapeAdminHtml(item.action)}</span> ×${escapeAdminHtml(item.count)}`).join(' · ')}</div>`
+                : '';
+            grid.innerHTML = cards.map((card) => `
+                <div class="p-4 rounded-xl bg-bgDark border border-neonGreen/25">
+                    <div class="text-[10px] font-mono uppercase tracking-wider text-gray-400">${escapeAdminHtml(card.label)}</div>
+                    <div class="mt-2 font-mono font-extrabold text-2xl text-white">${escapeAdminHtml(card.value)}</div>
+                    <div class="mt-1 text-[10px] font-mono text-gray-500">${escapeAdminHtml(card.hint)}</div>
+                </div>
+            `).join('') + topLine;
+        }
+
+        function renderTelemetryDevices(payload) {
+            const list = document.getElementById('telemetryDevicesList');
+            const countEl = document.getElementById('telemetryDevicesCount');
+            if (!list) return;
+            const items = Array.isArray(payload && payload.items) ? payload.items : [];
+            if (countEl) countEl.textContent = `${Number(payload && payload.total) || items.length} всего`;
+            if (!items.length) {
+                list.innerHTML = '<div class="text-gray-500 py-2">Пока нет данных о запусках. Запустите приложение, собранное с адресом этого API.</div>';
+                return;
+            }
+            const now = Date.now();
+            list.innerHTML = items.slice(0, 100).map((device) => {
+                const online = Number.isFinite(Date.parse(device.lastSeen)) && now - Date.parse(device.lastSeen) <= 5 * 60 * 1000;
+                const ips = [...new Set([device.lastIp, ...(Array.isArray(device.ips) ? device.ips : [])].filter(Boolean))];
+                const osLine = [device.os, device.appVersion ? `v${device.appVersion}` : '', [device.manufacturer, device.model].filter(Boolean).join(' ')].filter(Boolean).join(' · ');
+                const specs = [device.cpu, device.gpu, device.ram ? `ОЗУ ${device.ram}` : ''].filter(Boolean).join(' · ');
+                return `<div class="p-3 rounded-xl bg-bgCard border border-white/10 space-y-1.5">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <div class="text-gray-100 font-bold truncate">${online ? '<span class="inline-block w-1.5 h-1.5 rounded-full bg-neonGreen mr-1.5"></span>' : ''}${escapeAdminHtml(device.computerName || 'ПК без имени')}<span class="text-gray-500 font-normal"> · ${escapeAdminHtml(device.username || 'пользователь неизвестен')}</span></div>
+                            <div class="text-neonGreen break-all">IP: ${escapeAdminHtml(ips.join(', ') || '—')}</div>
+                        </div>
+                        <div class="text-right text-gray-500 shrink-0">${escapeAdminHtml(formatAdminDate(device.lastSeen))}${device.elevated ? ' · админ' : ''}</div>
+                    </div>
+                    <div class="text-gray-400 break-all">${escapeAdminHtml(osLine || 'ОС неизвестна')}</div>
+                    ${specs ? `<div class="text-gray-500 break-all">${escapeAdminHtml(specs)}</div>` : ''}
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 text-gray-500">
+                        <span>запусков: <b class="text-gray-300">${Number(device.launches) || 0}</b></span>
+                        <span>сессий: <b class="text-gray-300">${Number(device.sessions) || 0}</b></span>
+                        <span>событий: <b class="text-gray-300">${Number(device.eventsCount) || 0}</b></span>
+                        <span>первый раз: ${escapeAdminHtml(formatAdminDate(device.firstSeen))}</span>
+                    </div>
+                    <div class="text-gray-600 break-all">ID: ${escapeAdminHtml(device.deviceId)}</div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderTelemetryEvents(payload) {
+            const list = document.getElementById('telemetryEventsLog');
+            const countEl = document.getElementById('telemetryEventsCount');
+            if (!list) return;
+            const items = Array.isArray(payload && payload.items) ? payload.items : [];
+            if (countEl) countEl.textContent = `${Number(payload && payload.total) || items.length} всего`;
+            if (!items.length) {
+                list.innerHTML = '<div class="text-gray-500 py-2">Журнал пуст. Здесь появятся запуски приложения и действия пользователей.</div>';
+                return;
+            }
+            const typeLabels = { launch: 'запуск', action: 'действие', view: 'раздел', update: 'обновление', session: 'сессия' };
+            list.innerHTML = items.slice(0, 120).map((event) => {
+                const ok = event.ok !== false;
+                const params = event.params && typeof event.params === 'object' && Object.keys(event.params).length
+                    ? JSON.stringify(event.params)
+                    : '';
+                const meta = [event.computerName || '', event.username ? `(${event.username})` : '', event.deviceId ? `ID ${String(event.deviceId).slice(0, 8)}…` : ''].filter(Boolean).join(' ');
+                return `<div class="p-3 rounded-xl bg-bgCard border border-white/10 space-y-1">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0">
+                            <span class="${ok ? 'text-neonGreen' : 'text-red-300'} font-bold">${escapeAdminHtml(event.action)}</span>
+                            <span class="text-gray-500"> · ${escapeAdminHtml(typeLabels[event.type] || event.type || 'событие')}${event.durationMs != null ? ` · ${Number(event.durationMs)} мс` : ''}</span>
+                        </div>
+                        <div class="text-right text-gray-500 shrink-0">${escapeAdminHtml(formatAdminDate(event.ts))}</div>
+                    </div>
+                    <div class="text-gray-400 break-all">${escapeAdminHtml([event.ip || 'IP неизвестен', meta].filter(Boolean).join(' · '))}</div>
+                    ${params ? `<div class="text-gray-300 break-all">${escapeAdminHtml(params)}</div>` : ''}
+                    ${event.error ? `<div class="text-red-300 break-all">${escapeAdminHtml(ok ? '' : event.error)}</div>` : ''}
+                    ${ok ? '' : (event.error ? '' : '<div class="text-red-300">Не выполнено</div>')}
+                </div>`;
+            }).join('');
+        }
+
+        setInterval(() => {
+            if (!currentAdminUser || adminCurrentTab !== 'telemetry' || telemetryLoading || document.hidden) return;
+            const { url, token } = telemetryConnectionInputs();
+            if (url && token) loadTelemetry(false);
+        }, 15000);
 
         // ==================== СТАРТ АДМИН-ПАНЕЛИ ====================
         (async function initAdminPage() {

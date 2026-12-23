@@ -1,10 +1,10 @@
 {
-  "version": "0.1.1",
-  "notes": "Автоматические обновления приложения\n• Приложение само проверяет обновления при запуске и предлагает установить новую версию\n• Установщик обновления подписывается Ed25519 и проверяется встроенным публичным ключом\n• Кнопка «Проверить обновления» и индикатор прогресса загрузки в верхней панели",
-  "pub_date": "2026-12-22T14:17:31.447Z",
+  "version": "0.1.3",
+  "notes": "Функции из DE3NAKE: Discord, мышь, сеть и новые кэши\n• 13 новых твиков из DE3NAKE: Discord без аппаратного ускорения, скорость мыши 1:1, шлейф и тень курсора, залипание и фильтр клавиш, ToggleKeys, горячая клавиша контраста, NumLock при входе, резерв QoS, политики Chrome и спящие вкладки Edge\n• Новый тип операций json: правка settings.json приложений в профиле пользователя с бэкапом и точным откатом; тип spi: тень и шлейф курсора через SystemParametersInfo\n• Новые цели очистки: кэш Discord, Telegram Desktop, Steam и кэш шейдеров GPU (NVIDIA, AMD, Intel, DirectX)\n• Очистка показывает бейджи риска и администратора, появилась кнопка «Выбрать безопасные»; в каталоге твиков — фильтр «Только безопасные»",
+  "pub_date": "2026-12-23T16:50:30.716Z",
   "platforms": {
     "windows-x86_64": {
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUckpubjY3OU5FNVBNNnBjMUFxK3NRelF3d0tpQmg4QXNTMVRIN01FREI3Q2szSXhFNXZJcXdkRmZKS0d0OEI2OUZ6RUFjOThvQ25lRjNJQ0QydGdvaWNSbmdQaWZtQ0FFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3OTQ5MDUxCWZpbGU6RG9wIE9QVElNSVpFXzAuMS4xX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuMQpibHVEbTB3MGc5SnFpUzFsVWlJSzJ3bTI5SUtBSi9NK3RlbDF1VFFHZ25kSmZNb3RUbmt5Sk5hbDZWT0I2eGlGMEhjYzRWMVdTWmVXWDYzSEhSRjJCUT09Cg==",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUckpubjY3OU5FNUw3YkZoZVJ6dG4zOHkxVURTQUlFRFZreWdmWjFkWXRCK0lROCt5MUttT3NnRmJTcXFzelFHUWFsNEpyaGtQdXY1SFl1d2JkSDhmUVhFQTh2NHFSSEFNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MDQ0NjMwCWZpbGU6RG9wIE9QVElNSVpFXzAuMS4zX3g2NC1zZXR1cC5leGUJdmVyc2lvbjowLjEuMwoybm9VYlhGRkQvTUxIQ2ZTTkRndlNVTzluWkRKTWkzd0sxTHRtVUNmZEF0bTJnaTg1eEpNWG1jeDQ5K0FqZEFuS3FZdjFvUkRoUURNZm5yRUZLSldBQT09Cg==",
       "url": "https://qwert213m333.github.io/dop-optimize/downloads/Dop-OPTIMIZE-Setup.exe"
     }
   }
