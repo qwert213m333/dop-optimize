@@ -1,4 +1,4 @@
-/* Dop opti — интерактивные возможности сайта: симулятор буста, тур по приложению,
+/* Dop OPTIMIZE — интерактивные возможности сайта: симулятор буста, тур по приложению,
    каталог твиков, квиз «Сколько FPS ты теряешь?», Discord-счётчик, «Что нового» и parallax. */
 (function (global) {
     'use strict';
@@ -451,10 +451,17 @@
     function initBoostSimulator() {
         var section = document.getElementById('boost-simulator');
         if (!section) return;
-        var cpuSel = document.getElementById('simCpu');
-        var gpuSel = document.getElementById('simGpu');
-        var ramSel = document.getElementById('simRam');
-        var resSel = document.getElementById('simRes');
+        // Калькулятор и симулятор делят одни и те же поля железа, игры и разрешения.
+        var calcCpu = document.getElementById('calcCpu');
+        var calcGpu = document.getElementById('calcGpu');
+        var calcRam = document.getElementById('calcRam');
+        var calcRes = document.getElementById('calcRes');
+        var gameSel = document.getElementById('calcGame');
+        var sharedSelects = Boolean(calcCpu && calcGpu && calcRam && calcRes);
+        var cpuSel = calcCpu || document.getElementById('simCpu');
+        var gpuSel = calcGpu || document.getElementById('simGpu');
+        var ramSel = calcRam || document.getElementById('simRam');
+        var resSel = calcRes || document.getElementById('simRes');
         var slider = document.getElementById('simMixSlider');
         var canvas = document.getElementById('simFrametimeCanvas');
         if (!cpuSel || !gpuSel || !ramSel || !resSel || !slider || !canvas) return;
@@ -473,20 +480,22 @@
             });
             if (selected && map[selected]) select.value = selected;
         };
-        fillSelect(cpuSel, db.cpus, SIM_DEFAULTS.cpu);
-        fillSelect(gpuSel, db.gpus, SIM_DEFAULTS.gpu);
-        fillSelect(ramSel, db.rams, SIM_DEFAULTS.ram);
-        resSel.innerHTML = '';
-        Object.keys(RESOLUTIONS).forEach(function (key) {
-            var option = document.createElement('option');
-            option.value = key;
-            option.textContent = RESOLUTIONS[key].label;
-            resSel.appendChild(option);
-        });
-        resSel.value = SIM_DEFAULTS.res;
+        if (!sharedSelects) {
+            fillSelect(cpuSel, db.cpus, SIM_DEFAULTS.cpu);
+            fillSelect(gpuSel, db.gpus, SIM_DEFAULTS.gpu);
+            fillSelect(ramSel, db.rams, SIM_DEFAULTS.ram);
+            resSel.innerHTML = '';
+            Object.keys(RESOLUTIONS).forEach(function (key) {
+                var option = document.createElement('option');
+                option.value = key;
+                option.textContent = RESOLUTIONS[key].label;
+                resSel.appendChild(option);
+            });
+            resSel.value = SIM_DEFAULTS.res;
+        }
 
         var valid = {
-            games: SIM_GAMES.map(function (game) { return game.id; }),
+            games: Object.keys(db.games),
             cpus: Object.keys(db.cpus),
             gpus: Object.keys(db.gpus),
             rams: Object.keys(db.rams),
@@ -511,7 +520,14 @@
         gpuSel.value = state.gpu;
         ramSel.value = state.ram;
         resSel.value = state.res;
+        if (gameSel && db.games[state.game]) gameSel.value = state.game;
         slider.value = String(state.mix);
+
+        // Если поля общие с калькулятором, синхронизируем его цифры с параметрами из URL.
+        // Слушатель dop-calc-change подключается ниже, поэтому этот вызов его не запустит.
+        if (sharedSelects && typeof global.recalculatePcBoost === 'function') {
+            try { global.recalculatePcBoost(); } catch (error) { /* калькулятор не критичен для симулятора */ }
+        }
 
         var result = null;
         var series = null;
@@ -576,7 +592,7 @@
             var subtitle = document.getElementById('simGraphSubtitle');
             if (subtitle) {
                 if (result.mix <= 0.001) subtitle.textContent = 'Сток: пики и микрофризы';
-                else if (result.mix >= 0.999) subtitle.textContent = 'Dop opti: ровная линия и стабильный 1% Low';
+                else if (result.mix >= 0.999) subtitle.textContent = 'Dop OPTIMIZE: ровная линия и стабильный 1% Low';
                 else subtitle.textContent = 'Переход: ' + currentPct + '% пути к бусту';
             }
             canvas.setAttribute('aria-label', 'График времени кадра: сток ' + result.stockAvg + ' FPS, после ' + result.boostAvg + ' FPS, сейчас ' + result.currentAvg + ' FPS');
@@ -813,14 +829,35 @@
                 var game = tab.getAttribute('data-sim-game');
                 if (!db.games[game] || state.game === game) return;
                 state.game = game;
+                if (gameSel) gameSel.value = game;
                 syncGameTabs();
                 refresh(true);
             });
         });
-        cpuSel.addEventListener('change', function () { state.cpu = cpuSel.value; refresh(true); });
-        gpuSel.addEventListener('change', function () { state.gpu = gpuSel.value; refresh(true); });
-        ramSel.addEventListener('change', function () { state.ram = ramSel.value; refresh(true); });
-        resSel.addEventListener('change', function () { state.res = resSel.value; refresh(true); });
+
+        // Общие поля калькулятора: изменения приходят событием dop-calc-change
+        // (его отправляет recalculatePcBoost после пересчёта, в том числе из пресетов).
+        var syncFromInputs = function () {
+            var changed = false;
+            if (cpuSel.value && cpuSel.value !== state.cpu) { state.cpu = cpuSel.value; changed = true; }
+            if (gpuSel.value && gpuSel.value !== state.gpu) { state.gpu = gpuSel.value; changed = true; }
+            if (ramSel.value && ramSel.value !== state.ram) { state.ram = ramSel.value; changed = true; }
+            if (resSel.value && resSel.value !== state.res) { state.res = resSel.value; changed = true; }
+            if (gameSel && gameSel.value && gameSel.value !== state.game && db.games[gameSel.value]) {
+                state.game = gameSel.value;
+                changed = true;
+            }
+            if (changed) refresh(true);
+        };
+        if (sharedSelects) {
+            document.addEventListener('dop-calc-change', syncFromInputs);
+        } else {
+            cpuSel.addEventListener('change', syncFromInputs);
+            gpuSel.addEventListener('change', syncFromInputs);
+            ramSel.addEventListener('change', syncFromInputs);
+            resSel.addEventListener('change', syncFromInputs);
+            if (gameSel) gameSel.addEventListener('change', syncFromInputs);
+        }
         slider.addEventListener('input', function () {
             state.mix = Math.max(0, Math.min(100, Number(slider.value) || 0));
             refresh(true);
@@ -846,7 +883,7 @@
                     ? window.location.origin + window.location.pathname + buildSimQuery(state)
                     : buildSimQuery(state);
                 var lines = [
-                    'Dop opti — симулятор буста',
+                    'Dop OPTIMIZE — симулятор буста',
                     'Игра: ' + result.gameTitle + ' · Разрешение: ' + result.resLabel,
                     'ПК: ' + result.cpuLabel + ' / ' + result.gpuLabel + ' / ' + result.ramLabel,
                     'До: ' + result.stockAvg + ' FPS (1% Low ' + result.stockLow + ' FPS)',
@@ -948,7 +985,7 @@
         ctx.textBaseline = 'alphabetic';
         ctx.fillStyle = '#f2f2f2';
         ctx.font = '800 22px "JetBrains Mono", Consolas, monospace';
-        ctx.fillText('DOP OPTI', 64, 84);
+        ctx.fillText('DOP OPTIMIZE', 64, 84);
         ctx.fillStyle = '#8f8f8f';
         ctx.font = '600 15px "JetBrains Mono", Consolas, monospace';
         ctx.textAlign = 'right';
@@ -1161,7 +1198,32 @@
         var data = global.DOP_SITE_DATA;
         var tweaks = data && Array.isArray(data.tweaks) ? data.tweaks : [];
         if (!tweaks.length) {
-            listEl.innerHTML = '<div class="text-sm text-gray-400">Каталог временно недоступен.</div>';
+            // Данные каталога подключаются из site-data.js: если их нет, ждём не дольше 3.5 с
+            // и показываем статичную заглушку вместо вечной «Загрузки…».
+            var countEl0 = document.getElementById('tweakCount');
+            var statsEl0 = document.getElementById('catalogStats');
+            var fallbackShown = false;
+            var showCatalogFallback = function () {
+                if (fallbackShown || listEl.children.length) return;
+                fallbackShown = true;
+                if (countEl0) countEl0.textContent = 'Каталог временно недоступен';
+                if (statsEl0) statsEl0.innerHTML = '';
+                listEl.innerHTML = '<div class="text-sm text-gray-400">Каталог 246 твиков сейчас недоступен: данные не загрузились. Обновите страницу или откройте <a href="changelog.html" class="text-neonGreen underline">страницу обновлений</a>.</div>';
+            };
+            var waitStarted = Date.now();
+            var waitForCatalogData = function () {
+                if (fallbackShown) return;
+                var delayed = global.DOP_SITE_DATA;
+                if (delayed && Array.isArray(delayed.tweaks) && delayed.tweaks.length) {
+                    clearTimeout(catalogFallbackTimer);
+                    initTweakCatalog();
+                    return;
+                }
+                if (Date.now() - waitStarted >= 3500) { showCatalogFallback(); return; }
+                setTimeout(waitForCatalogData, 100);
+            };
+            var catalogFallbackTimer = setTimeout(showCatalogFallback, 3500);
+            waitForCatalogData();
             return;
         }
 
@@ -1407,10 +1469,10 @@
                     : 'https://qwert213m333.github.io/dop-optimize/';
                 var shareUrl = baseUrl + '#fps-quiz';
                 var topLosses = state.result.losses.slice(0, 3).map(function (item) { return item.label; }).join(', ');
-                var text = 'Dop opti — тест «Сколько FPS ты теряешь?»: индекс потерь ' + state.result.score + '/100 (до −'
+                var text = 'Dop OPTIMIZE — тест «Сколько FPS ты теряешь?»: индекс потерь ' + state.result.score + '/100 (до −'
                     + state.result.lossPct + '% FPS). Главные потери: ' + (topLosses || 'не найдены') + '. Пройди тест: ' + shareUrl;
                 if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
-                    navigator.share({ title: 'Сколько FPS ты теряешь? — Dop opti', text: text, url: shareUrl })
+                    navigator.share({ title: 'Сколько FPS ты теряешь? — Dop OPTIMIZE', text: text, url: shareUrl })
                         .then(function () { if (statusEl) statusEl.textContent = 'Отправлено.'; })
                         .catch(function () {
                             copyText(text, function (ok) {
@@ -1438,7 +1500,7 @@
         ctx.textBaseline = 'alphabetic';
         ctx.fillStyle = '#f2f2f2';
         ctx.font = '800 22px "JetBrains Mono", Consolas, monospace';
-        ctx.fillText('DOP OPTI', 64, 84);
+        ctx.fillText('DOP OPTIMIZE', 64, 84);
         ctx.fillStyle = '#8f8f8f';
         ctx.font = '600 15px "JetBrains Mono", Consolas, monospace';
         ctx.textAlign = 'right';
@@ -1554,8 +1616,8 @@
 
         var fallback = function () {
             box.setAttribute('data-state', 'fallback');
-            textEl.textContent = 'Сообщество Dop opti в Discord';
-            box.setAttribute('aria-label', 'Сообщество Dop opti в Discord');
+            textEl.textContent = 'Сообщество Dop OPTIMIZE в Discord';
+            box.setAttribute('aria-label', 'Сообщество Dop OPTIMIZE в Discord');
             if (noteEl) noteEl.textContent = 'Живой счётчик сейчас недоступен — загляни в сообщество по кнопке ниже.';
         };
 
@@ -1566,7 +1628,14 @@
 
         if (typeof fetch !== 'function') { fallback(); return; }
         var controller = typeof AbortController === 'function' ? new AbortController() : null;
-        var timer = controller ? setTimeout(function () { controller.abort(); }, 6500) : null;
+        var settled = false;
+        var timeoutMs = 3500;
+        var timer = setTimeout(function () {
+            if (settled) return;
+            settled = true;
+            if (controller) controller.abort();
+            fallback();
+        }, timeoutMs);
         var options = { headers: { Accept: 'application/json' } };
         if (controller) options.signal = controller.signal;
         fetch(endpoint, options)
@@ -1575,6 +1644,9 @@
                 return response.json();
             })
             .then(function (payload) {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
                 var data = {
                     memberCount: Number(payload.approximate_member_count),
                     onlineCount: Number(payload.approximate_presence_count),
@@ -1583,8 +1655,12 @@
                 if (!apply(data, false)) { fallback(); return; }
                 try { sessionStorage.setItem(cacheKey, JSON.stringify({ ts: Date.now(), data: data })); } catch (error) { /* ignore */ }
             })
-            .catch(function () { fallback(); })
-            .then(function () { if (timer) clearTimeout(timer); });
+            .catch(function () {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                fallback();
+            });
     }
 
     // ==================== «ЧТО НОВОГО» ====================
@@ -1593,7 +1669,26 @@
         if (!listEl) return;
         var data = global.DOP_SITE_DATA;
         if (!data || !data.release) {
-            listEl.innerHTML = '<div class="text-sm text-gray-400">Данные об обновлениях пока недоступны.</div>';
+            var fallbackShown = false;
+            var showWhatsNewFallback = function () {
+                if (fallbackShown) return;
+                fallbackShown = true;
+                listEl.innerHTML = '<div class="text-sm text-gray-400">Список обновлений временно недоступен. Актуальную версию и историю изменений смотрите на <a href="changelog.html" class="text-neonGreen underline">странице «Что нового»</a>.</div>';
+            };
+            var waitStarted = Date.now();
+            var waitForWhatsNew = function () {
+                if (fallbackShown) return;
+                var delayed = global.DOP_SITE_DATA;
+                if (delayed && delayed.release) {
+                    clearTimeout(whatsNewFallbackTimer);
+                    initWhatsNew();
+                    return;
+                }
+                if (Date.now() - waitStarted >= 3500) { showWhatsNewFallback(); return; }
+                setTimeout(waitForWhatsNew, 100);
+            };
+            var whatsNewFallbackTimer = setTimeout(showWhatsNewFallback, 3500);
+            waitForWhatsNew();
             return;
         }
         var release = data.release;
