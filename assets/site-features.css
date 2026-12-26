@@ -676,3 +676,424 @@
     }
     .discord-counter[data-state="live"] .discord-live-dot { animation: none !important; }
 }
+
+
+/* ==================== COCKPIT: КАЛЬКУЛЯТОР + СИМУЛЯТОР ==================== */
+.calc-cockpit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    align-items: stretch;
+    margin-bottom: 18px;
+}
+.cockpit-col { min-width: 0; display: flex; flex-direction: column; }
+.cockpit-col > .glass-card { flex: 1 1 auto; }
+@media (min-width: 1100px) {
+    .calc-cockpit { grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr); gap: 20px; }
+}
+
+.calc-step {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 3px 10px 3px 8px;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 250, 112, 0.22);
+    background: rgba(201, 250, 112, 0.08);
+    color: #c9fa70;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    line-height: 1.5;
+}
+.calc-step svg { width: 13px; height: 13px; }
+
+.calc-inputs-card {
+    padding: 20px;
+    border-radius: 18px;
+    background-color: rgba(11, 15, 12, 0.94);
+    background-image: radial-gradient(120% 80% at 0% 0%, rgba(201, 250, 112, 0.06), transparent 58%);
+}
+.calc-inputs-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.calc-inputs-title {
+    margin-top: 6px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #f5f9f1;
+    line-height: 1.2;
+}
+.calc-inputs-count {
+    flex: none;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #b7c2b2;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.calc-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+.calc-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; position: relative; }
+.calc-field.calc-field--wide { grid-column: 1 / -1; }
+.calc-field > label { font-size: 10.5px; letter-spacing: 0.06em; color: #b7c2b2; min-height: 16px; }
+.calc-field > label svg { flex: none; }
+.calc-field > select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: #0a0f0b;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #f2f6ef;
+    font-size: 12px;
+}
+.calc-field.is-picker-ready > select {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    opacity: 0;
+    pointer-events: none;
+    clip-path: inset(50%);
+    overflow: hidden;
+}
+
+/* Брендовые акценты выпадающих списков: Intel — синий, AMD — красный, NVIDIA — зелёный */
+.calc-picker[data-brand="intel"],
+.calc-picker-option[data-brand="intel"],
+.calc-picker-group[data-brand="intel"] {
+    --brand: #4c8dff;
+    --brand-soft: rgba(76, 141, 255, 0.16);
+    --brand-line: rgba(76, 141, 255, 0.5);
+    --brand-glow: rgba(76, 141, 255, 0.42);
+}
+.calc-picker[data-brand="amd"],
+.calc-picker-option[data-brand="amd"],
+.calc-picker-group[data-brand="amd"] {
+    --brand: #ff5a52;
+    --brand-soft: rgba(255, 90, 82, 0.16);
+    --brand-line: rgba(255, 90, 82, 0.5);
+    --brand-glow: rgba(255, 90, 82, 0.42);
+}
+.calc-picker[data-brand="nvidia"],
+.calc-picker-option[data-brand="nvidia"],
+.calc-picker-group[data-brand="nvidia"] {
+    --brand: #76b900;
+    --brand-soft: rgba(118, 185, 0, 0.16);
+    --brand-line: rgba(118, 185, 0, 0.5);
+    --brand-glow: rgba(118, 185, 0, 0.42);
+}
+.calc-picker[data-brand="neutral"],
+.calc-picker-option[data-brand="neutral"],
+.calc-picker-group[data-brand="neutral"] {
+    --brand: #c9fa70;
+    --brand-soft: rgba(201, 250, 112, 0.14);
+    --brand-line: rgba(201, 250, 112, 0.42);
+    --brand-glow: rgba(201, 250, 112, 0.36);
+}
+
+.calc-picker { position: relative; min-width: 0; }
+.calc-picker-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 46px;
+    padding: 9px 11px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(5, 8, 6, 0.55));
+    color: #f2f6ef;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.25s ease, background 0.2s ease;
+}
+.calc-picker-btn:hover {
+    border-color: var(--brand-line);
+    background: linear-gradient(180deg, var(--brand-soft), rgba(5, 8, 6, 0.7));
+    box-shadow: 0 10px 26px -18px var(--brand-glow);
+}
+.calc-picker-btn:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+}
+.calc-picker.is-open .calc-picker-btn {
+    border-color: var(--brand-line);
+    box-shadow: 0 0 0 3px var(--brand-soft), 0 16px 34px -22px var(--brand-glow);
+}
+.calc-picker-dot {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--brand);
+    box-shadow: 0 0 10px var(--brand-glow), 0 0 0 3px var(--brand-soft);
+}
+.calc-picker-value {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.calc-picker-caret {
+    flex: none;
+    font-size: 10px;
+    line-height: 1;
+    color: #8f9a8d;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+.calc-picker.is-open .calc-picker-caret { transform: rotate(180deg); color: var(--brand); }
+.calc-picker-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: auto;
+    z-index: 40;
+    width: max-content;
+    min-width: 100%;
+    max-width: min(340px, calc(100vw - 48px));
+    max-height: 326px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 6px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: linear-gradient(180deg, #0c110d, #080b09);
+    box-shadow: 0 24px 54px -20px rgba(0, 0, 0, 0.96), 0 0 0 1px rgba(0, 0, 0, 0.9), 0 0 36px -20px var(--brand-glow);
+    animation: calcPickerIn 0.16s ease;
+}
+.calc-picker-menu[hidden] { display: none !important; }
+.calc-field:nth-child(2) .calc-picker-menu,
+.calc-field:nth-child(4) .calc-picker-menu { left: auto; right: 0; }
+.calc-field.calc-field--wide .calc-picker-menu { left: 0; right: auto; }
+.calc-picker-group + .calc-picker-group {
+    margin-top: 4px;
+    padding-top: 4px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.calc-picker-group-label {
+    padding: 5px 8px 3px;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--brand);
+}
+.calc-picker-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 8px 9px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+    color: #d4dcd0;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.35;
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.calc-picker-option:hover,
+.calc-picker-option:focus-visible {
+    outline: none;
+    background: rgba(255, 255, 255, 0.07);
+    color: #ffffff;
+}
+.calc-picker-option[aria-selected="true"] {
+    background: var(--brand-soft);
+    color: #ffffff;
+    box-shadow: inset 0 0 0 1px var(--brand-line);
+}
+.calc-picker-option[aria-selected="true"]::after {
+    content: '✓';
+    margin-left: auto;
+    color: var(--brand);
+    font-weight: 800;
+}
+@keyframes calcPickerIn {
+    from { opacity: 0; translate: 0 -4px; }
+    to { opacity: 1; translate: 0 0; }
+}
+
+.calc-inputs-card > p {
+    margin: 12px 0 0;
+    font-size: 11px;
+    line-height: 1.55;
+    color: #7d8a79;
+}
+.calc-diag {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(201, 250, 112, 0.14);
+    font-size: 12px;
+}
+.calc-diag > div:first-child { flex: 1 1 240px; min-width: 0; }
+.calc-diag > div:first-child > div { min-width: 0; }
+.calc-diag .font-mono { font-size: 10.5px; }
+
+/* Правая колонка: симулятор как приборная панель */
+.sim-cockpit {
+    padding: 20px;
+    border-radius: 18px;
+    background-color: rgba(11, 15, 12, 0.94);
+}
+.sim-cockpit-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.sim-cockpit-title {
+    margin: 6px 0 0;
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: #f5f9f1;
+}
+.sim-cockpit-title span {
+    color: #c9fa70;
+    text-shadow: 0 0 26px rgba(201, 250, 112, 0.35);
+}
+.sim-live-badge {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(201, 250, 112, 0.26);
+    background: rgba(201, 250, 112, 0.08);
+    color: #c9fa70;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.sim-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #c9fa70;
+    box-shadow: 0 0 8px rgba(201, 250, 112, 0.9);
+    animation: simLivePulse 2s ease-in-out infinite;
+}
+@keyframes simLivePulse {
+    0%, 100% { opacity: 0.45; transform: scale(0.85); }
+    50% { opacity: 1; transform: scale(1.1); }
+}
+.sim-cockpit-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.sim-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    align-content: stretch;
+}
+.sim-kpi { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+@media (min-width: 1200px) {
+    .sim-cockpit-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: stretch; }
+    .sim-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.sim-graph-block { margin-top: 14px; }
+.sim-stat-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.sim-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.sim-footnote { margin: 12px 0 0; font-size: 10.5px; line-height: 1.55; color: #7d8a79; }
+
+/* Спойлер «Как мы считаем процессы и FPS?» */
+.process-spoiler {
+    margin: 0 0 18px;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(10, 14, 11, 0.74);
+    overflow: hidden;
+}
+.process-spoiler-summary {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+    transition: background 0.2s ease;
+}
+.process-spoiler-summary::-webkit-details-marker { display: none; }
+.process-spoiler-summary:hover { background: rgba(201, 250, 112, 0.04); }
+.process-spoiler-summary:focus-visible { outline: 2px solid #c9fa70; outline-offset: -2px; border-radius: 18px; }
+.process-spoiler-icon {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    border: 1px solid rgba(201, 250, 112, 0.24);
+    background: rgba(201, 250, 112, 0.09);
+    color: #c9fa70;
+}
+.process-spoiler-text { display: flex; flex-direction: column; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.process-spoiler-text b { font-size: 13.5px; font-weight: 800; color: #f2f6ef; line-height: 1.3; }
+.process-spoiler-text small { font-size: 11.5px; color: #8f9a8d; line-height: 1.4; }
+.process-spoiler-chevron { flex: none; color: #c9fa70; font-size: 13px; transition: transform 0.2s ease; }
+.process-spoiler[open] .process-spoiler-chevron { transform: rotate(180deg); }
+.process-spoiler-body { padding: 16px 18px 18px; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+
+@media (max-width: 639px) {
+    .calc-inputs-card, .sim-cockpit { padding: 16px; }
+    .calc-diag { align-items: flex-start; }
+    .sim-cockpit-title { font-size: 18px; }
+}
+@media (max-width: 559px) {
+    .sim-kpi-grid, .sim-stat-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sim-actions { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 479px) {
+    .calc-fields { grid-template-columns: minmax(0, 1fr); }
+    .calc-picker-menu { max-width: calc(100vw - 56px); }
+    .calc-field:nth-child(2) .calc-picker-menu,
+    .calc-field:nth-child(4) .calc-picker-menu { left: 0; right: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .calc-picker-menu { animation: none !important; }
+    .sim-live-dot { animation: none !important; }
+    .process-spoiler-chevron, .calc-picker-caret { transition: none !important; }
+}

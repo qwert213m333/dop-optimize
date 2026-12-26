@@ -140,13 +140,15 @@
     function formatRuDate(input) {
         var date;
         if (typeof input === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(input)) {
-            date = new Date(input + 'T12:00:00');
+            var parts = input.split('-').map(Number);
+            date = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12));
         } else {
             date = new Date(input);
         }
         if (isNaN(date.getTime())) return String(input || '');
         try {
-            return date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+            // UTC фиксирует дату релиза одинаково для всех часовых поясов (19:02 UTC = 25 декабря)
+            return date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
         } catch (error) {
             return date.toISOString().slice(0, 10);
         }

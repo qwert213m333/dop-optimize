@@ -23,6 +23,26 @@
         var lightboxOpen = false;
         var activeIndex = 0;
 
+        var hotspots = document.getElementById('deckHotspots');
+        var hotspotButtons = hotspots
+            ? Array.prototype.slice.call(hotspots.querySelectorAll('.deck-hotspot'))
+            : [];
+
+        function closeHotspots(except) {
+            hotspotButtons.forEach(function (button) {
+                if (button === except) return;
+                button.classList.remove('is-open');
+                button.setAttribute('aria-expanded', 'false');
+            });
+        }
+
+        function syncHotspots() {
+            if (!hotspots) return;
+            var show = activeIndex === 0;
+            hotspots.hidden = !show;
+            if (!show) closeHotspots(null);
+        }
+
         function pad(value) {
             return value < 10 ? '0' + value : String(value);
         }
@@ -64,6 +84,7 @@
             if (caption) caption.innerHTML = slide.caption;
             if (counter) counter.textContent = pad(next + 1) + ' / ' + pad(tabs.length);
             if (windowTitle) windowTitle.textContent = 'Dop OPTIMIZE — ' + slide.title;
+            syncHotspots();
             if (lightboxOpen) syncLightbox();
             if (options && options.preload) {
                 [next + 1, next - 1].forEach(function (neighbor) {
@@ -77,6 +98,7 @@
         function openLightbox(index) {
             if (!lightbox) return;
             selectSlide(typeof index === 'number' ? index : activeIndex);
+            closeHotspots(null);
             lightboxOpen = true;
             lightbox.hidden = false;
             document.body.style.overflow = 'hidden';
@@ -115,6 +137,29 @@
             });
         });
 
+        hotspotButtons.forEach(function (button) {
+            button.addEventListener('click', function (event) {
+                event.preventDefault();
+                event.stopPropagation();
+                var willOpen = !button.classList.contains('is-open');
+                closeHotspots(button);
+                button.classList.toggle('is-open', willOpen);
+                button.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            });
+            button.addEventListener('keydown', function (event) {
+                if (event.key !== 'Escape') return;
+                event.stopPropagation();
+                closeHotspots(null);
+                button.blur();
+            });
+        });
+        document.addEventListener('click', function (event) {
+            if (!hotspotButtons.length) return;
+            var target = event.target;
+            if (target && target.closest && target.closest('.deck-hotspot')) return;
+            closeHotspots(null);
+        });
+
         if (mainButton) {
             mainButton.addEventListener('click', function () { openLightbox(activeIndex); });
         }
@@ -127,6 +172,11 @@
             });
         }
         document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && hotspotButtons.length) {
+                var focused = document.activeElement;
+                closeHotspots(null);
+                if (focused && focused.classList && focused.classList.contains('deck-hotspot')) focused.blur();
+            }
             if (!lightboxOpen) return;
             if (event.key === 'Escape') { event.preventDefault(); closeLightbox(); }
             if (event.key === 'ArrowLeft') { event.preventDefault(); stepLightbox(-1); }

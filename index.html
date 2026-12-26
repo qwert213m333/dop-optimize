@@ -83,6 +83,54 @@
             max-width: 100%;
             min-width: 0;
         }
+        /* Моноширинный шрифт для всех цифр, ID и технических метрик (работает и без Tailwind CDN) */
+        .font-mono,
+        code,
+        kbd,
+        samp,
+        .num,
+        .calc-picker-btn,
+        .calc-picker-option,
+        .calc-picker-group,
+        .calc-step,
+        .calc-inputs-count,
+        #stockAvgFps,
+        #stockLowFps,
+        #stockInputLag,
+        #stockProcesses,
+        #calcBonusBadge,
+        #simCurrentFps,
+        #simCurrentLow,
+        #simGainFps,
+        #simLowGain,
+        #simJitter,
+        #simLag,
+        #simStockFps,
+        #simBoostFps,
+        #simBonus,
+        #simGameStat,
+        #simMixPercent,
+        #simMixLabel,
+        #releaseVersion,
+        #releaseDate,
+        #releaseSize,
+        #releaseSha,
+        .cat-id,
+        .updates-sha code,
+        .changelog-meta,
+        .sim-kpi-value,
+        .sim-kpi-sub,
+        .sim-kpi-label,
+        .sim-stat b,
+        .sim-stat span,
+        .deck-stage-counter,
+        .deck-hotspot-tip b {
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-variant-numeric: tabular-nums;
+        }
+        body {
+            font-variant-numeric: tabular-nums;
+        }
 
         /* Киберспортивная сетка на фоне */
         .cyber-grid {
@@ -939,6 +987,8 @@
     </div>
     <canvas class="fx-particles" id="fxParticles" aria-hidden="true"></canvas>
     <div class="fx-spotlight" id="fxSpotlight" aria-hidden="true"></div>
+    <!-- Полупрозрачная зернистость поверх тёмного фона -->
+    <div class="fx-noise" id="fxNoise" aria-hidden="true"></div>
 
     <!-- ==================== ШАПКА САЙТА ==================== -->
     <header class="site-header sticky top-0 z-40 border-b border-neonGreen/15 bg-bgDark/95">
@@ -1175,7 +1225,7 @@
     <div class="fx-marquee" aria-hidden="true">
         <div class="fx-marquee-track">
             <div class="fx-marquee-group">
-                <span class="fx-marquee-item"><i></i>246 твика Windows</span>
+                <span class="fx-marquee-item"><i></i>246 твиков Windows</span>
                 <span class="fx-marquee-item"><i></i>Таймер 0,5 мс</span>
                 <span class="fx-marquee-item"><i></i>Core Parking OFF</span>
                 <span class="fx-marquee-item"><i></i>AMD Adrenalin Auto-Tune</span>
@@ -1187,7 +1237,7 @@
                 <span class="fx-marquee-item"><i></i>Быстрый буст и снимки системы</span>
             </div>
             <div class="fx-marquee-group">
-                <span class="fx-marquee-item"><i></i>246 твика Windows</span>
+                <span class="fx-marquee-item"><i></i>246 твиков Windows</span>
                 <span class="fx-marquee-item"><i></i>Таймер 0,5 мс</span>
                 <span class="fx-marquee-item"><i></i>Core Parking OFF</span>
                 <span class="fx-marquee-item"><i></i>AMD Adrenalin Auto-Tune</span>
@@ -1377,7 +1427,7 @@
                     Калькулятор и <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-gray-400">симулятор буста</span> для твоей сборки
                 </h2>
                 <p class="text-gray-400 mt-3 text-sm sm:text-base leading-relaxed">
-                    Один набор полей для расчёта и симулятора: выбери готовый пресет или «Мой ПК» и укажи процессор, видеокарту, ОЗУ, состояние Windows, игру и разрешение. Калькулятор покажет ориентировочный FPS, плавность 1% Low, задержку ввода и рекомендацию по тарифу, а симулятор ниже — интерактивный график фреймтайма «до → после». Это оценка, а не гарантия: реальный результат зависит от игры, драйверов и охлаждения.
+                    Один набор полей для расчёта и симулятора. <strong class="text-gray-200 font-semibold">Слева</strong> выбери готовый пресет или «Мой ПК», процессор, видеокарту, ОЗУ, состояние Windows, игру и разрешение. <strong class="text-gray-200 font-semibold">Справа сразу</strong> — средний FPS, 1% Low, задержка ввода и живой график фреймтайма с ползунком «До → После». Это ориентировочная оценка, а не гарантия: реальный результат зависит от игры, драйверов и охлаждения.
                 </p>
             </div>
 
@@ -1429,348 +1479,366 @@
             </div>
 
             <!-- ОБЩИЕ ВВОДЫ: железо, Windows, игра и разрешение -->
-            <div class="glass-card rounded-2xl p-5 sm:p-7 border border-neonGreen/20 mb-8" id="calcInputs">
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div class="calc-cockpit" id="calcCockpit">
+                <div class="cockpit-col cockpit-left">
+                    <div class="glass-card calc-inputs-card border border-neonGreen/20" id="calcInputs">
+                        <div class="calc-inputs-head">
+                            <div>
+                                <div class="calc-step"><i data-lucide="cpu" class="w-3.5 h-3.5"></i> Шаг 1 · Железо и Windows</div>
+                                <div class="calc-inputs-title">Выбери комплектующие</div>
+                            </div>
+                            <span class="calc-inputs-count">6 параметров</span>
+                        </div>
+                        <div class="calc-fields">
 
-                    <!-- 1. Процессор -->
-                    <div class="space-y-1.5">
-                        <label for="calcCpu" class="text-xs font-mono font-bold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
-                            <i data-lucide="cpu" class="w-3.5 h-3.5 text-neonGreen"></i> Процессор
-                        </label>
-                        <select id="calcCpu" onchange="onCalcInputChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 text-xs text-white focus:outline-none focus:border-neonGreen transition-all">
-                            <optgroup label="Intel">
-                                <option value="i3-8100">Core i3-8100 (4/4)</option>
-                                <option value="i5-9400f">Core i5-9400F (6/6)</option>
-                                <option value="i5-10400f">Core i5-10400F (6/12)</option>
-                                <option value="i5-12400f">Core i5-12400F (6/12)</option>
-                                <option value="i5-13600k">Core i5-13600K (14/20)</option>
-                                <option value="i7-13700k">Core i7-13700K (16/24)</option>
-                                <option value="i9-13900k">Core i9-13900K (24/32)</option>
-                            </optgroup>
-                            <optgroup label="AMD">
-                                <option value="r3-3200g">Ryzen 3 3200G (4/4)</option>
-                                <option value="r5-2600">Ryzen 5 2600 (6/12)</option>
-                                <option value="r5-3600">Ryzen 5 3600 (6/12)</option>
-                                <option value="r5-5600" selected>Ryzen 5 5600 (6/12)</option>
-                                <option value="r7-5700x3d">Ryzen 7 5700X3D (8/16, 3D V-Cache)</option>
-                                <option value="r5-7500f">Ryzen 5 7500F (6/12)</option>
-                                <option value="r7-7800x3d">Ryzen 7 7800X3D (8/16, 3D V-Cache)</option>
-                                <option value="r7-9800x3d">Ryzen 7 9800X3D (8/16)</option>
-                            </optgroup>
-                            <optgroup label="Ноутбучные">
-                                <option value="i5-11300h">Core i5-11300H (4/8)</option>
-                                <option value="i7-12700h">Core i7-12700H (14/20)</option>
-                                <option value="r5-5600h">Ryzen 5 5600H (6/12)</option>
-                                <option value="r7-7840hs">Ryzen 7 7840HS (8/16)</option>
-                            </optgroup>
-                        </select>
-                    </div>
+<!-- 1. Процессор -->
+                            <div class="calc-field">
+                                <label for="calcCpu" class="text-xs font-mono font-bold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
+                                    <i data-lucide="cpu" class="w-3.5 h-3.5 text-neonGreen"></i> Процессор
+                                </label>
+                                <select id="calcCpu" onchange="onCalcInputChange()" class="calc-native-select">
+                                    <optgroup label="Intel">
+                                        <option value="i3-8100">Core i3-8100 (4/4)</option>
+                                        <option value="i5-9400f">Core i5-9400F (6/6)</option>
+                                        <option value="i5-10400f">Core i5-10400F (6/12)</option>
+                                        <option value="i5-12400f">Core i5-12400F (6/12)</option>
+                                        <option value="i5-13600k">Core i5-13600K (14/20)</option>
+                                        <option value="i7-13700k">Core i7-13700K (16/24)</option>
+                                        <option value="i9-13900k">Core i9-13900K (24/32)</option>
+                                    </optgroup>
+                                    <optgroup label="AMD">
+                                        <option value="r3-3200g">Ryzen 3 3200G (4/4)</option>
+                                        <option value="r5-2600">Ryzen 5 2600 (6/12)</option>
+                                        <option value="r5-3600">Ryzen 5 3600 (6/12)</option>
+                                        <option value="r5-5600" selected>Ryzen 5 5600 (6/12)</option>
+                                        <option value="r7-5700x3d">Ryzen 7 5700X3D (8/16, 3D V-Cache)</option>
+                                        <option value="r5-7500f">Ryzen 5 7500F (6/12)</option>
+                                        <option value="r7-7800x3d">Ryzen 7 7800X3D (8/16, 3D V-Cache)</option>
+                                        <option value="r7-9800x3d">Ryzen 7 9800X3D (8/16)</option>
+                                    </optgroup>
+                                    <optgroup label="Ноутбучные">
+                                        <option value="i5-11300h">Core i5-11300H (4/8)</option>
+                                        <option value="i7-12700h">Core i7-12700H (14/20)</option>
+                                        <option value="r5-5600h">Ryzen 5 5600H (6/12)</option>
+                                        <option value="r7-7840hs">Ryzen 7 7840HS (8/16)</option>
+                                    </optgroup>
+                                </select>
+                            </div>
 
-                    <!-- 2. Видеокарта -->
-                    <div class="space-y-1.5">
-                        <label for="calcGpu" class="text-xs font-mono font-bold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
-                            <i data-lucide="monitor" class="w-3.5 h-3.5 text-neonGreen"></i> Видеокарта
-                        </label>
-                        <select id="calcGpu" onchange="onCalcInputChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 text-xs text-white focus:outline-none focus:border-neonGreen transition-all">
-                            <optgroup label="NVIDIA">
-                                <option value="gtx-1650">GTX 1650 (4 ГБ)</option>
-                                <option value="gtx-1660s">GTX 1660 Super (6 ГБ)</option>
-                                <option value="rtx-2060">RTX 2060 (6 ГБ)</option>
-                                <option value="rtx-3050">RTX 3050 (8 ГБ)</option>
-                                <option value="rtx-3060" selected>RTX 3060 (12 ГБ)</option>
-                                <option value="rtx-4060">RTX 4060 (8 ГБ)</option>
-                                <option value="rtx-4070">RTX 4070 (12 ГБ)</option>
-                                <option value="rtx-4070s">RTX 4070 Super (12 ГБ)</option>
-                                <option value="rtx-4080">RTX 4080 (16 ГБ)</option>
-                                <option value="rtx-4090">RTX 4090 (24 ГБ)</option>
-                            </optgroup>
-                            <optgroup label="AMD / Intel">
-                                <option value="rx-580">RX 580 (8 ГБ)</option>
-                                <option value="rx-6600">RX 6600 (8 ГБ)</option>
-                                <option value="rx-7600">RX 7600 (8 ГБ)</option>
-                                <option value="rx-7800xt">RX 7800 XT (16 ГБ)</option>
-                                <option value="arc-a750">Intel Arc A750 (8 ГБ)</option>
-                            </optgroup>
-                            <optgroup label="Ноутбучные">
-                                <option value="gtx-1650-laptop">GTX 1650 Laptop (4 ГБ)</option>
-                                <option value="rtx-3050-laptop">RTX 3050 Laptop (4 ГБ)</option>
-                                <option value="rtx-3060-laptop">RTX 3060 Laptop (6 ГБ)</option>
-                                <option value="rtx-4060-laptop">RTX 4060 Laptop (8 ГБ)</option>
-                                <option value="rtx-4070-laptop">RTX 4070 Laptop (8 ГБ)</option>
-                            </optgroup>
-                        </select>
-                    </div>
+<!-- 2. Видеокарта -->
+                            <div class="calc-field">
+                                <label for="calcGpu" class="text-xs font-mono font-bold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
+                                    <i data-lucide="monitor" class="w-3.5 h-3.5 text-neonGreen"></i> Видеокарта
+                                </label>
+                                <select id="calcGpu" onchange="onCalcInputChange()" class="calc-native-select">
+                                    <optgroup label="NVIDIA">
+                                        <option value="gtx-1650">GTX 1650 (4 ГБ)</option>
+                                        <option value="gtx-1660s">GTX 1660 Super (6 ГБ)</option>
+                                        <option value="rtx-2060">RTX 2060 (6 ГБ)</option>
+                                        <option value="rtx-3050">RTX 3050 (8 ГБ)</option>
+                                        <option value="rtx-3060" selected>RTX 3060 (12 ГБ)</option>
+                                        <option value="rtx-4060">RTX 4060 (8 ГБ)</option>
+                                        <option value="rtx-4070">RTX 4070 (12 ГБ)</option>
+                                        <option value="rtx-4070s">RTX 4070 Super (12 ГБ)</option>
+                                        <option value="rtx-4080">RTX 4080 (16 ГБ)</option>
+                                        <option value="rtx-4090">RTX 4090 (24 ГБ)</option>
+                                    </optgroup>
+                                    <optgroup label="AMD / Intel">
+                                        <option value="rx-580">RX 580 (8 ГБ)</option>
+                                        <option value="rx-6600">RX 6600 (8 ГБ)</option>
+                                        <option value="rx-7600">RX 7600 (8 ГБ)</option>
+                                        <option value="rx-7800xt">RX 7800 XT (16 ГБ)</option>
+                                        <option value="arc-a750">Intel Arc A750 (8 ГБ)</option>
+                                    </optgroup>
+                                    <optgroup label="Ноутбучные">
+                                        <option value="gtx-1650-laptop">GTX 1650 Laptop (4 ГБ)</option>
+                                        <option value="rtx-3050-laptop">RTX 3050 Laptop (4 ГБ)</option>
+                                        <option value="rtx-3060-laptop">RTX 3060 Laptop (6 ГБ)</option>
+                                        <option value="rtx-4060-laptop">RTX 4060 Laptop (8 ГБ)</option>
+                                        <option value="rtx-4070-laptop">RTX 4070 Laptop (8 ГБ)</option>
+                                    </optgroup>
+                                </select>
+                            </div>
 
-                    <!-- 3. Оперативная память -->
-                    <div class="space-y-1.5">
-                        <label for="calcRam" class="text-xs font-mono font-bold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
-                            <i data-lucide="database" class="w-3.5 h-3.5 text-neonGreen"></i> ОЗУ
-                        </label>
-                        <select id="calcRam" onchange="onCalcInputChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 text-xs text-white focus:outline-none focus:border-neonGreen transition-all">
-                            <option value="8gb-single-2400">8 ГБ · 1 канал · 2400 МГц</option>
-                            <option value="8gb-dual-3200">8 ГБ (2×4) · 2 канала · 3200</option>
-                            <option value="16gb-dual-3200" selected>16 ГБ (2×8) · 2 канала · 3200</option>
-                            <option value="16gb-dual-3600">16 ГБ · 2 канала · 3600 CL16</option>
-                            <option value="32gb-dual-3600">32 ГБ · 2 канала · 3600</option>
-                            <option value="32gb-ddr5-6000">32 ГБ DDR5 · 2 канала · 6000</option>
-                            <option value="64gb-dual">64 ГБ и больше · 2 канала</option>
-                        </select>
-                    </div>
+<!-- 3. Оперативная память -->
+                            <div class="calc-field">
+                                <label for="calcRam" class="text-xs font-mono font-bold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
+                                    <i data-lucide="database" class="w-3.5 h-3.5 text-neonGreen"></i> ОЗУ
+                                </label>
+                                <select id="calcRam" onchange="onCalcInputChange()" class="calc-native-select">
+                                    <option value="8gb-single-2400">8 ГБ · 1 канал · 2400 МГц</option>
+                                    <option value="8gb-dual-3200">8 ГБ (2×4) · 2 канала · 3200</option>
+                                    <option value="16gb-dual-3200" selected>16 ГБ (2×8) · 2 канала · 3200</option>
+                                    <option value="16gb-dual-3600">16 ГБ · 2 канала · 3600 CL16</option>
+                                    <option value="32gb-dual-3600">32 ГБ · 2 канала · 3600</option>
+                                    <option value="32gb-ddr5-6000">32 ГБ DDR5 · 2 канала · 6000</option>
+                                    <option value="64gb-dual">64 ГБ и больше · 2 канала</option>
+                                </select>
+                            </div>
 
-                    <!-- 4. Состояние Windows -->
-                    <div class="space-y-1.5">
-                        <label for="calcOs" class="text-xs font-mono font-bold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
-                            <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-neonGreen"></i> Состояние Windows
-                        </label>
-                        <select id="calcOs" onchange="onCalcInputChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 text-xs text-white focus:outline-none focus:border-neonGreen transition-all">
-                            <option value="cluttered" selected>Захламлённая: автозагрузка и фоновые программы (≈160–220 процессов)</option>
-                            <option value="standard">Обычная домашняя Windows (≈110–160 процессов)</option>
-                            <option value="clean">Уже очищенная (≈85–130 процессов)</option>
-                        </select>
-                    </div>
+<!-- 4. Целевая игра -->
+                            <div class="calc-field">
+                                <label for="calcGame" class="text-xs font-mono font-bold uppercase tracking-wider text-neonGreen flex items-center gap-1.5">
+                                    <i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-neonGreen"></i> Игра для расчета
+                                </label>
+                                <select id="calcGame" onchange="onCalcInputChange()" class="calc-native-select">
+                                    <option value="cs2" selected>Counter-Strike 2</option>
+                                    <option value="valorant">Valorant</option>
+                                    <option value="fortnite">Fortnite (Performance Mode)</option>
+                                    <option value="dota2">Dota 2</option>
+                                    <option value="warzone">Call of Duty: Warzone</option>
+                                    <option value="apex">Apex Legends</option>
+                                    <option value="rust">Rust</option>
+                                </select>
+                            </div>
 
-                    <!-- 5. Целевая игра -->
-                    <div class="space-y-1.5">
-                        <label for="calcGame" class="text-xs font-mono font-bold uppercase tracking-wider text-neonGreen flex items-center gap-1.5">
-                            <i data-lucide="gamepad-2" class="w-3.5 h-3.5 text-neonGreen"></i> Игра для расчета
-                        </label>
-                        <select id="calcGame" onchange="onCalcInputChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-bgDark border border-neonGreen/45 text-xs text-neonGreen font-semibold focus:outline-none focus:border-neonGreen transition-all">
-                            <option value="cs2" selected>Counter-Strike 2</option>
-                            <option value="valorant">Valorant</option>
-                            <option value="fortnite">Fortnite (Performance Mode)</option>
-                            <option value="dota2">Dota 2</option>
-                            <option value="warzone">Call of Duty: Warzone</option>
-                            <option value="apex">Apex Legends</option>
-                            <option value="rust">Rust</option>
-                        </select>
-                    </div>
+<!-- 5. Состояние Windows -->
+                            <div class="calc-field calc-field--wide">
+                                <label for="calcOs" class="text-xs font-mono font-bold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
+                                    <i data-lucide="shield-alert" class="w-3.5 h-3.5 text-neonGreen"></i> Состояние Windows
+                                </label>
+                                <select id="calcOs" onchange="onCalcInputChange()" class="calc-native-select">
+                                    <option value="cluttered" selected>Захламлённая: автозагрузка и фоновые программы (≈160–220 процессов)</option>
+                                    <option value="standard">Обычная домашняя Windows (≈110–160 процессов)</option>
+                                    <option value="clean">Уже очищенная (≈85–130 процессов)</option>
+                                </select>
+                            </div>
 
-                    <!-- 6. Разрешение -->
-                    <div class="space-y-1.5">
-                        <label for="calcRes" class="text-xs font-mono font-bold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
-                            <i data-lucide="monitor-dot" class="w-3.5 h-3.5 text-neonGreen"></i> Разрешение
-                        </label>
-                        <select id="calcRes" onchange="onCalcInputChange()" class="w-full px-3.5 py-2.5 rounded-xl bg-bgDark border border-neonGreen/25 text-xs text-white focus:outline-none focus:border-neonGreen transition-all">
-                            <option value="720p">1280×720 (HD)</option>
-                            <option value="1080p" selected>1920×1080 (Full HD)</option>
-                            <option value="1440p">2560×1440 (2K)</option>
-                            <option value="2160p">3840×2160 (4K)</option>
-                        </select>
+<!-- 6. Разрешение -->
+                            <div class="calc-field calc-field--wide">
+                                <label for="calcRes" class="text-xs font-mono font-bold uppercase tracking-wider text-gray-300 flex items-center gap-1.5">
+                                    <i data-lucide="monitor-dot" class="w-3.5 h-3.5 text-neonGreen"></i> Разрешение
+                                </label>
+                                <select id="calcRes" onchange="onCalcInputChange()" class="calc-native-select">
+                                    <option value="720p">1280×720 (HD)</option>
+                                    <option value="1080p" selected>1920×1080 (Full HD)</option>
+                                    <option value="1440p">2560×1440 (2K)</option>
+                                    <option value="2160p">3840×2160 (4K)</option>
+                                </select>
+                            </div>
+
+
+                        </div>
+
+                        <p class="mt-3 text-[11px] text-gray-500">Модель CPU, видеокарты и объём ОЗУ можно посмотреть в Диспетчере задач (Ctrl+Shift+Esc) → вкладка «Производительность». Оценка FPS в калькуляторе — ориентир для 1080p и конкурентных настроек графики (включая Rust) с детерминированной поправкой +10–20% для любой конфигурации.</p>
+
+                        <!-- Диагностический вердикт и анализ узких мест -->
+                        <div class="calc-diag">
+                            <div class="flex items-start gap-2.5 text-gray-300">
+                                <div class="p-1 rounded-lg bg-neonGreen/15 text-neonGreen shrink-0 mt-0.5">
+                                    <i data-lucide="activity" class="w-4 h-4"></i>
+                                </div>
+                                <div>
+                                    <span class="font-mono font-bold text-white uppercase text-[11px] tracking-wider">Анализ вашей конфигурации:</span>
+                                    <span id="calcDiagnosisText" class="text-gray-300 ml-1">Сбалансированная сборка. Ожидаемый эффект Pro Boost — несколько процентов среднего FPS и более ровный 1% Low.</span>
+                                </div>
+                            </div>
+                            <div id="calcRecommendBadge" class="shrink-0 px-3 py-1 rounded-full bg-neonGreen/15 border border-neonGreen/35 font-mono text-xs font-bold text-neonGreen flex items-center gap-1.5">
+                                <i data-lucide="check" class="w-3.5 h-3.5"></i> Рекомендуется: Pro Boost
+                            </div>
+                            <div class="shrink-0 px-3 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[11px] text-gray-300">
+                                Бонус для любых ПК: <b id="calcBonusBadge" class="text-neonGreen">+15%</b>
+                            </div>
+                        </div>
+                        <div class="mt-3 text-[11px] text-gray-400 font-mono">Оценка уже включает поправку +10–20% к FPS для любой конфигурации — итог ориентировочный и зависит от конкретных игр и настроек.</div>
                     </div>
+                </div>
+                <div class="cockpit-col cockpit-right">
+                    <!-- СИМУЛЯТОР БУСТА: использует те же поля железа, игры и разрешения -->
+                                <div id="boost-simulator" class="glass-card sim-cockpit rounded-2xl border border-neonGreen/25 scroll-mt-24">
+                                    <div class="sim-cockpit-head">
+                                        <div>
+                                            <div class="calc-step calc-step--lime"><i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Шаг 2 · Симулятор буста</div>
+                                            <h3 class="sim-cockpit-title">Что даст буст <span>твоей сборке</span></h3>
+                                        </div>
+                                        <span class="sim-live-badge"><span class="sim-live-dot" aria-hidden="true"></span> Живой расчёт</span>
+                                    </div>
+
+                                    <div class="sim-cockpit-grid">
+                                        <!-- Ползунок «До → После» -->
+                                        <div class="sim-slider-box" id="simMixBox">
+                                            <div>
+                                                <div class="sim-slider-head">
+                                                    <div class="sim-slider-title">
+                                                        <i data-lucide="move-horizontal" class="w-4 h-4"></i>
+                                                        <span>Ползунок «До → После»</span>
+                                                    </div>
+                                                    <span id="simMixPercent" class="sim-mix-percent">100%</span>
+                                                </div>
+                                                <div class="sim-slider-ends" aria-hidden="true">
+                                                    <span class="sim-end sim-end-before">ДО<small>сток</small></span>
+                                                    <span class="sim-end sim-end-after">ПОСЛЕ<small>Dop OPTIMIZE</small></span>
+                                                </div>
+                                                <div class="sim-range-wrap">
+                                                    <input type="range" id="simMixSlider" class="sim-range" min="0" max="100" step="1" value="100" aria-label="Ползунок до и после оптимизации: двигай вправо, чтобы увидеть эффект буста">
+                                                </div>
+                                            </div>
+                                            <div class="sim-slider-foot">
+                                                <div class="sim-mix-presets" role="group" aria-label="Быстрый выбор положения ползунка">
+                                                    <button type="button" class="sim-mix-btn" data-sim-mix="0">Сток 0%</button>
+                                                    <button type="button" class="sim-mix-btn" data-sim-mix="50">50%</button>
+                                                    <button type="button" class="sim-mix-btn active" data-sim-mix="100">После 100%</button>
+                                                </div>
+                                                <span id="simMixLabel" class="sim-mix-state">После 100%</span>
+                                            </div>
+                                        </div>
+
+                                        <!-- KPI справа от ползунка -->
+                                        <div class="sim-kpi-grid">
+                                            <div class="sim-kpi">
+                                                <div class="sim-kpi-label">Средний FPS</div>
+                                                <div class="sim-kpi-value"><span id="simCurrentFps">—</span></div>
+                                                <div class="sim-kpi-sub text-neonGreen"><span id="simGainFps">—</span></div>
+                                            </div>
+                                            <div class="sim-kpi">
+                                                <div class="sim-kpi-label">1% Low</div>
+                                                <div class="sim-kpi-value"><span id="simCurrentLow">—</span></div>
+                                                <div class="sim-kpi-sub text-gray-300"><span id="simLowGain">—</span></div>
+                                            </div>
+                                            <div class="sim-kpi">
+                                                <div class="sim-kpi-label">Джиттер кадров</div>
+                                                <div class="sim-kpi-value"><span id="simJitter">—</span></div>
+                                                <div class="sim-kpi-sub text-gray-400">пример</div>
+                                            </div>
+                                            <div class="sim-kpi">
+                                                <div class="sim-kpi-label">Задержка вывода</div>
+                                                <div class="sim-kpi-value"><span id="simLag">—</span></div>
+                                                <div class="sim-kpi-sub text-gray-400">оценка</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Живой график фреймтайма -->
+                                    <div class="sim-graph-block">
+                                        <div class="sim-graph-head">
+                                            <div>
+                                                <div class="font-mono text-xs uppercase tracking-wider text-gray-400 font-bold">Frametime: до и после</div>
+                                                <div id="simGraphSubtitle" class="text-xs text-gray-500 mt-0.5">Сток: пики и микрофризы</div>
+                                            </div>
+                                            <div class="flex items-center gap-4 text-[11px] font-mono">
+                                                <span class="inline-flex items-center gap-1.5 text-gray-400"><span class="sim-legend-dot sim-legend-stock"></span>До</span>
+                                                <span class="inline-flex items-center gap-1.5 text-neonGreen"><span class="sim-legend-dot sim-legend-boost"></span>Сейчас</span>
+                                            </div>
+                                        </div>
+                                        <div class="sim-canvas-wrap">
+                                            <canvas id="simFrametimeCanvas" role="img" aria-label="График времени кадра до и после оптимизации"></canvas>
+                                        </div>
+                                        <div class="sim-stat-row">
+                                            <div class="sim-stat"><span>Игра</span><b id="simGameStat">—</b></div>
+                                            <div class="sim-stat"><span>Сток</span><b id="simStockFps">—</b></div>
+                                            <div class="sim-stat"><span>После</span><b id="simBoostFps">—</b></div>
+                                            <div class="sim-stat"><span>Поправка</span><b id="simBonus">—</b></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="sim-actions">
+                                        <button type="button" id="simCopyConfig" class="btn-funpay w-full py-3 px-4 rounded-xl font-bold text-xs inline-flex items-center justify-center gap-2">
+                                            <i data-lucide="copy" class="w-4 h-4"></i>
+                                            <span id="simCopyConfigText">Скопировать конфиг</span>
+                                        </button>
+                                        <button type="button" id="simDownloadPng" class="btn-cyber w-full py-3 px-4 rounded-xl font-extrabold text-xs inline-flex items-center justify-center gap-2">
+                                            <i data-lucide="download" class="w-4 h-4"></i>
+                                            <span>Скачать картинку</span>
+                                        </button>
+                                    </div>
+
+                                    <p class="sim-footnote">
+                                        Симулятор использует ту же модель, что и калькулятор: ориентир для выбранного разрешения и конкурентных настроек графики с детерминированной поправкой +10–20%. Реальный FPS зависит от игры, драйверов, охлаждения и настроек; цифры не являются замером или гарантией. Параметры сохраняются в ссылке — кнопка «Скопировать конфиг» копирует её вместе с расчётом.
+                                    </p>
+                                </div>
 
                 </div>
+            </div>
 
-                <p class="mt-3 text-[11px] text-gray-500">Модель CPU, видеокарты и объём ОЗУ можно посмотреть в Диспетчере задач (Ctrl+Shift+Esc) → вкладка «Производительность». Оценка FPS в калькуляторе — ориентир для 1080p и конкурентных настроек графики (включая Rust) с детерминированной поправкой +10–20% для любой конфигурации.</p>
+            <!-- Как мы считаем процессы и FPS: спойлер под симулятором -->
+            <details class="glass-card process-spoiler" id="process-info">
+                <summary class="process-spoiler-summary">
+                    <span class="process-spoiler-icon" aria-hidden="true"><i data-lucide="list-tree" class="w-4 h-4"></i></span>
+                    <span class="process-spoiler-text">
+                        <b>Как мы считаем процессы и FPS?</b>
+                        <small>Что реально происходит с процессами и почему это ориентир, а не замер</small>
+                    </span>
+                    <span class="process-spoiler-chevron" aria-hidden="true">▾</span>
+                </summary>
+                <div class="process-spoiler-body">
+                    <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                        Dop OPTIMIZE не удаляет системные процессы и не превращает Windows в «50 процессов». Приложение отключает конкретные службы и параметры, а число процессов в Диспетчере задач зависит от драйверов, служб и программ в автозагрузке.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                        <div class="p-3 rounded-xl bg-bgDark/80 border border-white/10">
+                            <div class="flex items-center justify-between mb-1"><b class="text-white">DiagTrack</b><span class="font-mono text-[10px] text-gray-400">служба</span></div>
+                            <p class="text-gray-400">Служба телеметрии Windows: собирает диагностические данные. Отключается твиком «Службы телеметрии».</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-bgDark/80 border border-white/10">
+                            <div class="flex items-center justify-between mb-1"><b class="text-white">dmwappushservice</b><span class="font-mono text-[10px] text-gray-400">служба</span></div>
+                            <p class="text-gray-400">Служба WAP Push для управления сообщениями устройств. Отключается тем же твиком «Службы телеметрии».</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-bgDark/80 border border-white/10">
+                            <div class="flex items-center justify-between mb-1"><b class="text-white">WSearch</b><span class="font-mono text-[10px] text-gray-400">служба</span></div>
+                            <p class="text-gray-400">Индексация файлов для поиска Windows. Отключается твиком «Служба индексации Windows»; поиск продолжит работать, но станет медленнее.</p>
+                        </div>
+                    </div>
+                    <ul class="mt-4 space-y-1.5 text-xs text-gray-400 list-disc pl-5">
+                        <li>Отключение этих служб и связанных твиков обычно уменьшает число процессов примерно на <strong class="text-gray-200">5–15</strong>, а не в разы. Диапазоны процессов в калькуляторе — ориентир для типичной Windows 10/11, а не точный замер.</li>
+                        <li>Остальные процессы — <span class="font-mono text-gray-300">explorer.exe</span>, <span class="font-mono text-gray-300">dwm.exe</span>, драйверы, антивирус, браузеры и мессенджеры — часть системы или ваших программ; «убивать» их не нужно.</li>
+                        <li>Лишние программы из автозагрузки убираются в разделе «Автозагрузка» приложения или в Диспетчере задач → «Автозагрузка».</li>
+                        <li>FPS зависит в первую очередь от видеокарты, процессора, разрешения и настроек игры. Настройка Windows даёт небольшой прирост, зато часто улучшает плавность (1% Low) и отклик. Андервольтинг и BIOS-настройки могут снизить температуру на несколько градусов, но эффект индивидуален.</li>
+                    </ul>
+                </div>
+            </details>
 
-                <!-- Диагностический вердикт и анализ узких мест -->
-                <div class="mt-5 pt-4 border-t border-neonGreen/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
-                    <div class="flex items-start gap-2.5 text-gray-300">
-                        <div class="p-1 rounded-lg bg-neonGreen/15 text-neonGreen shrink-0 mt-0.5">
-                            <i data-lucide="activity" class="w-4 h-4"></i>
+            <!-- Оценка текущего состояния и рекомендация по тарифу -->
+            <div class="calc-results-below">
+                <!-- Оценка текущего (стокового) состояния -->
+                <div class="p-4 sm:p-5 rounded-2xl bg-bgDark border border-gray-700/50 mb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-3 h-3 rounded-full bg-gray-300 animate-pulse shrink-0"></div>
+                        <div>
+                            <div class="font-mono text-xs font-bold uppercase tracking-wider text-gray-400">Оценка текущего состояния (без настройки)</div>
+                            <div class="text-sm text-gray-300 font-medium">Штатная Windows, фоновые программы и стандартные параметры драйвера</div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs">
+                        <div>
+                            <span class="text-gray-400 block text-[11px]">Средний FPS (оценка)</span>
+                            <span id="stockAvgFps" class="text-lg font-black text-white">338 FPS</span>
                         </div>
                         <div>
-                            <span class="font-mono font-bold text-white uppercase text-[11px] tracking-wider">Анализ вашей конфигурации:</span>
-                            <span id="calcDiagnosisText" class="text-gray-300 ml-1">Сбалансированная сборка. Ожидаемый эффект Pro Boost — несколько процентов среднего FPS и более ровный 1% Low.</span>
+                            <span class="text-gray-400 block text-[11px]">1% Low (оценка)</span>
+                            <span id="stockLowFps" class="text-lg font-black text-gray-300">151 FPS</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-400 block text-[11px]">Задержка ввода (оценка)</span>
+                            <span id="stockInputLag" class="text-lg font-black text-gray-300">10.1 ms</span>
+                        </div>
+                        <div>
+                            <span class="text-gray-400 block text-[11px]">Процессы (ориентир)</span>
+                            <span id="stockProcesses" class="text-lg font-black text-gray-300">≈160–220</span>
                         </div>
                     </div>
-                    <div id="calcRecommendBadge" class="shrink-0 px-3 py-1 rounded-full bg-neonGreen/15 border border-neonGreen/35 font-mono text-xs font-bold text-neonGreen flex items-center gap-1.5">
-                        <i data-lucide="check" class="w-3.5 h-3.5"></i> Рекомендуется: Pro Boost
-                    </div>
-                    <div class="shrink-0 px-3 py-1 rounded-full bg-white/5 border border-white/15 font-mono text-[11px] text-gray-300">
-                        Бонус для любых ПК: <b id="calcBonusBadge" class="text-neonGreen">+15%</b>
-                    </div>
                 </div>
-                <div class="mt-3 text-[11px] text-gray-400 font-mono">Оценка уже включает поправку +10–20% к FPS для любой конфигурации — итог ориентировочный и зависит от конкретных игр и настроек.</div>
+                <p class="text-[11px] text-gray-500 mb-8">Все цифры выше — ориентировочная оценка для выбранной игры и разрешения, а не результат замера на вашем ПК.</p>
+
+                <!-- КОМПАКТНАЯ РЕКОМЕНДАЦИЯ ПО ТАРИФУ (ПОЛНЫЕ ТАРИФЫ — В #tariffs) -->
+                <div class="glass-card rounded-2xl p-5 sm:p-6 border border-neonGreen/25 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4" id="calcRecommendCard">
+                    <div class="flex items-start gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-neonGreen/15 border border-neonGreen/35 flex items-center justify-center text-neonGreen shrink-0">
+                            <i data-lucide="badge-check" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="font-mono text-[11px] uppercase tracking-wider text-gray-400 font-bold">Рекомендация по тарифу</div>
+                            <div class="text-lg font-extrabold text-white mt-0.5" id="calcRecommendName">Pro Boost — 250 ₽</div>
+                            <p class="text-xs text-gray-400 mt-1" id="calcRecommendNote">Сбалансированная сборка: начните с Pro Boost — он откроет все 246 твиков и буст в приложении. Ultimate нужен, если захотите гайды по BIOS и андервольтингу.</p>
+                            <p class="text-[11px] text-gray-500 mt-1.5">Цена — за лицензионный ключ приложения Dop OPTIMIZE. Помощь мастера в AnyDesk или Discord — бесплатная и необязательная: можно всё настроить самому или попросить помочь.</p>
+                        </div>
+                    </div>
+                    <a href="#tariffs" class="btn-cyber shrink-0 px-5 py-3.5 rounded-xl font-extrabold text-xs inline-flex items-center justify-center gap-2">
+                        <span>Перейти к тарифам</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
             </div>
 
-            <!-- Оценка текущего (стокового) состояния -->
-            <div class="p-4 sm:p-5 rounded-2xl bg-bgDark border border-gray-700/50 mb-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <div class="flex items-center gap-3">
-                    <div class="w-3 h-3 rounded-full bg-gray-300 animate-pulse shrink-0"></div>
-                    <div>
-                        <div class="font-mono text-xs font-bold uppercase tracking-wider text-gray-400">Оценка текущего состояния (без настройки)</div>
-                        <div class="text-sm text-gray-300 font-medium">Штатная Windows, фоновые программы и стандартные параметры драйвера</div>
-                    </div>
-                </div>
-                <div class="flex flex-wrap items-center gap-4 sm:gap-6 font-mono text-xs">
-                    <div>
-                        <span class="text-gray-400 block text-[11px]">Средний FPS (оценка)</span>
-                        <span id="stockAvgFps" class="text-lg font-black text-white">338 FPS</span>
-                    </div>
-                    <div>
-                        <span class="text-gray-400 block text-[11px]">1% Low (оценка)</span>
-                        <span id="stockLowFps" class="text-lg font-black text-gray-300">151 FPS</span>
-                    </div>
-                    <div>
-                        <span class="text-gray-400 block text-[11px]">Задержка ввода (оценка)</span>
-                        <span id="stockInputLag" class="text-lg font-black text-gray-300">10.1 ms</span>
-                    </div>
-                    <div>
-                        <span class="text-gray-400 block text-[11px]">Процессы (ориентир)</span>
-                        <span id="stockProcesses" class="text-lg font-black text-gray-300">≈160–220</span>
-                    </div>
-                </div>
-            </div>
-            <p class="text-[11px] text-gray-500 mb-8">Все цифры выше — ориентировочная оценка для выбранной игры и разрешения, а не результат замера на вашем ПК.</p>
-
-            <!-- КОМПАКТНАЯ РЕКОМЕНДАЦИЯ ПО ТАРИФУ (ПОЛНЫЕ ТАРИФЫ — В #tariffs) -->
-            <div class="glass-card rounded-2xl p-5 sm:p-6 border border-neonGreen/25 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4" id="calcRecommendCard">
-                <div class="flex items-start gap-3">
-                    <div class="w-10 h-10 rounded-xl bg-neonGreen/15 border border-neonGreen/35 flex items-center justify-center text-neonGreen shrink-0">
-                        <i data-lucide="badge-check" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <div class="font-mono text-[11px] uppercase tracking-wider text-gray-400 font-bold">Рекомендация по тарифу</div>
-                        <div class="text-lg font-extrabold text-white mt-0.5" id="calcRecommendName">Pro Boost — 250 ₽</div>
-                        <p class="text-xs text-gray-400 mt-1" id="calcRecommendNote">Сбалансированная сборка: начните с Pro Boost — он откроет все 246 твиков и буст в приложении. Ultimate нужен, если захотите гайды по BIOS и андервольтингу.</p>
-                        <p class="text-[11px] text-gray-500 mt-1.5">Цена — за лицензионный ключ приложения Dop OPTIMIZE. Помощь мастера в AnyDesk или Discord — бесплатная и необязательная: можно всё настроить самому или попросить помочь.</p>
-                    </div>
-                </div>
-                <a href="#tariffs" class="btn-cyber shrink-0 px-5 py-3.5 rounded-xl font-extrabold text-xs inline-flex items-center justify-center gap-2">
-                    <span>Перейти к тарифам</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </a>
-            </div>
-
-            <!-- ЧЕСТНАЯ ИНФОРМАЦИЯ О ПРОЦЕССАХ -->
-            <div class="glass-card rounded-2xl p-6 sm:p-7 border border-neonGreen/20 mb-8" id="process-info">
-                <div class="flex items-center gap-2 mb-3">
-                    <span class="p-1 rounded-md bg-neonGreen/15 text-neonGreen"><i data-lucide="list-tree" class="w-4 h-4"></i></span>
-                    <h3 class="text-base sm:text-lg font-extrabold text-white">Что реально происходит с процессами</h3>
-                </div>
-                <p class="text-xs text-gray-400 leading-relaxed mb-4">
-                    Dop OPTIMIZE не удаляет системные процессы и не превращает Windows в «50 процессов». Приложение отключает конкретные службы и параметры, а число процессов в Диспетчере задач зависит от драйверов, служб и программ в автозагрузке.
-                </p>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-                    <div class="p-3 rounded-xl bg-bgDark/80 border border-white/10">
-                        <div class="flex items-center justify-between mb-1"><b class="text-white">DiagTrack</b><span class="font-mono text-[10px] text-gray-400">служба</span></div>
-                        <p class="text-gray-400">Служба телеметрии Windows: собирает диагностические данные. Отключается твиком «Службы телеметрии».</p>
-                    </div>
-                    <div class="p-3 rounded-xl bg-bgDark/80 border border-white/10">
-                        <div class="flex items-center justify-between mb-1"><b class="text-white">dmwappushservice</b><span class="font-mono text-[10px] text-gray-400">служба</span></div>
-                        <p class="text-gray-400">Служба WAP Push для управления сообщениями устройств. Отключается тем же твиком «Службы телеметрии».</p>
-                    </div>
-                    <div class="p-3 rounded-xl bg-bgDark/80 border border-white/10">
-                        <div class="flex items-center justify-between mb-1"><b class="text-white">WSearch</b><span class="font-mono text-[10px] text-gray-400">служба</span></div>
-                        <p class="text-gray-400">Индексация файлов для поиска Windows. Отключается твиком «Служба индексации Windows»; поиск продолжит работать, но станет медленнее.</p>
-                    </div>
-                </div>
-                <ul class="mt-4 space-y-1.5 text-xs text-gray-400 list-disc pl-5">
-                    <li>Отключение этих служб и связанных твиков обычно уменьшает число процессов примерно на <strong class="text-gray-200">5–15</strong>, а не в разы. Диапазоны процессов в калькуляторе — ориентир для типичной Windows 10/11, а не точный замер.</li>
-                    <li>Остальные процессы — <span class="font-mono text-gray-300">explorer.exe</span>, <span class="font-mono text-gray-300">dwm.exe</span>, драйверы, антивирус, браузеры и мессенджеры — часть системы или ваших программ; «убивать» их не нужно.</li>
-                    <li>Лишние программы из автозагрузки убираются в разделе «Автозагрузка» приложения или в Диспетчере задач → «Автозагрузка».</li>
-                    <li>FPS зависит в первую очередь от видеокарты, процессора, разрешения и настроек игры. Настройка Windows даёт небольшой прирост, зато часто улучшает плавность (1% Low) и отклик. Андервольтинг и BIOS-настройки могут снизить температуру на несколько градусов, но эффект индивидуален.</li>
-                </ul>
-            </div>
-
-            <!-- СИМУЛЯТОР БУСТА: использует те же поля железа, игры и разрешения -->
-            <div id="boost-simulator" class="glass-card rounded-2xl p-5 sm:p-7 border border-neonGreen/25 scroll-mt-24">
-                <div class="mb-5">
-                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neonGreen/10 border border-neonGreen/25 text-neonGreen font-mono text-[11px] uppercase tracking-wider mb-2">
-                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
-                        <span>Симулятор буста на тех же данных</span>
-                    </div>
-                    <h3 class="text-2xl sm:text-3xl font-black text-white tracking-tight">
-                        Посмотри, <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-gray-400">что даст буст</span> твоей сборке
-                    </h3>
-                    <p class="text-gray-400 mt-1.5 text-sm leading-relaxed">
-                        Процессор, видеокарта, память, игра и разрешение берутся из полей выше. Двигай ползунок «до → после» — график фреймтайма, FPS и 1% Low пересчитываются сразу. Это ориентировочная оценка, а не замер.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-stretch">
-                    <!-- Управление ползунком и KPI -->
-                    <div class="xl:col-span-5 space-y-4">
-                        <div class="sim-slider-box" id="simMixBox">
-                            <div class="sim-slider-head">
-                                <div class="sim-slider-title">
-                                    <i data-lucide="move-horizontal" class="w-4 h-4"></i>
-                                    <span>Ползунок «До → После»</span>
-                                </div>
-                                <span id="simMixPercent" class="sim-mix-percent">100%</span>
-                            </div>
-                            <div class="sim-slider-ends" aria-hidden="true">
-                                <span class="sim-end sim-end-before">ДО<small>сток</small></span>
-                                <span class="sim-end sim-end-after">ПОСЛЕ<small>Dop OPTIMIZE</small></span>
-                            </div>
-                            <div class="sim-range-wrap">
-                                <input type="range" id="simMixSlider" class="sim-range" min="0" max="100" step="1" value="100" aria-label="Ползунок до и после оптимизации: двигай вправо, чтобы увидеть эффект буста">
-                            </div>
-                            <div class="sim-slider-foot">
-                                <div class="sim-mix-presets" role="group" aria-label="Быстрый выбор положения ползунка">
-                                    <button type="button" class="sim-mix-btn" data-sim-mix="0">Сток 0%</button>
-                                    <button type="button" class="sim-mix-btn" data-sim-mix="50">50%</button>
-                                    <button type="button" class="sim-mix-btn active" data-sim-mix="100">После 100%</button>
-                                </div>
-                                <span id="simMixLabel" class="sim-mix-state">После 100%</span>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-2 gap-3">
-                            <div class="sim-kpi">
-                                <div class="sim-kpi-label">Средний FPS</div>
-                                <div class="sim-kpi-value"><span id="simCurrentFps">—</span></div>
-                                <div class="sim-kpi-sub text-neonGreen"><span id="simGainFps">—</span></div>
-                            </div>
-                            <div class="sim-kpi">
-                                <div class="sim-kpi-label">1% Low</div>
-                                <div class="sim-kpi-value"><span id="simCurrentLow">—</span></div>
-                                <div class="sim-kpi-sub text-gray-300"><span id="simLowGain">—</span></div>
-                            </div>
-                            <div class="sim-kpi">
-                                <div class="sim-kpi-label">Джиттер кадров</div>
-                                <div class="sim-kpi-value"><span id="simJitter">—</span></div>
-                                <div class="sim-kpi-sub text-gray-400">пример</div>
-                            </div>
-                            <div class="sim-kpi">
-                                <div class="sim-kpi-label">Задержка вывода</div>
-                                <div class="sim-kpi-value"><span id="simLag">—</span></div>
-                                <div class="sim-kpi-sub text-gray-400">оценка</div>
-                            </div>
-                        </div>
-
-                        <div class="flex flex-col sm:flex-row xl:flex-col gap-2.5">
-                            <button type="button" id="simCopyConfig" class="btn-funpay w-full py-3 px-4 rounded-xl font-bold text-xs inline-flex items-center justify-center gap-2">
-                                <i data-lucide="copy" class="w-4 h-4"></i>
-                                <span id="simCopyConfigText">Скопировать конфиг</span>
-                            </button>
-                            <button type="button" id="simDownloadPng" class="btn-cyber w-full py-3 px-4 rounded-xl font-extrabold text-xs inline-flex items-center justify-center gap-2">
-                                <i data-lucide="download" class="w-4 h-4"></i>
-                                <span>Скачать картинку</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- График и статистика -->
-                    <div class="xl:col-span-7 flex flex-col">
-                        <div class="sim-graph-head">
-                            <div>
-                                <div class="font-mono text-xs uppercase tracking-wider text-gray-400 font-bold">Frametime: до и после</div>
-                                <div id="simGraphSubtitle" class="text-xs text-gray-500 mt-0.5">Сток: пики и микрофризы</div>
-                            </div>
-                            <div class="flex items-center gap-4 text-[11px] font-mono">
-                                <span class="inline-flex items-center gap-1.5 text-gray-400"><span class="sim-legend-dot sim-legend-stock"></span>До</span>
-                                <span class="inline-flex items-center gap-1.5 text-neonGreen"><span class="sim-legend-dot sim-legend-boost"></span>Сейчас</span>
-                            </div>
-                        </div>
-                        <div class="sim-canvas-wrap">
-                            <canvas id="simFrametimeCanvas" role="img" aria-label="График времени кадра до и после оптимизации"></canvas>
-                        </div>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-3">
-                            <div class="sim-stat"><span>Игра</span><b id="simGameStat">—</b></div>
-                            <div class="sim-stat"><span>Сток</span><b id="simStockFps">—</b></div>
-                            <div class="sim-stat"><span>После</span><b id="simBoostFps">—</b></div>
-                            <div class="sim-stat"><span>Поправка</span><b id="simBonus">—</b></div>
-                        </div>
-                    </div>
-                </div>
-
-                <p class="mt-5 text-[11px] text-gray-500 leading-relaxed">
-                    Симулятор использует ту же модель, что и калькулятор выше: ориентир для выбранного разрешения и конкурентных настроек графики с детерминированной поправкой +10–20%. Реальный FPS зависит от игры, драйверов, охлаждения и настроек; цифры не являются замером или гарантией. Параметры сохраняются в ссылке — кнопка «Скопировать конфиг» копирует её вместе с расчётом.
-                </p>
-            </div>
-
-        </div>
     </section>
 
     <!-- ==================== ТАРИФЫ (ЛИЦЕНЗИОННЫЙ КЛЮЧ ПРИЛОЖЕНИЯ + FUNPAY) ==================== -->
@@ -1983,7 +2051,7 @@
                             Перед изменениями приложение сохраняет снимок реестра и служб, а также умеет создать точку восстановления Windows. Твики из каталога ниже — это реальные операции из манифеста, а не декоративный список.
                         </p>
                         <a href="#tweaks" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-bold text-neonGreen hover:text-white transition-colors">
-                            <span>Смотреть все 246 твика</span>
+                            <span>Смотреть все 246 твиков</span>
                             <i data-lucide="arrow-down" class="w-3.5 h-3.5"></i>
                         </a>
                     </div>
@@ -2117,10 +2185,25 @@ client.censor.0.gorepref 1</div>
                     <div class="deck-window-title" id="deckShowcaseWindowTitle">Dop OPTIMIZE — Обзор</div>
                     <div class="deck-window-tag">COMMAND DECK</div>
                 </div>
-                <button type="button" class="deck-shot-button" id="deckShowcaseOpen" aria-label="Открыть скриншот: Обзор">
-                    <img id="deckShowcaseImage" src="assets/showcase/deck-overview.jpg" alt="Новый интерфейс Dop OPTIMIZE Command Deck: экран «Обзор» с диагностикой компьютера" width="1440" height="900" loading="lazy" decoding="async" />
-                    <span class="deck-zoom-hint">⌕ Увеличить</span>
-                </button>
+                <div class="deck-viewport">
+                    <button type="button" class="deck-shot-button" id="deckShowcaseOpen" aria-label="Открыть скриншот: Обзор">
+                        <img id="deckShowcaseImage" src="assets/showcase/deck-overview.jpg" alt="Новый интерфейс Dop OPTIMIZE Command Deck: экран «Обзор» с диагностикой компьютера" width="1440" height="900" loading="lazy" decoding="async" />
+                        <span class="deck-zoom-hint">⌕ Увеличить</span>
+                    </button>
+                    <!-- Кликабельные пульсирующие горячие точки поверх скриншота «Обзор» -->
+                    <div class="deck-hotspots" id="deckHotspots" aria-label="Подсказки по интерфейсу Command Deck">
+                        <button type="button" class="deck-hotspot deck-hotspot--side" id="deckHotspotSidebar" data-deck-hotspot="sidebar" style="--hx: 2.8%; --hy: 30%;" aria-expanded="false" aria-controls="deckHotspotTipSidebar" aria-label="Сайдбар: быстрый доступ ко всем 246 твикам">
+                            <span class="deck-hotspot-ring" aria-hidden="true"></span>
+                            <span class="deck-hotspot-dot" aria-hidden="true"></span>
+                            <span class="deck-hotspot-tip" id="deckHotspotTipSidebar" role="tooltip"><b>Быстрый доступ ко всем 246 твикам</b><span>Сайдбар всегда под рукой: разделы, буст и оценка ПК.</span></span>
+                        </button>
+                        <button type="button" class="deck-hotspot deck-hotspot--top" id="deckHotspotTimer" data-deck-hotspot="timer" style="--hx: 70.3%; --hy: 4.6%;" aria-expanded="false" aria-controls="deckHotspotTipTimer" aria-label="Таймер: удержание 0.5 мс без нагрузки на CPU">
+                            <span class="deck-hotspot-ring" aria-hidden="true"></span>
+                            <span class="deck-hotspot-dot" aria-hidden="true"></span>
+                            <span class="deck-hotspot-tip" id="deckHotspotTipTimer" role="tooltip"><b>Удержание 0.5 мс без нагрузки на CPU</b><span>Таймер высокого разрешения держит 0,500 мс, пока приложение работает в фоне.</span></span>
+                        </button>
+                    </div>
+                </div>
                 <div class="deck-stage-foot">
                     <p class="deck-stage-caption" id="deckShowcaseCaption"><b>Обзор:</b> главный экран с диагностикой, оценкой системы, нагрузкой на процессор и памятью. Слева — компактный рейл с логотипом.</p>
                     <span class="deck-stage-counter" id="deckShowcaseCounter">01 / 06</span>
@@ -2203,10 +2286,10 @@ client.censor.0.gorepref 1</div>
                     <span>Каталог твиков из манифеста приложения</span>
                 </div>
                 <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-                    246 твика — <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-gray-400">всё открыто</span>
+                    246 твиков — <span class="text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-gray-400">всё открыто</span>
                 </h2>
                 <p class="text-gray-400 mt-3 text-sm sm:text-base leading-relaxed">
-                    И Pro Boost (250 ₽), и Ultimate (890 ₽) открывают все 246 твика. Ищи по названию или описанию, фильтруй по категории, риску и правам администратора — в карточках указано, что делает твик и зачем он нужен.
+                    И Pro Boost (250 ₽), и Ultimate (890 ₽) открывают все 246 твиков. Ищи по названию или описанию, фильтруй по категории, риску и правам администратора — в карточках указано, что делает твик и зачем он нужен.
                 </p>
             </div>
 
@@ -2437,20 +2520,55 @@ client.censor.0.gorepref 1</div>
                                 <h3 class="text-xl font-extrabold text-white">Обновления Dop OPTIMIZE</h3>
                             </div>
                             <div class="updates-release-meta">
-                                <span>Версия <b id="releaseVersion">—</b></span>
-                                <span id="releaseDate">—</span>
-                                <span id="releaseSize">—</span>
+                                <span>Версия <b id="releaseVersion">v1.0.0</b></span>
+                                <span id="releaseDate">25 декабря 2026 г.</span>
+                                <span id="releaseSize">3,32 МБ</span>
                             </div>
                         </div>
 
                         <div class="updates-sha mb-5">
                             <span class="updates-sha-label">SHA-256 установщика</span>
-                            <code id="releaseSha">—</code>
+                            <code id="releaseSha">0cd10e2e3957f300f926b3b0c4d0088e0e9b83b25c39e641b5d6dfee8566862e</code>
                             <button type="button" id="copySetupSha" class="px-3 py-2 rounded-lg bg-neonGreen/15 hover:bg-neonGreen/25 border border-neonGreen/30 text-[11px] font-mono font-bold text-neonGreen transition-all shrink-0">Скопировать</button>
                         </div>
 
                         <div id="whatsNewList" class="space-y-4 mb-5">
-                            <div class="text-sm text-gray-400">Актуальная версия и список изменений — на <a href="changelog.html" class="text-neonGreen underline">странице «Что нового»</a>.</div>
+                            <article class="changelog-item">
+                                <div class="changelog-head">
+                                    <h4 class="changelog-title">Нативный оверлей FPS на Rust и замер «до/после» буста</h4>
+                                    <span class="changelog-meta"><span class="changelog-version">0.2.0</span><span>26 декабря 2026 г.</span></span>
+                                </div>
+                                <ul>
+                                    <li>Оверлей поверх игр написан на Rust (Win32 layered-окно и GDI): прозрачная панель с FPS, 1% low, 0.1% low, загрузкой и температурой GPU/CPU, обновление 2 раза в секунду и около 2–5 МБ памяти — без WebView, инъекций, хуков и чтения памяти игр</li>
+                                    <li>FPS считывается через ETW (провайдер DxgKrnl), видеокарта — через NVML, процессор — через GetSystemTimes и PDH; если ETW или NVML недоступны, вместо значений показывается «—»</li>
+                                    <li>Настройки оверлея: включение, угол экрана (с учётом монитора игры), прозрачность, горячая клавиша (по умолчанию Ctrl+Shift+F9) и автопоказ в полноэкранных играх; для эксклюзивного полного экрана используйте режим «Оконный без рамки» (Borderless)</li>
+                                    <li>В разделе «Буст» появился замер FPS до/после: 30 секунд «До» → быстрый буст (снимок, профиль «Максимум», таймер 0,5 мс, парковка ядер) → 30 секунд «После»</li>
+                                    <li>Результат замера показывает средний FPS, 1% low, 0.1% low, средний фреймтайм, нагрузку и температуру GPU и CPU с дельтой в % в карточке «Было → Стало»; история хранится локально, результат экспортируется картинкой PNG</li>
+                                </ul>
+                            </article>
+                            <article class="changelog-item">
+                                <div class="changelog-head">
+                                    <h4 class="changelog-title">Command Deck на сайте, страница «Что нового» и каталог без сторонних меток</h4>
+                                    <span class="changelog-meta"><span class="changelog-version">0.1.6</span><span>23 декабря 2026 г.</span></span>
+                                </div>
+                                <ul>
+                                    <li>На сайте появилась витрина Command Deck: шесть скриншотов нового интерфейса — обзор, сайдбар, твики, оценка ПК, буст и командная палитра Ctrl+K — с переключением вкладок и лайтбоксом</li>
+                                    <li>Новая страница «Что нового»: полная история версий с датами, сводкой по релизу, SHA-256 установщика и кнопкой скачивания; на главной — три последние записи и ссылка на весь журнал</li>
+                                    <li>Из каталога твиков убраны метки сторонних источников: в карточках, поиске и фильтрах остались только название, описание, категория и риск</li>
+                                    <li>В шапке, мобильном меню и футере сайта добавлены ссылки на витрину и страницу обновлений</li>
+                                </ul>
+                            </article>
+                            <article class="changelog-item">
+                                <div class="changelog-head">
+                                    <h4 class="changelog-title">Логотип и левая панель стали аккуратными</h4>
+                                    <span class="changelog-meta"><span class="changelog-version">0.1.5</span><span>23 декабря 2026 г.</span></span>
+                                </div>
+                                <ul>
+                                    <li>Логотип Dop OPTIMIZE больше не обрезается и не наезжает на меню: в свёрнутом виде он ровно по центру рейла, при наведении плавно раскрывается вместе с названием и подписью «Панель управления»</li>
+                                    <li>Секции сайдбара закреплены: логотип и нижние карточки всегда на месте, а прокручивается только список разделов на невысоких экранах</li>
+                                    <li>Убрано случайное вращение логотипа при наведении</li>
+                                </ul>
+                            </article>
                         </div>
 
                         <a href="changelog.html" class="inline-flex items-center gap-2 mb-5 text-xs font-mono font-bold text-neonGreen hover:text-white transition-colors">
@@ -3046,8 +3164,10 @@ client.censor.0.gorepref 1</div>
                 document.getElementById('calcOs').value = p.os;
                 document.getElementById('calcGame').value = p.game;
             } else {
+                const cpuPicker = document.getElementById('calcCpuPicker');
                 const cpuSelect = document.getElementById('calcCpu');
-                if (cpuSelect) cpuSelect.focus();
+                if (cpuPicker) cpuPicker.focus();
+                else if (cpuSelect) cpuSelect.focus();
             }
             recalculatePcBoost();
         }
@@ -3163,6 +3283,229 @@ client.censor.0.gorepref 1</div>
             document.dispatchEvent(new CustomEvent('dop-calc-change'));
             lucide.createIcons();
         }
+
+        // ==================== 3.1. КАСТОМНЫЕ ВЫПАДАЮЩИЕ СПИСКИ КАЛЬКУЛЯТОРА (COCKPIT UI) ====================
+        // Нативные <select> остаются в DOM (значения, тесты, симулятор), но визуально заменяются
+        // стилизованными кнопками-пикерами с брендовыми акцентами Intel / AMD / NVIDIA.
+        const CALC_PICKER_FIELDS = ['calcCpu', 'calcGpu', 'calcRam', 'calcOs', 'calcGame', 'calcRes'];
+        const CALC_PICKER_BRANDS = {
+            calcCpu: value => /^i\d/i.test(value) ? 'intel' : (/^r\d/i.test(value) ? 'amd' : 'neutral'),
+            calcGpu: value => {
+                if (/^(gtx|rtx)/i.test(value)) return 'nvidia';
+                if (/^rx/i.test(value)) return 'amd';
+                if (/^arc/i.test(value)) return 'intel';
+                return 'neutral';
+            },
+            calcRam: () => 'neutral',
+            calcOs: () => 'neutral',
+            calcGame: () => 'neutral',
+            calcRes: () => 'neutral'
+        };
+
+        function calcPickerBrand(selectId, value) {
+            const brandFn = CALC_PICKER_BRANDS[selectId];
+            return brandFn ? brandFn(String(value || '')) : 'neutral';
+        }
+
+        function closeCalcPickers(exceptId) {
+            document.querySelectorAll('.calc-picker.is-open').forEach(picker => {
+                if (exceptId && picker.getAttribute('data-picker-for') === exceptId) return;
+                picker.classList.remove('is-open');
+                const btn = picker.querySelector('.calc-picker-btn');
+                const menu = picker.querySelector('.calc-picker-menu');
+                if (btn) btn.setAttribute('aria-expanded', 'false');
+                if (menu) menu.hidden = true;
+            });
+        }
+
+        function syncCalcPickers() {
+            document.querySelectorAll('.calc-picker').forEach(picker => {
+                const selectId = picker.getAttribute('data-picker-for');
+                const select = document.getElementById(selectId);
+                if (!select) return;
+                const options = Array.prototype.slice.call(select.options);
+                const current = options.find(opt => opt.value === select.value) || options[select.selectedIndex] || options[0];
+                const valueEl = picker.querySelector('.calc-picker-value');
+                if (valueEl) valueEl.textContent = current ? current.textContent.trim() : '—';
+                picker.setAttribute('data-brand', calcPickerBrand(selectId, select.value));
+                picker.querySelectorAll('.calc-picker-option').forEach(optBtn => {
+                    optBtn.setAttribute('aria-selected', optBtn.getAttribute('data-value') === select.value ? 'true' : 'false');
+                });
+            });
+        }
+
+        function chooseCalcPickerOption(selectId, value) {
+            const select = document.getElementById(selectId);
+            const picker = document.querySelector('.calc-picker[data-picker-for="' + selectId + '"]');
+            const button = picker ? picker.querySelector('.calc-picker-btn') : null;
+            closeCalcPickers();
+            if (!select) return;
+            if (select.value !== value) {
+                select.value = value;
+                // Событие change запускает inline onchange="onCalcInputChange()" → пересчёт и dop-calc-change
+                select.dispatchEvent(new Event('change', { bubbles: true }));
+            }
+            syncCalcPickers();
+            if (button) button.focus({ preventScroll: true });
+        }
+
+        function initCalcPickers() {
+            CALC_PICKER_FIELDS.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                if (!select) return;
+                const field = select.closest('.calc-field');
+                if (!field || field.querySelector('.calc-picker')) return;
+                const label = field.querySelector('label');
+                const labelId = label ? (label.id || (selectId + 'Label')) : '';
+                if (label && !label.id) label.id = labelId;
+
+                const picker = document.createElement('div');
+                picker.className = 'calc-picker';
+                picker.setAttribute('data-picker-for', selectId);
+                picker.setAttribute('data-brand', 'neutral');
+
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.className = 'calc-picker-btn';
+                button.id = selectId + 'Picker';
+                button.setAttribute('aria-haspopup', 'listbox');
+                button.setAttribute('aria-expanded', 'false');
+                button.setAttribute('aria-controls', selectId + 'PickerMenu');
+                if (labelId) button.setAttribute('aria-labelledby', labelId + ' ' + selectId + 'PickerValue');
+
+                const dot = document.createElement('span');
+                dot.className = 'calc-picker-dot';
+                dot.setAttribute('aria-hidden', 'true');
+                const valueEl = document.createElement('span');
+                valueEl.className = 'calc-picker-value';
+                valueEl.id = selectId + 'PickerValue';
+                const caret = document.createElement('span');
+                caret.className = 'calc-picker-caret';
+                caret.setAttribute('aria-hidden', 'true');
+                caret.textContent = '▾';
+                button.appendChild(dot);
+                button.appendChild(valueEl);
+                button.appendChild(caret);
+
+                const menu = document.createElement('div');
+                menu.className = 'calc-picker-menu';
+                menu.id = selectId + 'PickerMenu';
+                menu.setAttribute('role', 'listbox');
+                if (labelId) menu.setAttribute('aria-labelledby', labelId);
+                menu.hidden = true;
+
+                const groups = [];
+                const optgroups = select.querySelectorAll('optgroup');
+                if (optgroups.length) {
+                    optgroups.forEach(group => groups.push({
+                        label: group.label,
+                        options: Array.prototype.slice.call(group.querySelectorAll('option'))
+                    }));
+                } else {
+                    groups.push({ label: '', options: Array.prototype.slice.call(select.options) });
+                }
+
+                groups.forEach(group => {
+                    const groupEl = document.createElement('div');
+                    groupEl.className = 'calc-picker-group';
+                    groupEl.setAttribute('role', 'group');
+                    if (group.label) {
+                        const brands = new Set(group.options.map(opt => calcPickerBrand(selectId, opt.value)));
+                        groupEl.setAttribute('data-brand', brands.size === 1 ? Array.from(brands)[0] : 'neutral');
+                        const title = document.createElement('div');
+                        title.className = 'calc-picker-group-label';
+                        title.textContent = group.label;
+                        groupEl.appendChild(title);
+                    }
+                    group.options.forEach(opt => {
+                        const optBtn = document.createElement('button');
+                        optBtn.type = 'button';
+                        optBtn.className = 'calc-picker-option';
+                        optBtn.setAttribute('role', 'option');
+                        optBtn.setAttribute('data-value', opt.value);
+                        optBtn.setAttribute('data-brand', calcPickerBrand(selectId, opt.value));
+                        optBtn.setAttribute('aria-selected', 'false');
+                        optBtn.tabIndex = -1;
+                        optBtn.textContent = opt.textContent.trim();
+                        optBtn.addEventListener('click', () => chooseCalcPickerOption(selectId, opt.value));
+                        groupEl.appendChild(optBtn);
+                    });
+                    menu.appendChild(groupEl);
+                });
+
+                if (label) {
+                    label.addEventListener('click', event => {
+                        event.preventDefault();
+                        button.focus({ preventScroll: true });
+                    });
+                }
+
+                picker.appendChild(button);
+                picker.appendChild(menu);
+                field.appendChild(picker);
+                field.classList.add('is-picker-ready');
+                select.setAttribute('tabindex', '-1');
+                select.setAttribute('aria-hidden', 'true');
+
+                button.addEventListener('click', event => {
+                    event.stopPropagation();
+                    const wasOpen = picker.classList.contains('is-open');
+                    closeCalcPickers(selectId);
+                    if (wasOpen) {
+                        picker.classList.remove('is-open');
+                        button.setAttribute('aria-expanded', 'false');
+                        menu.hidden = true;
+                        return;
+                    }
+                    picker.classList.add('is-open');
+                    button.setAttribute('aria-expanded', 'true');
+                    menu.hidden = false;
+                    const selected = menu.querySelector('.calc-picker-option[aria-selected="true"]') || menu.querySelector('.calc-picker-option');
+                    if (selected) selected.focus({ preventScroll: true });
+                });
+
+                button.addEventListener('keydown', event => {
+                    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+                        event.preventDefault();
+                        if (!picker.classList.contains('is-open')) button.click();
+                    } else if (event.key === 'Escape') {
+                        closeCalcPickers();
+                    }
+                });
+
+                menu.addEventListener('keydown', event => {
+                    const options = Array.prototype.slice.call(menu.querySelectorAll('.calc-picker-option'));
+                    const idx = options.indexOf(document.activeElement);
+                    if (event.key === 'ArrowDown') {
+                        event.preventDefault();
+                        options[(idx + 1 + options.length) % options.length].focus();
+                    } else if (event.key === 'ArrowUp') {
+                        event.preventDefault();
+                        options[(idx - 1 + options.length) % options.length].focus();
+                    } else if (event.key === 'Home') {
+                        event.preventDefault();
+                        options[0].focus();
+                    } else if (event.key === 'End') {
+                        event.preventDefault();
+                        options[options.length - 1].focus();
+                    } else if (event.key === 'Escape') {
+                        event.preventDefault();
+                        closeCalcPickers();
+                        button.focus();
+                    } else if (event.key === 'Tab') {
+                        closeCalcPickers();
+                    }
+                });
+            });
+
+            syncCalcPickers();
+            // Пресеты, URL-параметры и симулятор меняют нативные селекты → синхронизируем отображение пикеров
+            document.addEventListener('dop-calc-change', syncCalcPickers);
+            document.addEventListener('click', event => {
+                if (!event.target.closest || !event.target.closest('.calc-picker')) closeCalcPickers();
+            });
+        }
+        initCalcPickers();
 
         // ==================== 4. МОДАЛЬНОЕ ОКНО ПОКУПКИ FUNPAY ====================
         let currentSelectedTariff = { name: '', price: '' };
@@ -3794,7 +4137,7 @@ client.censor.0.gorepref 1</div>
 
             let tierText = 'Без ключа';
             let tierHtml = 'Ключ не привязан. Активируйте ключ лицензии в поле выше — после проверки появится код привязки для приложения.<br><br>'
-                + `<b>Pro Boost</b> (250 ₽) открывает все <b>${SITE_TWEAK_TOTAL}</b> твика — приватность, производительность и интерфейс.<br>`
+                + `<b>Pro Boost</b> (250 ₽) открывает все <b>${SITE_TWEAK_TOTAL}</b> твиков — приватность, производительность и интерфейс.<br>`
                 + `<b>Ultimate</b> (890 ₽) — всё то же самое плюс гайды по BIOS, разгону и андервольтингу.`;
             let linkMessage = 'Сначала привяжите действующий ключ — код появится здесь.';
 
@@ -3810,11 +4153,11 @@ client.censor.0.gorepref 1</div>
                     tierHtml = `Срок действия ключа <b>${escapeAdminHtml(account.key)}</b> (${escapeAdminHtml(info.tariff)}) истёк. Привяжите новый ключ или продлите доступ у продавца.`;
                 } else if (info.tariff === 'MAX') {
                     tierText = 'Ultimate · MAX';
-                    tierHtml = `<b>Ultimate</b> активен: доступны все <b>${SITE_TWEAK_TOTAL}</b> твика, а также гайды по BIOS, разгону и андервольтингу.`;
+                    tierHtml = `<b>Ultimate</b> активен: доступны все <b>${SITE_TWEAK_TOTAL}</b> твиков, а также гайды по BIOS, разгону и андервольтингу.`;
                     linkMessage = '';
                 } else {
                     tierText = 'Pro Boost · PRO';
-                    tierHtml = `<b>Pro Boost</b> активен: доступны все <b>${SITE_TWEAK_TOTAL}</b> твика Dop OPTIMIZE. Ultimate добавляет гайды по BIOS, разгону и андервольтингу.`;
+                    tierHtml = `<b>Pro Boost</b> активен: доступны все <b>${SITE_TWEAK_TOTAL}</b> твиков Dop OPTIMIZE. Ultimate добавляет гайды по BIOS, разгону и андервольтингу.`;
                     linkMessage = '';
                 }
             }
@@ -4026,8 +4369,8 @@ client.censor.0.gorepref 1</div>
             }
             const meta = TARIFF_META[checked.tariff];
             const share = checked.tariff === 'MAX'
-                ? `Доступны все ${SITE_TWEAK_TOTAL} твика, BIOS-гайды, разгон и андервольтинг.`
-                : `Доступны все ${SITE_TWEAK_TOTAL} твика Dop OPTIMIZE.`;
+                ? `Доступны все ${SITE_TWEAK_TOTAL} твиков, BIOS-гайды, разгон и андервольтинг.`
+                : `Доступны все ${SITE_TWEAK_TOTAL} твиков Dop OPTIMIZE.`;
             setAccountNotice('siteAccountNotice', `Ключ ${meta.title} сохранён. ${share} Скопируйте код привязки для приложения.`);
             renderSiteAccount();
         }

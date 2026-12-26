@@ -348,6 +348,117 @@
         });
     }
 
+    // ==================== 4.1. SPOTLIGHT КАРТОЧЕК У КУРСОРА ====================
+    function initCardSpotlight() {
+        if (reduceMotion || lowPower || coarsePointer || !finePointer) return;
+        var selector = '.glass-card, .cat-card, .popular-card';
+        var active = null;
+        var rafId = 0;
+        var lastX = 0;
+        var lastY = 0;
+
+        var ensureSpot = function (card) {
+            card.classList.add('fx-spot-card');
+            var hasSpot = false;
+            for (var node = card.firstElementChild; node; node = node.nextElementSibling) {
+                if (node.classList && node.classList.contains('fx-spot')) {
+                    hasSpot = true;
+                    break;
+                }
+            }
+            if (hasSpot) return;
+            var spot = document.createElement('span');
+            spot.className = 'fx-spot';
+            spot.setAttribute('aria-hidden', 'true');
+            card.appendChild(spot);
+        };
+
+        var updateSpot = function () {
+            rafId = 0;
+            if (!active) return;
+            var rect = active.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            active.style.setProperty('--mouse-x', (lastX - rect.left).toFixed(1) + 'px');
+            active.style.setProperty('--mouse-y', (lastY - rect.top).toFixed(1) + 'px');
+        };
+
+        var setActive = function (card) {
+            if (card === active) return;
+            if (active) active.classList.remove('is-spotting');
+            if (rafId) {
+                window.cancelAnimationFrame(rafId);
+                rafId = 0;
+            }
+            active = card;
+            if (!active) return;
+            ensureSpot(active);
+            active.classList.add('is-spotting');
+        };
+
+        document.addEventListener('pointermove', function (event) {
+            if (event.pointerType === 'touch') return;
+            var target = event.target;
+            var card = target && target.closest ? target.closest(selector) : null;
+            if (card && (!card.getClientRects || !card.getClientRects().length)) card = null;
+            setActive(card);
+            if (!active) return;
+            lastX = event.clientX;
+            lastY = event.clientY;
+            if (!rafId) rafId = window.requestAnimationFrame(updateSpot);
+        }, { passive: true });
+
+        var clear = function () { setActive(null); };
+        document.addEventListener('pointerout', function (event) {
+            if (!event.relatedTarget) clear();
+        });
+        document.addEventListener('pointercancel', clear);
+        window.addEventListener('blur', clear);
+        document.documentElement.addEventListener('pointerleave', clear);
+    }
+
+    // ==================== 4.2. 3D-НАКЛОН ВИТРИНЫ COMMAND DECK ====================
+    function initDeckTilt() {
+        if (reduceMotion || lowPower || coarsePointer || !finePointer) return;
+        var stage = document.getElementById('deckShowcase');
+        if (!stage) return;
+        stage.classList.add('deck-tilt-ready');
+        var rect = null;
+        var rafId = 0;
+        var nx = 0.5;
+        var ny = 0.5;
+
+        var apply = function () {
+            rafId = 0;
+            if (!rect || !rect.width || !rect.height) return;
+            stage.style.setProperty('--deck-ry', ((nx - 0.5) * 5.2).toFixed(2) + 'deg');
+            stage.style.setProperty('--deck-rx', ((0.5 - ny) * 3.8).toFixed(2) + 'deg');
+        };
+
+        stage.addEventListener('pointerenter', function (event) {
+            if (event.pointerType === 'touch') return;
+            rect = stage.getBoundingClientRect();
+        });
+
+        stage.addEventListener('pointermove', function (event) {
+            if (event.pointerType === 'touch') return;
+            if (!rect) rect = stage.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            nx = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+            ny = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+            if (!rafId) rafId = window.requestAnimationFrame(apply);
+        }, { passive: true });
+
+        stage.addEventListener('pointerleave', function () {
+            rect = null;
+            if (rafId) {
+                window.cancelAnimationFrame(rafId);
+                rafId = 0;
+            }
+            stage.style.setProperty('--deck-ry', '0deg');
+            stage.style.setProperty('--deck-rx', '0deg');
+        });
+    }
+
     // ==================== 5. ПОЯВЛЕНИЕ ДОПОЛНИТЕЛЬНЫХ БЛОКОВ ====================
     function initExtraReveal() {
         if (reduceMotion || !('IntersectionObserver' in window)) return;
@@ -454,6 +565,8 @@
         try { initSpotlight(); } catch (error) { console.warn('FX spotlight:', error); }
         try { initParticles(); } catch (error) { console.warn('FX particles:', error); }
         try { initTilt(); } catch (error) { console.warn('FX tilt:', error); }
+        try { initCardSpotlight(); } catch (error) { console.warn('FX card spotlight:', error); }
+        try { initDeckTilt(); } catch (error) { console.warn('FX deck tilt:', error); }
         try { initExtraReveal(); } catch (error) { console.warn('FX reveal:', error); }
         try { initMarquee(); } catch (error) { console.warn('FX marquee:', error); }
         try { initHeroPause(); } catch (error) { console.warn('FX hero pause:', error); }

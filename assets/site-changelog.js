@@ -8,23 +8,30 @@
         });
     }
 
+    function parseDate(input) {
+        if (typeof input === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(input)) {
+            var parts = input.split('-').map(Number);
+            return new Date(Date.UTC(parts[0], parts[1] - 1, parts[2], 12));
+        }
+        return new Date(input);
+    }
+
     function formatDate(input) {
-        var date;
-        if (typeof input === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(input)) date = new Date(input + 'T12:00:00');
-        else date = new Date(input);
+        var date = parseDate(input);
         if (isNaN(date.getTime())) return String(input || '');
         try {
-            return date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+            // Даты журнала всегда в UTC — одинаковы в любом часовом поясе
+            return date.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
         } catch (error) {
             return date.toISOString().slice(0, 10);
         }
     }
 
     function formatDateShort(input) {
-        var date = new Date(input);
+        var date = parseDate(input);
         if (isNaN(date.getTime())) return '';
         try {
-            return date.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            return date.toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
         } catch (error) {
             return date.toISOString().slice(0, 10);
         }
