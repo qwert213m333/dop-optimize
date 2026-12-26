@@ -66,6 +66,24 @@
             overflow-x: hidden;
         }
 
+        /* Собственные правила скрытия: работают даже без Tailwind CDN и до его загрузки */
+        [hidden],
+        .hidden {
+            display: none !important;
+        }
+        html {
+            overflow-x: clip;
+        }
+        #hero {
+            overflow: hidden;
+        }
+        select,
+        input,
+        textarea {
+            max-width: 100%;
+            min-width: 0;
+        }
+
         /* Киберспортивная сетка на фоне */
         .cyber-grid {
             background-image: 
@@ -237,6 +255,145 @@
         /* Шапка */
         header.sticky {
             box-shadow: 0 14px 44px -28px rgba(0, 0, 0, 0.95);
+        }
+        /* Каркас шапки и навигации не зависит от Tailwind CDN: без JS меню и ссылки остаются на месте */
+        .site-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .site-nav {
+            display: none;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 20px;
+            font-size: 13px;
+            line-height: 1.2;
+        }
+        .site-nav > a,
+        .site-nav .nav-more-btn {
+            white-space: nowrap;
+            color: #d4d4d4;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .site-nav .nav-more-btn {
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            font: inherit;
+            cursor: pointer;
+        }
+        .site-nav > a:hover,
+        .site-nav .nav-more-btn:hover,
+        .site-nav .nav-more-btn[aria-expanded="true"] {
+            color: #f2f2f2;
+        }
+        .site-header-actions {
+            display: flex;
+            flex: 0 0 auto;
+            align-items: center;
+            gap: 8px;
+        }
+        .hdr-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: #e5e5e5;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 13px;
+            font-weight: 600;
+            line-height: 1;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+        }
+        .hdr-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+        }
+        .hdr-btn-key {
+            border-color: rgba(242, 242, 242, 0.35);
+            background: rgba(242, 242, 242, 0.1);
+            color: #f2f2f2;
+        }
+        .hdr-btn-key:hover {
+            background: rgba(242, 242, 242, 0.2);
+        }
+        .hdr-btn-label {
+            display: none;
+            white-space: nowrap;
+        }
+        .site-brand-sub {
+            display: none;
+            font-family: 'JetBrains Mono', ui-monospace, monospace;
+            font-size: 10px;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: rgba(245, 245, 245, 0.8);
+            white-space: nowrap;
+        }
+        .site-mobile-toggle {
+            display: inline-flex;
+        }
+        #mobileMenu {
+            display: none;
+        }
+        #mobileMenu.is-open {
+            display: block;
+        }
+        @media (min-width: 640px) {
+            .site-header-actions {
+                gap: 10px;
+            }
+            .hdr-btn {
+                width: auto;
+                height: auto;
+                padding: 10px 15px;
+            }
+            .hdr-btn-label {
+                display: inline;
+            }
+            .site-brand-sub {
+                display: block;
+            }
+        }
+        @media (min-width: 1280px) {
+            .site-nav {
+                display: flex;
+            }
+            .site-mobile-toggle,
+            #mobileMenu,
+            #mobileMenu.is-open {
+                display: none !important;
+            }
+        }
+        @media (max-width: 400px) {
+            #secretLogoTrigger {
+                gap: 8px;
+            }
+            #secretLogoTrigger > div:first-child {
+                width: 36px;
+                height: 36px;
+            }
+            .site-brand-title {
+                font-size: 16px;
+            }
+            .site-header-actions {
+                gap: 6px;
+            }
+            .hdr-btn {
+                width: 38px;
+                height: 38px;
+            }
         }
         #scrollProgress {
             position: absolute;
@@ -708,6 +865,17 @@
     <link rel="stylesheet" href="assets/site-features.css">
     <link rel="stylesheet" href="assets/site-pages.css">
     <link rel="stylesheet" href="assets/site-motion.css">
+    <noscript>
+        <style>
+            /* Без JS иконки Lucide не рисуются: показываем подписи кнопок и прячем нерабочий бургер */
+            .hdr-btn-label { display: inline !important; }
+            .hdr-btn { width: auto !important; height: auto !important; padding: 8px 12px !important; }
+            .site-mobile-toggle { display: none !important; }
+            .site-header-actions { gap: 6px !important; }
+            .site-header-row { flex-wrap: wrap; row-gap: 6px; padding-top: 8px; padding-bottom: 8px; }
+            body .site-nav .nav-more-btn { cursor: default; }
+        </style>
+    </noscript>
 </head>
 <body class="cyber-grid selection:bg-neonGreen selection:text-bgDark">
 
@@ -763,12 +931,18 @@
         <span class="fx-blob fx-blob-2"></span>
         <span class="fx-blob fx-blob-3"></span>
     </div>
+    <!-- Диагональные световые лучи: три лёгких композитных слоя -->
+    <div class="fx-beams" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
     <canvas class="fx-particles" id="fxParticles" aria-hidden="true"></canvas>
     <div class="fx-spotlight" id="fxSpotlight" aria-hidden="true"></div>
 
     <!-- ==================== ШАПКА САЙТА ==================== -->
     <header class="site-header sticky top-0 z-40 border-b border-neonGreen/15 bg-bgDark/95">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+        <div class="site-header-row max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20">
             
             <!-- Логотип (5 быстрых кликов открывают закрытую админ-панель) -->
             <div id="secretLogoTrigger" onclick="handleSecretLogoClick()" class="flex items-center gap-2.5 sm:gap-3 cursor-pointer select-none group" title="Dop OPTIMIZE">
@@ -776,26 +950,26 @@
                     <i data-lucide="cpu" class="w-5 h-5"></i>
                 </div>
                 <div class="min-w-0">
-                    <span class="block font-mono font-extrabold text-lg sm:text-xl tracking-tight text-white sm:whitespace-nowrap">Dop <span class="text-neonGreen">OPTIMIZE</span></span>
-                    <span class="hidden sm:block text-[10px] font-mono uppercase tracking-widest text-gray-100/80 whitespace-nowrap">PC Performance Lab</span>
+                    <span class="site-brand-title block font-mono font-extrabold text-lg sm:text-xl tracking-tight text-white sm:whitespace-nowrap">Dop <span class="text-neonGreen">OPTIMIZE</span></span>
+                    <span class="site-brand-sub">PC Performance Lab</span>
                 </div>
             </div>
 
-            <!-- Основная навигация: 5 разделов + «Ещё» -->
-            <nav class="hidden xl:flex shrink-0 items-center gap-5 text-[13px] font-medium text-gray-300" aria-label="Основная навигация">
-                <a href="#pc-calculator" class="hover:text-neonGreen transition-colors">Калькулятор</a>
-                <a href="#tariffs" class="hover:text-neonGreen transition-colors">Тарифы</a>
-                <a href="#benchmarks" class="hover:text-neonGreen transition-colors">Бенчмарки</a>
-                <a href="#tweaks" class="hover:text-neonGreen transition-colors">Твики</a>
-                <a href="#faq" class="hover:text-neonGreen transition-colors">FAQ</a>
+            <!-- Основная навигация: 5 ключевых разделов + «Ещё» -->
+            <nav class="site-nav" aria-label="Основная навигация">
+                <a href="#benefits">Преимущества</a>
+                <a href="#showcase">Витрина</a>
+                <a href="#pc-calculator">Калькулятор</a>
+                <a href="#tariffs">Тарифы</a>
+                <a href="#tweaks">Каталог твиков</a>
                 <div class="relative" id="moreMenuWrap">
-                    <button type="button" id="moreMenuButton" onclick="toggleMoreMenu(event)" class="nav-more-btn inline-flex items-center gap-1 hover:text-neonGreen transition-colors" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu">
+                    <button type="button" id="moreMenuButton" onclick="toggleMoreMenu(event)" class="nav-more-btn inline-flex items-center gap-1" aria-haspopup="true" aria-expanded="false" aria-controls="moreMenu">
                         <span>Ещё</span>
                         <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i>
                     </button>
                     <div id="moreMenu" role="menu" class="hidden absolute right-0 top-[calc(100%+16px)] z-50 w-60 rounded-xl border border-neonGreen/30 bg-bgCard shadow-[0_16px_40px_rgba(0,0,0,0.45)] p-1.5">
-                        <a href="#benefits" role="menuitem" onclick="closeMoreMenu()" class="block px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-neonGreen/10 hover:text-neonGreen">Преимущества</a>
-                        <a href="#showcase" role="menuitem" onclick="closeMoreMenu()" class="block px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-neonGreen/10 hover:text-neonGreen">Витрина Command Deck</a>
+                        <a href="#benchmarks" role="menuitem" onclick="closeMoreMenu()" class="block px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-neonGreen/10 hover:text-neonGreen">Бенчмарки FPS</a>
+                        <a href="#faq" role="menuitem" onclick="closeMoreMenu()" class="block px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-neonGreen/10 hover:text-neonGreen">Частые вопросы (FAQ)</a>
                         <a href="#app-tour" role="menuitem" onclick="closeMoreMenu()" class="block px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-neonGreen/10 hover:text-neonGreen">Тур по приложению</a>
                         <a href="#fps-quiz" role="menuitem" onclick="closeMoreMenu()" class="block px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-neonGreen/10 hover:text-neonGreen">Тест «Сколько FPS ты теряешь?»</a>
                         <a href="#key-activation" role="menuitem" onclick="closeMoreMenu()" class="block px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-neonGreen/10 hover:text-neonGreen">Проверка ключа</a>
@@ -806,46 +980,45 @@
             </nav>
 
             <!-- Аккаунт, активация ключа и мобильное меню -->
-            <div class="flex shrink-0 items-center gap-2.5">
+            <div class="site-header-actions">
                 <div class="relative" id="accountMenuWrap">
-                    <button type="button" onclick="toggleAccountMenu(event)" id="accountMenuButton" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-mono font-semibold text-gray-200 hover:text-white transition-all inline-flex items-center gap-2" aria-haspopup="menu" aria-expanded="false" aria-controls="accountDropdown">
+                    <button type="button" onclick="toggleAccountMenu(event)" id="accountMenuButton" class="hdr-btn" aria-label="Меню аккаунта" title="Аккаунт" aria-haspopup="menu" aria-expanded="false" aria-controls="accountDropdown">
                         <i data-lucide="user" class="w-4 h-4 text-neonGreen"></i>
-                        <span id="accountMenuLabel">Аккаунт</span>
-                        <span id="accountTierBadge" class="hidden px-1.5 py-0.5 rounded bg-neonGreen text-bgDark font-mono text-[10px] font-extrabold leading-none"></span>
+                        <span id="accountMenuLabel" class="hdr-btn-label">Аккаунт</span>
+                        <span id="accountTierBadge" class="hidden px-1.5 py-0.5 rounded bg-neonGreen text-bgDark font-mono text-[10px] font-extrabold leading-none" hidden></span>
                     </button>
                     <div id="accountDropdown" role="menu" class="hidden absolute right-0 top-[calc(100%+8px)] z-50 w-56 rounded-xl border border-neonGreen/30 bg-bgCard shadow-[0_16px_40px_rgba(0,0,0,0.45)] p-1.5">
                         <button type="button" data-account-guest onclick="openAccountModal('login')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-neonGreen/10 hover:text-neonGreen">Войти</button>
                         <button type="button" data-account-guest onclick="openAccountModal('register')" class="w-full text-left px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-neonGreen/10 hover:text-neonGreen">Регистрация</button>
-                        <button type="button" data-account-user onclick="openAccountModal('cabinet')" class="hidden w-full text-left px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-neonGreen/10 hover:text-neonGreen">Кабинет</button>
-                        <button type="button" data-account-user onclick="logoutSiteAccount()" class="hidden w-full text-left px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-gray-400/10 hover:text-gray-300">Выйти</button>
+                        <button type="button" data-account-user onclick="openAccountModal('cabinet')" class="hidden w-full text-left px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-neonGreen/10 hover:text-neonGreen" hidden>Кабинет</button>
+                        <button type="button" data-account-user onclick="logoutSiteAccount()" class="hidden w-full text-left px-3 py-2.5 rounded-lg text-sm text-gray-200 hover:bg-gray-400/10 hover:text-gray-300" hidden>Выйти</button>
                     </div>
                 </div>
-                <button onclick="openKeyModal()" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-neonGreen/12 hover:bg-neonGreen/20 border border-neonGreen/35 text-xs sm:text-sm font-mono font-semibold text-neonGreen transition-all inline-flex items-center gap-2">
+                <button type="button" onclick="openKeyModal()" class="hdr-btn hdr-btn-key" aria-label="Активировать ключ" title="Активировать ключ">
                     <i data-lucide="key-round" class="w-4 h-4"></i>
-                    <span class="hidden sm:inline whitespace-nowrap">Активировать ключ</span>
-                    <span class="sm:hidden">Ключ</span>
+                    <span class="hdr-btn-label">Активировать ключ</span>
                 </button>
 
-                <button type="button" id="mobileMenuButton" onclick="toggleMobileMenu()" class="xl:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-gray-300 hover:text-white" aria-label="Меню" aria-controls="mobileMenu" aria-expanded="false">
+                <button type="button" id="mobileMenuButton" onclick="toggleMobileMenu()" class="site-mobile-toggle hdr-btn" aria-label="Меню" aria-controls="mobileMenu" aria-expanded="false">
                     <i data-lucide="menu" class="w-5 h-5"></i>
                 </button>
             </div>
         </div>
 
-        <!-- Выпадающее мобильное меню -->
+        <!-- Выпадающее мобильное меню (без дублирующих кнопок аккаунта: они в меню аккаунта) -->
         <div id="mobileMenu" class="hidden xl:hidden border-t border-neonGreen/15 bg-bgCard px-4 py-4">
             <div class="space-y-1.5">
-                <a href="#pc-calculator" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-neonGreen hover:bg-neonGreen/10">Калькулятор и симулятор</a>
+                <a href="#benefits" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-semibold text-neonGreen hover:bg-neonGreen/10">Преимущества</a>
+                <a href="#showcase" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Витрина Command Deck</a>
+                <a href="#pc-calculator" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Калькулятор и симулятор</a>
                 <a href="#tariffs" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Тарифы</a>
-                <a href="#benchmarks" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Бенчмарки FPS</a>
                 <a href="#tweaks" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Каталог 246 твиков</a>
-                <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Частые вопросы</a>
             </div>
             <details class="mt-3">
                 <summary class="cursor-pointer list-none flex items-center justify-between px-3 py-2 rounded-lg text-sm font-semibold text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Ещё <i data-lucide="chevron-down" class="w-4 h-4"></i></summary>
                 <div class="mt-1.5 space-y-1 border-t border-neonGreen/10 pt-2">
-                    <a href="#benefits" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-400 hover:bg-neonGreen/10 hover:text-neonGreen">Преимущества</a>
-                    <a href="#showcase" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-400 hover:bg-neonGreen/10 hover:text-neonGreen">Витрина Command Deck</a>
+                    <a href="#benchmarks" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-400 hover:bg-neonGreen/10 hover:text-neonGreen">Бенчмарки FPS</a>
+                    <a href="#faq" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-400 hover:bg-neonGreen/10 hover:text-neonGreen">Частые вопросы</a>
                     <a href="#app-tour" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-400 hover:bg-neonGreen/10 hover:text-neonGreen">Тур по приложению</a>
                     <a href="#fps-quiz" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-400 hover:bg-neonGreen/10 hover:text-neonGreen">Сколько FPS ты теряешь?</a>
                     <a href="#key-activation" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg text-sm text-gray-400 hover:bg-neonGreen/10 hover:text-neonGreen">Проверка ключа</a>
@@ -853,12 +1026,6 @@
                     <a href="https://discord.gg/jJXSXeSyY" target="_blank" rel="noopener noreferrer" onclick="toggleMobileMenu()" class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm text-gray-400 hover:bg-gray-500/10 hover:text-gray-200"><i data-lucide="message-circle" class="w-4 h-4"></i>Discord-сообщество</a>
                 </div>
             </details>
-            <div class="mt-3 pt-3 border-t border-neonGreen/10 space-y-1">
-                <button type="button" data-account-guest onclick="openAccountModal('login'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm text-neonGreen hover:bg-neonGreen/10">Войти</button>
-                <button type="button" data-account-guest onclick="openAccountModal('register'); toggleMobileMenu()" class="w-full text-left px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-neonGreen/10 hover:text-neonGreen">Регистрация</button>
-                <button type="button" data-account-user onclick="openAccountModal('cabinet'); toggleMobileMenu()" class="hidden w-full text-left px-3 py-2 rounded-lg text-sm text-neonGreen hover:bg-neonGreen/10">Личный кабинет</button>
-                <button type="button" data-account-user onclick="logoutSiteAccount(); toggleMobileMenu()" class="hidden w-full text-left px-3 py-2 rounded-lg text-sm text-gray-300 hover:bg-gray-400/10">Выйти из аккаунта</button>
-            </div>
         </div>
         <div id="scrollProgress" aria-hidden="true"></div>
     </header>
@@ -879,29 +1046,25 @@
                 <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neonGreen/10 border border-neonGreen/30 text-neonGreen text-xs font-mono font-semibold">
                         <span class="w-2 h-2 rounded-full bg-neonGreen animate-ping"></span>
-                        <span>ГАРАНТИЯ СДЕЛКИ ЧЕРЕЗ FUNPAY • БЕЗ ВРЕДА ДЛЯ ЖЕЛЕЗА</span>
+                        <span>246 ТВИКОВ WINDOWS • ЛИЦЕНЗИОННЫЙ КЛЮЧ DOP OPTIMIZE</span>
                     </div>
 
-                    <h1 class="fx-hero-title text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.08]">
-                        Выжми <span class="fx-shimmer-text text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-gray-100">максимум FPS</span> и убери Input Lag
+                    <h1 class="fx-hero-title text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.06]">
+                        Больше FPS. <span class="fx-shimmer-text text-transparent bg-clip-text bg-gradient-to-r from-neonGreen to-gray-100">Меньше задержки.</span>
                     </h1>
 
-                    <p class="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        Глубокая ручная настройка Windows 10/11, драйверов NVIDIA/AMD, сетевого стека и таймингов под киберспортивные дисциплины. Никаких «магических бустеров» — только чистая инженерная оптимизация.
+                    <p class="text-base sm:text-lg text-gray-300 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Настройка Windows 10/11, драйверов и таймингов под киберспорт. Без «магических бустеров» и пиратских сборок — только твики с откатом в один клик.
                     </p>
 
-                    <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                    <div id="heroActions" class="flex flex-col sm:flex-row flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
                         <a href="#pc-calculator" class="btn-cyber w-full sm:w-auto px-7 py-4 rounded-xl text-sm sm:text-base inline-flex items-center justify-center gap-2.5">
                             <i data-lucide="calculator" class="w-5 h-5"></i>
-                            <span>Рассчитать прирост для своего ПК</span>
+                            <span>Рассчитать прирост FPS</span>
                         </a>
                         <a href="#tariffs" class="btn-funpay w-full sm:w-auto px-6 py-4 rounded-xl text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2">
                             <i data-lucide="zap" class="w-5 h-5 text-neonGreen"></i>
                             <span>Тарифы от 250 ₽</span>
-                        </a>
-                        <a href="https://discord.gg/jJXSXeSyY" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-6 py-4 rounded-xl text-sm sm:text-base font-semibold inline-flex items-center justify-center gap-2 bg-gray-500/15 hover:bg-gray-500/25 border border-gray-400/35 text-gray-300 hover:text-white transition-all">
-                            <i data-lucide="message-circle" class="w-5 h-5"></i>
-                            <span>Discord-сообщество</span>
                         </a>
                     </div>
 
@@ -2047,7 +2210,14 @@ client.censor.0.gorepref 1</div>
                 </p>
             </div>
 
-            <div id="catalogStats" class="flex flex-wrap justify-center gap-2 mb-6" aria-label="Статистика каталога"></div>
+            <div id="catalogStats" class="flex flex-wrap justify-center gap-2 mb-6" aria-label="Статистика каталога">
+                <span class="cat-stat-chip">Всего: <b>246</b></span>
+                <span class="cat-stat-chip">Приватность: <b>97</b></span>
+                <span class="cat-stat-chip">Производительность: <b>74</b></span>
+                <span class="cat-stat-chip">Интерфейс: <b>75</b></span>
+                <span class="cat-stat-chip">Безопасные: <b>201</b></span>
+                <span class="cat-stat-chip">Умеренный риск: <b>45</b></span>
+            </div>
 
             <div class="glass-card rounded-2xl p-4 sm:p-6 border border-neonGreen/20">
                 <div class="flex flex-col lg:flex-row gap-3 mb-4">
@@ -2078,12 +2248,81 @@ client.censor.0.gorepref 1</div>
                     </div>
                 </div>
 
+                <noscript>
+                    <p class="catalog-noscript">Поиск и фильтры работают с JavaScript. Ниже — 8 популярных твиков из 246; полный каталог подключается автоматически при загрузке страницы.</p>
+                </noscript>
+
                 <div class="flex items-center justify-between gap-3 text-xs font-mono text-gray-400 mb-4">
-                    <span id="tweakCount" aria-live="polite">Каталог 246 твиков</span>
+                    <span id="tweakCount" aria-live="polite">Показаны 8 популярных твиков из 246</span>
                     <span class="hidden sm:inline text-gray-500">Источник: manifest.json приложения</span>
                 </div>
 
-                <div id="tweakList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+                <div id="tweakList" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                    <article class="cat-card">
+                        <div><h3 class="cat-card-title">Запись игр (Game DVR)</h3>
+                            <div class="cat-badges"><span class="cat-badge">Производительность</span><span class="cat-badge risk-safe">безопасный</span><span class="cat-badge">без прав администратора</span></div>
+                        </div>
+                        <p class="cat-desc">Отключает фоновую запись игр через Xbox Game Bar.</p>
+                        <p class="cat-why"><b>Зачем:</b> Фоновая запись забирает часть FPS и ресурсов компьютера.</p>
+                        <div class="cat-id">perf.game-dvr-off</div>
+                    </article>
+                    <article class="cat-card">
+                        <div><h3 class="cat-card-title">Схема «Высокая производительность»</h3>
+                            <div class="cat-badges"><span class="cat-badge">Производительность</span><span class="cat-badge risk-safe">безопасный</span><span class="cat-badge">без прав администратора</span></div>
+                        </div>
+                        <p class="cat-desc">Переключает Windows на схему питания с максимальной производительностью.</p>
+                        <p class="cat-why"><b>Зачем:</b> Процессор реже снижает частоту. На ноутбуке это увеличивает расход батареи.</p>
+                        <div class="cat-id">perf.power-high</div>
+                    </article>
+                    <article class="cat-card">
+                        <div><h3 class="cat-card-title">Ускорение мыши</h3>
+                            <div class="cat-badges"><span class="cat-badge">Производительность</span><span class="cat-badge risk-safe">безопасный</span><span class="cat-badge">без прав администратора</span></div>
+                        </div>
+                        <p class="cat-desc">Отключает «Повышенную точность указателя»: курсор движется линейно.</p>
+                        <p class="cat-why"><b>Зачем:</b> Привычнее прицеливание в шутерах и точнее работа с графикой.</p>
+                        <div class="cat-id">perf.mouse-accel-off</div>
+                    </article>
+                    <article class="cat-card">
+                        <div><h3 class="cat-card-title">Оверлей Xbox Game Bar</h3>
+                            <div class="cat-badges"><span class="cat-badge">Производительность</span><span class="cat-badge risk-safe">безопасный</span><span class="cat-badge">без прав администратора</span></div>
+                        </div>
+                        <p class="cat-desc">Отключает всплывающую панель Xbox Game Bar и подсказки при запуске игр.</p>
+                        <p class="cat-why"><b>Зачем:</b> Оверлей потребляет ресурсы и может добавлять задержку ввода.</p>
+                        <div class="cat-id">perf.gamebar-overlay-off</div>
+                    </article>
+                    <article class="cat-card">
+                        <div><h3 class="cat-card-title">Службы телеметрии</h3>
+                            <div class="cat-badges"><span class="cat-badge">Приватность</span><span class="cat-badge risk-moderate">умеренный риск</span><span class="cat-badge admin">нужны права администратора</span></div>
+                        </div>
+                        <p class="cat-desc">Отключает фоновые службы DiagTrack и dmwappushservice.</p>
+                        <p class="cat-why"><b>Зачем:</b> Они работают постоянно и не нужны для игр и большинства программ.</p>
+                        <div class="cat-id">telem.services-off</div>
+                    </article>
+                    <article class="cat-card">
+                        <div><h3 class="cat-card-title">Служба индексации Windows (WSearch)</h3>
+                            <div class="cat-badges"><span class="cat-badge">Производительность</span><span class="cat-badge risk-moderate">умеренный риск</span><span class="cat-badge admin">нужны права администратора</span></div>
+                        </div>
+                        <p class="cat-desc">Отключает фоновую индексацию файлов и поиск Windows.</p>
+                        <p class="cat-why"><b>Зачем:</b> Индексация нагружает диск и процессор во время игры. Поиск по файлам продолжит работать, но станет медленнее.</p>
+                        <div class="cat-id">perf.wsearch-off</div>
+                    </article>
+                    <article class="cat-card">
+                        <div><h3 class="cat-card-title">Аппаратное планирование GPU (HAGS)</h3>
+                            <div class="cat-badges"><span class="cat-badge">Производительность</span><span class="cat-badge risk-moderate">умеренный риск</span><span class="cat-badge admin">нужны права администратора</span></div>
+                        </div>
+                        <p class="cat-desc">Включает Hardware-Accelerated GPU Scheduling: видеокарта сама управляет очередью кадров.</p>
+                        <p class="cat-why"><b>Зачем:</b> Снижает задержку вывода и накладные расходы CPU в играх на Windows 10 2004+ и Windows 11. Нужна перезагрузка; на очень старых GPU Windows может проигнорировать параметр.</p>
+                        <div class="cat-id">perf.hags-on</div>
+                    </article>
+                    <article class="cat-card">
+                        <div><h3 class="cat-card-title">Глобальный таймер 0,5 мс</h3>
+                            <div class="cat-badges"><span class="cat-badge">Производительность</span><span class="cat-badge risk-moderate">умеренный риск</span><span class="cat-badge admin">нужны права администратора</span></div>
+                        </div>
+                        <p class="cat-desc">Разрешает играм и программам запрашивать таймер 0,5 мс для всей системы (Windows 10 2004+ и Windows 11).</p>
+                        <p class="cat-why"><b>Зачем:</b> Стабильнее время кадра и ниже задержка ввода; дополняет системный таймер 0,5 мс во вкладке «Буст».</p>
+                        <div class="cat-id">perf.global-timer-resolution</div>
+                    </article>
+                </div>
                 <div id="tweakEmpty" class="hidden text-center text-sm text-gray-400 py-10">
                     Ничего не найдено. Попробуй изменить запрос или сбросить фильтры.
                 </div>
@@ -2113,7 +2352,21 @@ client.censor.0.gorepref 1</div>
 
             <div class="glass-card rounded-2xl p-5 sm:p-8 border border-neonGreen/25">
                 <div id="fpsQuiz" aria-live="polite">
-                    <noscript>Включи JavaScript, чтобы пройти тест.</noscript>
+                    <div class="quiz-fallback" data-quiz-fallback>
+                        <div class="quiz-kicker">Тест из 7 вопросов</div>
+                        <h3 class="quiz-question">Проверьте ПК по чек-листу, пока тест недоступен</h3>
+                        <p class="quiz-hint">Интерактивный тест работает с JavaScript. Каждый пункт, на который вы ответите «да», — потенциальная скрытая потеря FPS:</p>
+                        <ul class="quiz-fallback-list">
+                            <li>Включены Xbox Game Bar, Game DVR или фоновая запись игр.</li>
+                            <li>Схема питания стоит «Сбалансированная» или «Энергосбережение» вместо высокой производительности.</li>
+                            <li>В автозагрузке остались лаунчеры, браузеры и фоновые программы.</li>
+                            <li>Работают службы телеметрии и индексации Windows.</li>
+                            <li>В панели NVIDIA/AMD включены лишние эффекты и сглаживание поверх игры.</li>
+                            <li>Монитор работает на 60 Гц или не выставлена его максимальная герцовка.</li>
+                            <li>Defender сканирует папки игр без исключений, а драйверы давно не обновлялись.</li>
+                        </ul>
+                        <p class="quiz-hint">Оценить прирост на своём железе можно в <a href="#pc-calculator" class="text-neonGreen underline">калькуляторе</a>, а подобрать твики — в <a href="#tweaks" class="text-neonGreen underline">каталоге из 246 твиков</a>.</p>
+                    </div>
                 </div>
             </div>
             <p class="mt-4 text-[11px] text-gray-500 text-center leading-relaxed">
@@ -2518,6 +2771,7 @@ client.censor.0.gorepref 1</div>
             if (!menu) return;
             closeMoreMenu();
             const collapsed = menu.classList.toggle('hidden');
+            menu.classList.toggle('is-open', !collapsed);
             const button = document.getElementById('mobileMenuButton');
             if (button) button.setAttribute('aria-expanded', String(!collapsed));
         }
@@ -3503,10 +3757,19 @@ client.censor.0.gorepref 1</div>
             if (label) label.textContent = account ? (account.name || account.email.split('@')[0]) : 'Аккаунт';
             if (badge) {
                 badge.classList.toggle('hidden', !activeTier);
+                badge.hidden = !activeTier;
                 badge.textContent = activeTier || '';
             }
-            document.querySelectorAll('[data-account-guest]').forEach((node) => node.classList.toggle('hidden', Boolean(account)));
-            document.querySelectorAll('[data-account-user]').forEach((node) => node.classList.toggle('hidden', !account));
+            document.querySelectorAll('[data-account-guest]').forEach((node) => {
+                const hide = Boolean(account);
+                node.classList.toggle('hidden', hide);
+                node.hidden = hide;
+            });
+            document.querySelectorAll('[data-account-user]').forEach((node) => {
+                const hide = !account;
+                node.classList.toggle('hidden', hide);
+                node.hidden = hide;
+            });
 
             const nameEl = document.getElementById('siteCabinetName');
             const emailEl = document.getElementById('siteCabinetEmail');

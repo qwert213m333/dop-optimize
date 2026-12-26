@@ -124,6 +124,37 @@ body.cyber-grid {
     to { transform: translate3d(10%, -8%, 0) scale(1.16); }
 }
 
+/* Диагональные световые лучи: 3 композитных слоя, только transform/opacity */
+.fx-beams {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+.fx-beams span {
+    position: absolute;
+    top: -35vh;
+    left: var(--bx, 20%);
+    width: var(--bw, 150px);
+    height: 170vh;
+    background: linear-gradient(180deg, transparent 0%, rgba(242, 242, 242, 0.045) 28%, rgba(242, 242, 242, 0.1) 50%, rgba(242, 242, 242, 0.045) 72%, transparent 100%);
+    opacity: var(--bo, 0.5);
+    transform: rotate(24deg) translate3d(0, 0, 0);
+    transform-origin: 50% 50%;
+    animation: fxBeamSway var(--bd, 28s) ease-in-out var(--bdel, 0s) infinite alternate;
+    will-change: transform, opacity;
+}
+.fx-beams span:nth-child(1) { --bx: 6%; --bw: 120px; --bo: 0.45; --bd: 26s; --bdel: -6s; }
+.fx-beams span:nth-child(2) { --bx: 60%; --bw: 180px; --bo: 0.55; --bd: 34s; --bdel: -14s; }
+.fx-beams span:nth-child(3) { --bx: 86%; --bw: 90px; --bo: 0.4; --bd: 22s; --bdel: -3s; }
+
+@keyframes fxBeamSway {
+    0% { transform: rotate(24deg) translate3d(-46px, 0, 0) scaleY(1.02); opacity: calc(var(--bo, 0.5) * 0.45); }
+    50% { transform: rotate(24deg) translate3d(30px, 0, 0) scaleY(1.1); opacity: var(--bo, 0.5); }
+    100% { transform: rotate(24deg) translate3d(-12px, 0, 0) scaleY(0.96); opacity: calc(var(--bo, 0.5) * 0.65); }
+}
+
 /* Частицы (рисуются в canvas с пониженным DPR и 30 fps) */
 .fx-particles {
     position: fixed;
@@ -158,7 +189,8 @@ body.cyber-grid {
 
 @media (hover: none), (pointer: coarse) {
     .fx-spotlight,
-    .fx-particles {
+    .fx-particles,
+    .fx-beams {
         display: none;
     }
 }
@@ -808,6 +840,9 @@ footer > * {
 /* ==================== АДАПТИВНОСТЬ ==================== */
 
 @media (max-width: 768px) {
+    .fx-beams {
+        display: none;
+    }
     .fx-blob-1,
     .fx-blob-2 {
         min-width: 280px;
@@ -887,6 +922,7 @@ html.fx-lite .dota-ambient .ember {
 }
 html.fx-lite .fx-particles,
 html.fx-lite .fx-spotlight,
+html.fx-lite .fx-beams,
 html.fx-lite .fx-hero-scan,
 html.fx-lite .fx-scroll-cue {
     display: none !important;
@@ -915,6 +951,7 @@ html.fx-lite .dota-ambient .dota-sigil:nth-child(n + 5) {
         scroll-behavior: auto !important;
     }
     .fx-blob,
+    .fx-beams span,
     .fx-marquee-track,
     .fx-hero-floor,
     .fx-hero-scan,

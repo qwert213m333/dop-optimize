@@ -1204,11 +1204,18 @@
             var statsEl0 = document.getElementById('catalogStats');
             var fallbackShown = false;
             var showCatalogFallback = function () {
-                if (fallbackShown || listEl.children.length) return;
+                if (fallbackShown) return;
                 fallbackShown = true;
+                // Статичная заглушка вместо вечной «Загрузки…».
+                var fallbackHtml = '<div class="text-sm text-gray-400">Каталог 246 твиков сейчас недоступен: данные не загрузились. Обновите страницу или откройте <a href="changelog.html" class="text-neonGreen underline">страницу обновлений</a>.</div>';
+                if (listEl.children.length) {
+                    // В HTML уже лежат 8 популярных твиков — не затираем их, только поясняем статус.
+                    if (countEl0) countEl0.textContent = 'Показаны 8 популярных твиков из 246 · полный каталог временно недоступен';
+                    return;
+                }
                 if (countEl0) countEl0.textContent = 'Каталог временно недоступен';
                 if (statsEl0) statsEl0.innerHTML = '';
-                listEl.innerHTML = '<div class="text-sm text-gray-400">Каталог 246 твиков сейчас недоступен: данные не загрузились. Обновите страницу или откройте <a href="changelog.html" class="text-neonGreen underline">страницу обновлений</a>.</div>';
+                listEl.innerHTML = fallbackHtml;
             };
             var waitStarted = Date.now();
             var waitForCatalogData = function () {
